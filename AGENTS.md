@@ -25,17 +25,26 @@ Estas regras valem para **todos os protótipos e sites** deste repositório (exc
 - Navegação completa por teclado (`Tab`, `Enter`, `Esc` em modais/menus) e `aria-label` quando o texto visível não for suficiente.
 - Imagens com `alt` descritivo (ou `alt=""` se puramente decorativa) e carregamento otimizado (`loading="lazy"` fora da dobra inicial).
 
-## 4. Verificação Obrigatória (Nunca entregar sem checar)
+## 4. UX, Design e Redação (Padrão Obrigatório)
+- **Tema Claro e Escuro obrigatório**: todo site deve oferecer tema claro e tema escuro funcionais, respeitando `prefers-color-scheme` e salvando a escolha do visitante.
+- **Skeleton Loading obrigatório**: nunca usar tela em branco ou spinner genérico para carregamento de listas, cards ou consultas; usar skeletons com dimensões reservadas.
+- **Quatro estados e zero silent error**: toda operação assíncrona ou de dados deve tratar explicitamente `loading` (skeleton), `empty` (estado vazio claro), `error` (mensagem humana + ação de tentar novamente — **nunca erro silencioso**) e `success` (feedback visível).
+- **Seguro para daltonismo**: nunca comunicar estado, status ou erro apenas por cor; sempre combinar cor + ícone vetorial + texto ou borda/padrão distinto, mantendo contraste forte de luminância (WCAG AA ou superior).
+- **Zero pulo de layout (CLS)**: reservar altura ou `aspect-ratio` em imagens, mídia e skeletons para impedir deslocamento visual durante o carregamento.
+- **Sem emojis**: nunca usar emojis em interfaces, botões, títulos ou textos dos sites; quando houver necessidade de apoio visual, usar ícones vetoriais limpos (SVG).
+- **Redação direta e decidida**: escolher um único termo claro para cada título, botão ou rótulo; evitar parênteses com nome alternativo (`texto (texto alternativo)`, `Nome (Outro Nome)`) e termos dobrados com barra (`Nome/OutroNome`).
+
+## 5. Verificação Obrigatória (Nunca entregar sem checar)
 - **Sempre testar se não quebrou** após criar ou editar qualquer site/componente:
   1. Rodar `npm run build` na raiz (ou `npm run build` na pasta do site) e confirmar build limpo sem erros.
   2. Conferir que rotas e assets respeitam a subpasta `/<slug>/` (`import.meta.env.BASE_URL` / `BrowserRouter` com `basename`, se aplicável).
   3. Validar no viewport mobile (ex.: 360px de largura) que não há scroll horizontal, texto cortado ou botão quebrado, e testar navegação básica por teclado/foco.
 
-## 5. Crédito no Rodapé
+## 6. Crédito no Rodapé
 - Todo protótipo deve incluir no `<footer>` o crédito **`criado por Rafa Munhoz`** (ou `feito por Rafa Munhoz`, conforme o modelo).
 - **Exceção**: o site principal do Rafa na raiz (`rafamunhozdev.web.app/`), quando for criado.
 
-## 6. Apresentação, Slugs e Segmentação Firebase
+## 7. Apresentação, Slugs e Segmentação Firebase
 - Os protótipos são sempre apresentados em **`https://rafamunhozdev.web.app/<slug>/`**.
 - Use sempre um `<slug>` limpo, profissional e em `kebab-case` (ex.: `nosso-lar-moveis`).
 - O `siteId` em `src/data/site.js` deve ser idêntico ao `<slug>` da URL, garantindo isolamento no projeto único `rafamunhozdev`:
@@ -48,7 +57,7 @@ Estas regras valem para **todos os protótipos e sites** deste repositório (exc
   3. Garantir que funcione em **modo demonstração** caso não haja `.env` configurado.
 - **Segurança**: nunca expor chaves privadas, tokens de API (ex.: Instagram Graph API) ou service accounts no front-end ou no Git.
 
-## 7. Fluxo de Branches e Commits (Git Flow)
+## 8. Fluxo de Branches e Commits (Git Flow)
 - **Commits atômicos**: cada commit deve representar uma mudança lógica única e coesa.
 - **Para protótipos (`<slug>`)**:
   1. Criar `feat/<slug>-<feature>` (ou `fix/<slug>-<ajuste>`) a partir de `<slug>-dev`.
