@@ -47,3 +47,14 @@ Estas regras valem para **todos os protótipos e sites** deste repositório (exc
   2. Adicionar o rewrite `/<slug>/**` → `/<slug>/index.html` em `firebase.json` (antes do `**`).
   3. Garantir que funcione em **modo demonstração** caso não haja `.env` configurado.
 - **Segurança**: nunca expor chaves privadas, tokens de API (ex.: Instagram Graph API) ou service accounts no front-end ou no Git.
+
+## 7. Fluxo de Branches e Commits (Git Flow)
+- **Commits atômicos**: cada commit deve representar uma mudança lógica única e coesa.
+- **Para protótipos (`<slug>`)**:
+  1. Criar `feat/<slug>-<feature>` (ou `fix/<slug>-<ajuste>`) a partir de `<slug>-dev`.
+  2. Mergear com `--no-ff` em `<slug>-dev` para integração e testes (permite reverter a feature inteira com `git revert -m 1 <hash>`).
+  3. Mergear em `<slug>-main` após validar `npm run build`, mobile e acessibilidade.
+  4. Mergear em `main` para publicação unificada (sincronizando `sites.json` e `firebase.json` com a `main` antes).
+- **Para o site principal (`rafamunhozdev.web.app/`)**:
+  - `feat/<feature>` (commits atômicos) → `dev` → `main`.
+- **Higiene**: não commitar diretamente na `main` e remover a branch `feat/...` após o merge.
