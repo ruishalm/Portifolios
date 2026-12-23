@@ -1,3 +1,10 @@
+// Identidade desta instância no projeto Firebase único (rafamunhozdev).
+// Tudo é segmentado por siteId: Firestore em sites/{siteId}/...,
+// Storage em sites/{siteId}/..., Auth por custom claim `sites` ou allowlist
+// em sites/{siteId}/config/admins. Ver README da raiz do repo.
+export const siteId = 'nosso-lar-moveis'
+export const categoria = 'sites-comerciais'
+
 export const loja = {
   nome: 'Nosso Lar',
   ramo: 'Móveis e Modulados',

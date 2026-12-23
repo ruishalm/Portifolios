@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { firebaseConfigurado, getFirebase } from '../lib/firebase.js'
 import { publicarProjeto } from '../lib/projetos.js'
@@ -17,6 +17,24 @@ export default function Admin() {
   const [msg, setMsg] = useState('')
   const [erro, setErro] = useState('')
 
+  // Com Firebase ligado, recarregar a página mantém o login.
+  useEffect(() => {
+    if (!firebaseConfigurado) return
+    let cancelar = () => {}
+    getFirebase().then(({ auth, authMod }) => {
+      cancelar = authMod.onAuthStateChanged(auth, (u) => setLogado(Boolean(u)))
+    })
+    return () => cancelar()
+  }, [])
+
+  async function sair() {
+    if (firebaseConfigurado) {
+      const { auth, authMod } = await getFirebase()
+      await authMod.signOut(auth)
+    }
+    setLogado(false)
+  }
+
   async function entrar(e) {
     e.preventDefault(); setErro('')
     if (!firebaseConfigurado) { setLogado(true); return }
@@ -33,7 +51,11 @@ export default function Admin() {
       await publicarProjeto({ titulo, ambiente, arquivo })
       setMsg('Projeto publicado! Já aparece na galeria da página inicial.')
       setTitulo(''); setArquivo(null); e.target.reset()
-    } catch (err) { setErro(err.message || 'Não deu para publicar agora.') }
+    } catch (err) {
+      setErro(err.code === 'permission-denied' || err.code === 'storage/unauthorized'
+        ? 'Este login não tem permissão neste site. Confira a allowlist/claim do site (README da raiz).'
+        : err.message || 'Não deu para publicar agora.')
+    }
   }
   return (
     <main id="conteudo" className={styles.pagina}>
@@ -56,6 +78,7 @@ export default function Admin() {
       ) : (
         <form className={styles.form} onSubmit={publicar}>
           <h2>Postar projeto entregue</h2>
+          <p><button type="button" onClick={sair}>Sair</button></p>
           <label>Título<input required value={titulo}
             onChange={(e) => setTitulo(e.target.value)} placeholder="Ex.: Cozinha modulada branca" /></label>
           <label>Ambiente

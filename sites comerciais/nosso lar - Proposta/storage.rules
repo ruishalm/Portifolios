@@ -1,14 +1,41 @@
+// CÓPIA das rules da raiz do repo (canônico lá). Manter iguais.
 rules_version = '2';
-// Fotos públicas para leitura; upload só da loja logada.
-// TROCAR o e-mail placeholder pelo e-mail real da loja antes de publicar.
+// Projeto único rafamunhozdev, segmentado por instância de protótipo:
+//   sites/{siteId}/projetos/{arquivo} -> foto pública, upload só de quem edita o site
+// Mesma autorização do Firestore: claim admin=true, claim sites=[...] com o
+// siteId, ou e-mail na allowlist sites/{siteId}/config/admins (lida via
+// firestore.get, que nas rules do Storage enxerga o Firestore do projeto).
 service firebase.storage {
   match /b/{bucket}/o {
-    match /projetos/{file} {
-      allow read: if true;
-      allow write: if request.auth != null
-        && request.auth.token.email == 'loja@exemplo.com.br'
-        && request.resource.size < 10 * 1024 * 1024
+
+    function logado() { return request.auth != null; }
+    function dono() { return logado() && request.auth.token.get('admin', false) == true; }
+    function claimDoSite(siteId) {
+      return logado()
+        && request.auth.token.get('sites', []) is list
+        && siteId in request.auth.token.get('sites', []);
+    }
+    function naAllowlist(siteId) {
+      return logado()
+        && firestore.exists(/databases/(default)/documents/sites/$(siteId)/config/admins)
+        && request.auth.token.email in
+             firestore.get(/databases/(default)/documents/sites/$(siteId)/config/admins).data.get('emails', []);
+    }
+    function edita(siteId) { return dono() || claimDoSite(siteId) || naAllowlist(siteId); }
+    function imagemOk() {
+      return request.resource.size < 10 * 1024 * 1024
         && request.resource.contentType.matches('image/.*');
+    }
+
+    match /sites/{siteId}/projetos/{arquivo} {
+      allow read: if true;
+      allow create, update: if edita(siteId) && imagemOk();
+      allow delete: if edita(siteId);
+    }
+
+    // Resto do bucket fechado pro cliente; abrir pasta por pasta quando precisar.
+    match /{caminho=**} {
+      allow read, write: if false;
     }
   }
 }

@@ -1,12 +1,64 @@
+// CÓPIA das rules da raiz do repo (canônico lá). Manter iguais.
 rules_version = '2';
-// Galeria pública para leitura; escrita só da loja logada.
-// TROCAR o e-mail placeholder pelo e-mail real da loja antes de publicar.
+// Projeto único rafamunhozdev, segmentado por instância de protótipo:
+//   sites/{siteId}/projetos/{id}   -> galeria pública, escrita só de quem edita o site
+//   sites/{siteId}/config/admins   -> allowlist { emails: [...] } daquele site
+// Quem edita um site: custom claim admin=true (dono), ou claim sites=[...]
+// contendo o siteId, ou e-mail na allowlist do próprio site.
+// Semear a allowlist pelo console do Firebase (Firestore > sites >
+// nosso-lar-moveis > config > admins, campo emails array de strings).
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /projetos/{id} {
+
+    function logado() { return request.auth != null; }
+    function dono() { return logado() && request.auth.token.get('admin', false) == true; }
+    function claimDoSite(siteId) {
+      return logado()
+        && request.auth.token.get('sites', []) is list
+        && siteId in request.auth.token.get('sites', []);
+    }
+    function naAllowlist(siteId) {
+      return logado()
+        && exists(/databases/$(database)/documents/sites/$(siteId)/config/admins)
+        && request.auth.token.email in
+             get(/databases/$(database)/documents/sites/$(siteId)/config/admins).data.get('emails', []);
+    }
+    function edita(siteId) { return dono() || claimDoSite(siteId) || naAllowlist(siteId); }
+
+    match /sites/{siteId} {
+      // Documento do site (nome, categoria, slug): leitura pública,
+      // escrita só de quem edita o site.
       allow read: if true;
-      allow write: if request.auth != null
-        && request.auth.token.email == 'loja@exemplo.com.br';
+      allow write: if edita(siteId);
+
+      match /projetos/{id} {
+        allow read: if true;
+        allow create, update: if edita(siteId)
+          && request.resource.data.siteId == siteId
+          && request.resource.data.titulo is string
+          && request.resource.data.titulo.size() > 0
+          && request.resource.data.titulo.size() < 200
+          && request.resource.data.foto is string;
+        allow delete: if edita(siteId);
+      }
+
+      match /config/{doc} {
+        // Allowlist não é pública: só quem já edita o site lê/altera.
+        // A primeira semeadura é pelo console (que ignora rules).
+        allow read, write: if edita(siteId);
+      }
+
+      // Qualquer outra subcoleção futura do site nasce fechada pro público
+      // e aberta só pra quem edita o site. Abrir leitura de propósito,
+      // coleção por coleção, quando um protótipo precisar.
+      match /{colecao}/{id} {
+        allow read, write: if edita(siteId);
+      }
+    }
+
+    // Fora de sites/ nada é acessível pelo cliente.
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }

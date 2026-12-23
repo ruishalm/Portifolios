@@ -1,0 +1,12 @@
+{
+  "projetoFirebase": "rafamunhozdev",
+  "urlBase": "https://rafamunhozdev.web.app",
+  "sites": [
+    {
+      "slug": "nosso-lar-moveis",
+      "nome": "Nosso Lar Móveis e Modulados",
+      "categoria": "sites comerciais",
+      "pasta": "sites comerciais/nosso lar - Proposta"
+    }
+  ]
+}

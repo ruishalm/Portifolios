@@ -2,6 +2,7 @@
 
 Site em React + Vite, CSS Modules em todos os componentes, acessibilidade
 (skip link, foco visível, HTML semântico, `prefers-reduced-motion`, contraste).
+Crédito no rodapé: feito por Rafa Munhoz.
 
 Loja: Estrada das Lágrimas, 1898 — Sacomã, São Paulo. Desde 1980.
 Entrega e montagem grátis. WhatsApp (11) 91517-3687.
@@ -9,7 +10,19 @@ Instagram: [@nosso_lar.moveis](https://www.instagram.com/nosso_lar.moveis/)
 Horários: segunda a sábado 08:00–19:00; domingos e feriados 09:30–14:00.
 Sem preços no site: valor é fechado no orçamento, como a loja já trabalha.
 
-## Rodar
+## Instância no Firebase único
+
+Este site é a instância `siteId = nosso-lar-moveis` do projeto
+**rafamunhozdev** (arquitetura completa no README da raiz do repo):
+
+- Apresentação: `rafamunhozdev.web.app/nosso-lar-moveis/`, admin em `/admin`
+- Firestore: `sites/nosso-lar-moveis/projetos`, allowlist em
+  `sites/nosso-lar-moveis/config/admins`
+- Storage: `sites/nosso-lar-moveis/projetos/`
+- Auth: claim `sites: ["nosso-lar-moveis"]` ou e-mail na allowlist;
+  claim `admin: true` é o dono
+
+## Rodar sozinho (dev)
 
 ```bash
 npm install
@@ -17,27 +30,22 @@ npm run dev
 npm run build
 ```
 
-## Área da loja (`/admin`)
-
-Rota própria para a loja postar fotos de projetos entregues (título, ambiente e foto).
-Sem Firebase configurado, roda em **modo demonstração**: login é só visual e as
-fotos ficam no navegador (localStorage), sem sair do aparelho. Não é segurança de verdade.
+Sem config Firebase, roda em **modo demonstração**: login é só visual e as
+fotos ficam no navegador (localStorage segmentado por siteId).
+Não é segurança de verdade.
 
 ## Ligar o Firebase de verdade
 
-1. Criar projeto no Firebase, ativar **Authentication** (e-mail/senha),
-   **Firestore** e **Storage**.
-2. Copiar `.env.example` para `.env` e preencher as chaves `VITE_FIREBASE_*`
-   (configuração web do projeto — não é segredo, mas não commitar `.env`).
-3. Criar o usuário da loja no Authentication.
-4. Publicar `firestore.rules` e `storage.rules` (leitura pública da galeria,
-   escrita só para usuário logado). Trocar o e-mail placeholder nas regras
-   pelo e-mail real da loja antes de publicar.
-5. `firebase deploy` (Hosting já configurado em `firebase.json`, com rewrite
-   para `/admin` funcionar).
+Passo a passo completo (config web do console, ativar e-mail/senha,
+usuários, allowlist/claims, deploy) no **README da raiz do repo**.
+Resumo: copiar `.env.example` para `.env` aqui (dev avulso) ou na raiz
+(build de apresentação) e preencher com o `firebaseConfig` de
+console.firebase.google.com/project/rafamunhozdev → Configurações do
+projeto → Seus apps. Sem inventar valor: `apiKey`, `storageBucket`,
+`messagingSenderId` e `appId` só existem lá.
 
-Com as variáveis preenchidas, o `/admin` passa a usar login real, upload para
-o Storage e registro no Firestore; a galeria lê do Firestore.
+As `firestore.rules`/`storage.rules` desta pasta são cópia das da raiz
+(canônicas lá), para deploy avulso continuar possível.
 
 ## Instagram
 
@@ -51,5 +59,5 @@ com as fotos que a própria loja sobe pelo `/admin`.
 - `src/components/` — Header, Hero, Ambientes, Galeria, ComoFunciona, Horarios, Instagram, Footer (cada um com seu `.module.css`)
 - `src/pages/` — Home e Admin
 - `src/lib/firebase.js` — inicialização preguiçosa, só com config presente
-- `src/lib/projetos.js` — leitura/escrita de projetos (Firestore ou demo local)
-- `src/data/site.js` — dados da loja num lugar só
+- `src/lib/projetos.js` — projetos segmentados em `sites/{siteId}/projetos`
+- `src/data/site.js` — `siteId`/`categoria` da instância + dados da loja
