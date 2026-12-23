@@ -43,34 +43,31 @@ npm run deploy:rules   # só as rules
 Sem `.env` preenchido, builda igual, mas cada site roda em **modo
 demonstração** (admin só visual, dados no navegador).
 
-## O que falta colar do console Firebase (uma vez)
+## Estado do projeto Firebase (configurado em 23/dez/2026)
 
 Projeto: https://console.firebase.google.com/project/rafamunhozdev
-(Hosting, Firestore, Storage e Authentication já habilitados.)
 
-1. **Config web**: engrenagem ⚙ Configurações do projeto → *Seus apps*.
-   Se não houver app da Web, criar um (`</>`, apelido qualquer, **sem**
-   marcar Hosting — o Hosting já existe). Copiar o objeto `firebaseConfig`
-   para o `.env` da raiz (modelo em `.env.example`): `apiKey`, `authDomain`,
-   `projectId`, `storageBucket`, `messagingSenderId`, `appId`.
-   Conferir o `storageBucket` exato no console (projeto novo costuma ser
-   `rafamunhozdev.firebasestorage.app`).
-2. **Login e-mail/senha**: Authentication → *Sign-in method* → ativar
-   **E-mail/senha**. Depois *Users* → adicionar o usuário do Rafa e,
-   quando for entregar, o usuário da loja.
-3. **Permissão por site** (escolher um caminho, ou os dois):
-   - *Allowlist (sem código)*: Firestore → criar coleção `sites` →
-     documento `nosso-lar-moveis` → subcoleção `config` → documento
-     `admins` → campo `emails` (array) com os e-mails que editam o site.
-   - *Custom claim*: `scripts/set-claims.mjs` (instruções no arquivo;
-     precisa da chave de service account, que nunca vai pro git).
-     `node scripts/set-claims.mjs <email> nosso-lar-moveis` ou `--admin`
-     pro dono. Depois disso a pessoa sai e entra de novo no `/admin`.
-4. **Publicar rules e site**: `firebase login` (uma vez) e
-   `npm run deploy` na raiz. Testar `rafamunhozdev.web.app/nosso-lar-moveis/`
-   e o `/admin` postando uma foto — ela tem que cair em
-   Firestore `sites/nosso-lar-moveis/projetos` e Storage
-   `sites/nosso-lar-moveis/projetos/`.
+- **App Web** `rafamunhozdev-web` criado; `firebaseConfig` copiado para o
+  `.env` da raiz (modelo em `.env.example`). A config web é pública por
+  desenho — ela vai embutida no JS publicado e a segurança é das rules —
+  mas por convenção deste repo o `.env` fica fora do git; os valores se
+  recuperam no console em Configurações do projeto → Seus apps.
+  `authDomain`/`projectId`: `rafamunhozdev.firebaseapp.com` /
+  `rafamunhozdev`; `storageBucket`: `rafamunhozdev.firebasestorage.app`.
+- **Authentication**: Google e E-mail/senha ativos. Usuário da loja só
+  na entrega.
+- **Firestore**: região `southamerica-east1`, com allowlist semeada em
+  `sites/nosso-lar-moveis/config/admins` (`emails` com o e-mail do Rafa).
+  Alternativa/complemento: custom claim via `scripts/set-claims.mjs`
+  (precisa da chave de service account, que nunca vai pro git):
+  `node scripts/set-claims.mjs <email> nosso-lar-moveis` ou `--admin`
+  pro dono. Depois disso a pessoa sai e entra de novo no `/admin`.
+- **Hosting**: ativo, aguardando o primeiro deploy.
+- **Publicar rules e site**: `firebase login` (uma vez, na máquina do
+  Rafa) e `npm run deploy` na raiz. Testar
+  `rafamunhozdev.web.app/nosso-lar-moveis/` e o `/admin` postando uma
+  foto — ela tem que cair em Firestore `sites/nosso-lar-moveis/projetos`
+  e Storage `sites/nosso-lar-moveis/projetos/`.
 
 ## Adicionar um protótipo novo
 
