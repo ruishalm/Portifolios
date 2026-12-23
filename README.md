@@ -31,6 +31,17 @@ Fora de `sites/` o cliente não acessa nada.
 Registro dos protótipos: `sites.json` (slug, nome, categoria, pasta).
 É ele que o build de apresentação lê.
 
+## Padrão dos protótipos (`AGENTS.md`)
+
+As regras de código e UI para todos os protótipos estão formalizadas em
+[`AGENTS.md`](AGENTS.md). Resumo:
+
+- **React + Vite + CSS Modules** em todos os componentes e páginas.
+- **Mobile-first obrigatório** (`@media (min-width: ...)` apenas para expandir).
+- **Acessibilidade** (HTML semântico, skip link, `:focus-visible`, `prefers-reduced-motion`).
+- **Crédito no rodapé**: `criado por Rafa Munhoz` em todos os protótipos (exceto no site principal da raiz).
+- **URLs de apresentação**: sempre `rafamunhozdev.web.app/<slug>/` com `slug` limpo em `kebab-case`.
+
 ## Build e deploy de apresentação
 
 ```bash

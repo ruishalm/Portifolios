@@ -1,0 +1,49 @@
+# Regras do Projeto — Portfólios Rafa Munhoz
+
+Estas regras valem para **todos os protótipos e sites** deste repositório (exceto onde indicado).
+
+## 1. Stack e Estrutura de Pastas
+- **React + Vite** seguindo a estrutura do modelo em `sites comerciais/nosso lar - Proposta/`:
+  - `src/components/` — componentes reutilizáveis e seções da página
+  - `src/pages/` — páginas/rotas (ex.: `Home.jsx`, `Admin.jsx`)
+  - `src/data/site.js` — `siteId`, `categoria` e dados estáticos do cliente/projeto
+  - `src/lib/` — integrações (ex.: `firebase.js` com inicialização preguiçosa e fallback em modo demonstração)
+- **CSS Modules obrigatório**: todo componente e página deve ter seu próprio `*.module.css` (`Componente.jsx` + `Componente.module.css`).
+- **Sem libs de UI pesadas por padrão**: evitar Tailwind, MUI, Bootstrap ou similares; manter CSS Modules puro e bundle leve para carregar rápido no 4G.
+- `src/index.css` global fica restrito ao mínimo: `box-sizing`, reset básico de `body`, fontes, tokens globais, `:focus-visible` e `prefers-reduced-motion`.
+- **Rotas e assets em subpasta**: todo link interno, `BrowserRouter` (`basename`) e caminho de asset deve respeitar `import.meta.env.BASE_URL`, para nunca quebrar quando servido em `/<slug>/`.
+- **SEO / Open Graph (prévia no WhatsApp)**: todo `index.html` deve ter `<title>`, `meta[name="description"]`, `og:title`, `og:description` e `og:image` preenchidos com os dados do cliente.
+
+## 2. Mobile-First (Regra Obrigatória)
+- **Tudo deve ser construído Mobile-First**: os estilos base (fora de media queries) devem funcionar perfeitamente em telas pequenas (320px–480px).
+- Para adaptar a telas maiores (tablet/desktop), usar **apenas `@media (min-width: ...)`** — nunca estruturar layout pensando primeiro em desktop.
+- Garantir **zero scroll horizontal** no mobile, áreas de toque confortáveis (mínimo ~44px de altura/área clicável em botões e links) e layouts fluidos (`clamp()`, `flex-wrap`, `grid` responsivo).
+
+## 3. Acessibilidade (SEMPRE Obrigatória)
+- HTML semântico (`header`, `main`, `section`, `footer`, `address`, headings em ordem sem pular níveis).
+- Skip link (`Pular para o conteúdo`), foco visível (`:focus-visible`), suporte a `prefers-reduced-motion` e bom contraste de cores (WCAG AA).
+- Navegação completa por teclado (`Tab`, `Enter`, `Esc` em modais/menus) e `aria-label` quando o texto visível não for suficiente.
+- Imagens com `alt` descritivo (ou `alt=""` se puramente decorativa) e carregamento otimizado (`loading="lazy"` fora da dobra inicial).
+
+## 4. Verificação Obrigatória (Nunca entregar sem checar)
+- **Sempre testar se não quebrou** após criar ou editar qualquer site/componente:
+  1. Rodar `npm run build` na raiz (ou `npm run build` na pasta do site) e confirmar build limpo sem erros.
+  2. Conferir que rotas e assets respeitam a subpasta `/<slug>/` (`import.meta.env.BASE_URL` / `BrowserRouter` com `basename`, se aplicável).
+  3. Validar no viewport mobile (ex.: 360px de largura) que não há scroll horizontal, texto cortado ou botão quebrado, e testar navegação básica por teclado/foco.
+
+## 5. Crédito no Rodapé
+- Todo protótipo deve incluir no `<footer>` o crédito **`criado por Rafa Munhoz`** (ou `feito por Rafa Munhoz`, conforme o modelo).
+- **Exceção**: o site principal do Rafa na raiz (`rafamunhozdev.web.app/`), quando for criado.
+
+## 6. Apresentação, Slugs e Segmentação Firebase
+- Os protótipos são sempre apresentados em **`https://rafamunhozdev.web.app/<slug>/`**.
+- Use sempre um `<slug>` limpo, profissional e em `kebab-case` (ex.: `nosso-lar-moveis`).
+- O `siteId` em `src/data/site.js` deve ser idêntico ao `<slug>` da URL, garantindo isolamento no projeto único `rafamunhozdev`:
+  - Firestore: `sites/{siteId}/...`
+  - Storage: `sites/{siteId}/...`
+  - Auth: claim `sites: ["<siteId>"]` ou allowlist `sites/{siteId}/config/admins`
+- Ao criar um novo protótipo:
+  1. Registrar em `sites.json`.
+  2. Adicionar o rewrite `/<slug>/**` → `/<slug>/index.html` em `firebase.json` (antes do `**`).
+  3. Garantir que funcione em **modo demonstração** caso não haja `.env` configurado.
+- **Segurança**: nunca expor chaves privadas, tokens de API (ex.: Instagram Graph API) ou service accounts no front-end ou no Git.
