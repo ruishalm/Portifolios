@@ -1,0 +1,13 @@
+/* Fachada tipográfica: serifada dourada sobre preto, como a placa da loja. */
+.hero { text-align: center; padding: clamp(3rem,10vw,7rem) 1rem; border-bottom: 1px solid #2a2a2a;
+  background: radial-gradient(ellipse at 50% -20%, #2b2110 0%, #0a0a0a 60%); }
+.selo { letter-spacing: .4em; text-transform: uppercase; color: #c9a45c; font-size: .85rem; }
+.titulo { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(2.8rem,9vw,6rem);
+  margin: .25rem 0; color: #e8d5a8; }
+.titulo span { display: block; font-size: clamp(1rem,3vw,1.5rem); letter-spacing: .45em;
+  text-transform: uppercase; color: #f5f0e6; font-weight: 500; }
+.texto { max-width: 36rem; margin: 1.5rem auto; font-size: 1.15rem; }
+.acoes { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+.botao, .botaoSec { border-radius: 999px; padding: .85rem 1.6rem; font-weight: 700; text-decoration: none; }
+.botao { background: #c9a45c; color: #0a0a0a; }
+.botaoSec { border: 1px solid #f5f0e6; color: #f5f0e6; }

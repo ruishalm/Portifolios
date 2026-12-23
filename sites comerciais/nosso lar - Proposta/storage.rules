@@ -1,0 +1,14 @@
+rules_version = '2';
+// Fotos públicas para leitura; upload só da loja logada.
+// TROCAR o e-mail placeholder pelo e-mail real da loja antes de publicar.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /projetos/{file} {
+      allow read: if true;
+      allow write: if request.auth != null
+        && request.auth.token.email == 'loja@exemplo.com.br'
+        && request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+  }
+}

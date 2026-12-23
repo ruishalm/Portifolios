@@ -1,0 +1,10 @@
+/* Global mínimo: reset, fontes e foco. Todo o resto é CSS Modules. */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #0a0a0a; color: #f5f0e6;
+  font-family: Inter, system-ui, sans-serif; line-height: 1.6; }
+:focus-visible { outline: 3px solid #c9a45c; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,13 @@
+/* Formulários do /admin: campos grandes, rótulo sempre visível. */
+.pagina { max-width: 34rem; margin: 0 auto; padding: 2rem 1rem 4rem; }
+.voltar { color: #c9a45c; }
+.titulo { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 2.4rem; }
+.aviso { border: 1px solid #c9a45c; border-radius: .75rem; padding: 1rem; }
+.erro { color: #ff9d8a; font-weight: 700; }
+.ok { color: #7ee2a0; font-weight: 700; }
+.form { display: grid; gap: 1.1rem; margin-top: 1.5rem; }
+.form label { display: grid; gap: .4rem; font-weight: 600; }
+.form input, .form select { padding: .8rem; border-radius: .5rem; border: 1px solid #555;
+  background: #161616; color: #f5f0e6; font: inherit; }
+.form button { background: #c9a45c; color: #0a0a0a; font-weight: 700; border: 0;
+  border-radius: 999px; padding: .9rem 1.6rem; cursor: pointer; font: inherit; }

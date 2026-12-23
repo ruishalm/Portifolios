@@ -1,0 +1,7 @@
+/* Chamada para o perfil oficial. */
+.secao { padding: clamp(2.5rem,7vw,5rem) 1rem; text-align: center; }
+.titulo { font-family: 'Playfair Display', Georgia, serif; font-style: italic;
+  font-size: clamp(2rem,5vw,3.2rem); }
+.secao a { color: #c9a45c; }
+.botao { display: inline-block; margin-top: 1rem; border: 1px solid #c9a45c; border-radius: 999px;
+  padding: .8rem 1.6rem; font-weight: 700; text-decoration: none; }

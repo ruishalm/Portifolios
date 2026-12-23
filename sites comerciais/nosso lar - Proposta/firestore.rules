@@ -1,0 +1,12 @@
+rules_version = '2';
+// Galeria pública para leitura; escrita só da loja logada.
+// TROCAR o e-mail placeholder pelo e-mail real da loja antes de publicar.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /projetos/{id} {
+      allow read: if true;
+      allow write: if request.auth != null
+        && request.auth.token.email == 'loja@exemplo.com.br';
+    }
+  }
+}

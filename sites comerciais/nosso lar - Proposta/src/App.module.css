@@ -1,0 +1,4 @@
+/* Link de pular navegação: visível só no foco do teclado. */
+.skip { position: absolute; left: -9999px; top: 0; background: #c9a45c; color: #0a0a0a;
+  padding: .75rem 1.25rem; font-weight: 700; z-index: 100; }
+.skip:focus { left: 0; }

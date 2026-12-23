@@ -1,0 +1,10 @@
+/* Círculos de linha branca, igual aos destaques do Instagram da loja. */
+.secao { padding: clamp(2.5rem,7vw,5rem) clamp(1rem,4vw,3rem); }
+.titulo { font-family: 'Playfair Display', Georgia, serif; font-style: italic;
+  font-size: clamp(2rem,5vw,3.2rem); text-align: center; }
+.lista { display: flex; flex-wrap: wrap; gap: 1.25rem; justify-content: center;
+  list-style: none; margin: 2rem 0 0; padding: 0; }
+.circulo { width: 9.5rem; height: 9.5rem; border: 2px solid #f5f0e6; border-radius: 50%;
+  display: grid; place-items: center; text-align: center; padding: 1rem;
+  color: #f5f0e6; text-decoration: none; font-weight: 600; transition: border-color .2s, color .2s; }
+.circulo:hover { border-color: #c9a45c; color: #c9a45c; }
