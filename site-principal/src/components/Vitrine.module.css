@@ -1,0 +1,243 @@
+.secao {
+  padding: 2.75rem 1rem;
+  border-bottom: 2px solid var(--border-strong);
+  background: var(--surface-alt);
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.cabecalho {
+  margin-bottom: 1.5rem;
+}
+
+.tag {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent-ink);
+}
+
+.titulo {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.descricao {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--text-muted);
+}
+
+.abas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.aba {
+  min-height: 48px;
+  padding: 0.65rem 1rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--border-strong);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.abaAtiva {
+  background: var(--text);
+  color: var(--bg);
+  box-shadow: var(--shadow-accent);
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.filtroBtn {
+  min-height: 44px;
+  padding: 0.4rem 0.9rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--border-strong);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.filtroAtivo {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.gradePublicados,
+.gradeModelos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.1rem;
+}
+
+.card {
+  padding: 1.35rem;
+  background: var(--surface);
+  border: 2px solid var(--border-strong);
+  box-shadow: var(--shadow-brutal);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.cardTopo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.seloStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  background: var(--status-ok-bg);
+  color: var(--status-ok-text);
+  border: 1.5px solid var(--status-ok-border);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.nivel {
+  padding: 0.2rem 0.55rem;
+  border: 1.5px solid var(--accent-ink);
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.categoria {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.cardTitulo {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.cardTexto {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.destaques {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.destaques li {
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.btnLink,
+.btnSimular {
+  margin-top: auto;
+  min-height: 46px;
+  padding: 0.65rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 2px solid var(--border-strong);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.btnLink {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.btnLink:hover {
+  background: var(--accent-hover);
+}
+
+.btnSimular {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.btnSimular:hover {
+  background: var(--surface-alt);
+}
+
+.vazio {
+  margin: 0;
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 2px dashed var(--border-strong);
+  color: var(--text-muted);
+}
+
+@media (min-width: 640px) {
+  .abas {
+    grid-template-columns: repeat(2, minmax(0, 260px));
+  }
+
+  .gradePublicados {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gradeModelos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .secao {
+    padding: 4rem 1.5rem;
+  }
+
+  .gradeModelos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
