@@ -7,29 +7,28 @@ export default function PadraoQualidade() {
     <section id="padrao" className={styles.secao} aria-labelledby="padrao-titulo">
       <div className={styles.container}>
         <div className={styles.cabecalho}>
-          <p className={styles.tag}>Base obrigatória</p>
+          <p className={styles.tag}>Incluso em todo projeto</p>
           <h2 id="padrao-titulo" className={styles.titulo}>
-            Incluso em todo projeto entregue
+            Boas práticas mínimas pro seu site ser decente
           </h2>
           <p className={styles.descricao}>
-            Estes itens não entram como adicional pago. Nenhum site ou sistema sai sem eles.
+            Nada disso é cobrado como extra. Todo projeto já sai com isso pronto.
           </p>
         </div>
 
-        <div className={styles.grade}>
+        <ul className={styles.lista}>
           {padraoQualidade.map((item) => (
-            <article key={item.numero} className={styles.card}>
-              <div className={styles.cardTopo}>
-                <span className={styles.numeral}>{item.numero}</span>
-                <span className={styles.icone} aria-hidden="true">
-                  <IconeCheck tamanho={16} />
-                </span>
-              </div>
-              <h3 className={styles.cardTitulo}>{item.titulo}</h3>
-              <p className={styles.cardTexto}>{item.descricao}</p>
-            </article>
+            <li key={item.numero} className={styles.item}>
+              <span className={styles.icone} aria-hidden="true">
+                <IconeCheck tamanho={14} />
+              </span>
+              <span className={styles.texto}>
+                <strong className={styles.itemTitulo}>{item.titulo}:</strong>{' '}
+                <span className={styles.itemDesc}>{item.descricao}</span>
+              </span>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   )
