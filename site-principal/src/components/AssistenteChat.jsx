@@ -14,7 +14,7 @@ const mensagemInicial = {
   id: 'boas-vindas',
   papel: 'assistente',
   texto:
-    'Olá, eu sou o Rui, o assistente exemplo deste portfólio. Posso tirar dúvidas sobre sites, agentes de IA, apps instaláveis, automações e valores. Você também pode ter um assistente igual treinado no seu negócio.',
+    'Sou o Rui, assistente exemplo deste portfólio. Tire dúvidas sobre serviços, valores e prazos. Você pode contratar um igual para o seu negócio.',
   origem: 'local',
   fontes: [],
   sugestoes: [

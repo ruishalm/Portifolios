@@ -21,8 +21,8 @@ export default function Hero() {
         </h1>
 
         <p className={styles.subtitulo}>
-          Escolha abaixo o que você busca, simule a estimativa na hora e compare entrega única com
-          o plano de 12 meses com manutenção.
+          Escolha o serviço abaixo, simule o valor na hora e compare entrega única com plano de 12
+          meses.
         </p>
 
         <div className={styles.acoes}>

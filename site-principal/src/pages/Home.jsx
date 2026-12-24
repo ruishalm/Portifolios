@@ -11,11 +11,11 @@ import { IconeChat } from '../components/Icones.jsx'
 import styles from './Home.module.css'
 
 const abasBusca = [
-  { id: 'sites', titulo: 'Sites', resumo: 'Página única até sistema com login' },
-  { id: 'agentes', titulo: 'Agentes de IA', resumo: 'Atendimento ancorado na sua base' },
-  { id: 'pwa', titulo: 'Apps Instaláveis', resumo: 'Na tela inicial sem taxa de loja' },
-  { id: 'automacoes', titulo: 'Automações', resumo: 'Rotinas no WhatsApp e planilhas' },
-  { id: 'projetos', titulo: 'Publicados', resumo: 'Projetos reais no ar agora' },
+  { id: 'sites', titulo: 'Sites', resumo: 'Página única até sistema' },
+  { id: 'agentes', titulo: 'Agentes de IA', resumo: 'Base própria sem inventar' },
+  { id: 'pwa', titulo: 'Apps PWA', resumo: 'App de navegador no celular' },
+  { id: 'automacoes', titulo: 'Automações', resumo: 'WhatsApp e planilhas' },
+  { id: 'projetos', titulo: 'Publicados', resumo: 'Projetos reais e modelos' },
 ]
 
 export default function Home({ tema, onAlternarTema }) {

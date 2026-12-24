@@ -10,42 +10,12 @@ export const perfil = {
 }
 
 export const padraoQualidade = [
-  {
-    numero: 'I',
-    titulo: 'Feito para celular',
-    descricao:
-      'Abre bem em qualquer tela, sem texto cortado e com botões fáceis de tocar.',
-  },
-  {
-    numero: 'II',
-    titulo: 'Modo claro e escuro',
-    descricao:
-      'Acompanha a preferência do aparelho e deixa o visitante trocar com um toque.',
-  },
-  {
-    numero: 'III',
-    titulo: 'Fácil de ler para qualquer pessoa',
-    descricao:
-      'Contraste forte, letras legíveis e avisos claros que não dependem apenas de cor.',
-  },
-  {
-    numero: 'IV',
-    titulo: 'Sem tela branca nem pulos',
-    descricao:
-      'Enquanto carrega, a página mantém tudo no lugar sem piscar ou bagunçar a tela.',
-  },
-  {
-    numero: 'V',
-    titulo: 'Avisa se algo der errado',
-    descricao:
-      'Se cair a internet ou falhar um envio, aparece uma mensagem clara com botão para tentar de novo.',
-  },
-  {
-    numero: 'VI',
-    titulo: 'Rápido no 4G e apresentável no WhatsApp',
-    descricao:
-      'Carrega leve fora do Wi-Fi e mostra título e resumo certinhos ao enviar o link.',
-  },
+  { numero: 'I', titulo: 'Feito para celular', descricao: 'Sem texto cortado, botões fáceis de tocar.' },
+  { numero: 'II', titulo: 'Claro e escuro', descricao: 'Segue o aparelho e troca com um toque.' },
+  { numero: 'III', titulo: 'Fácil de ler', descricao: 'Alto contraste e avisos que não dependem só de cor.' },
+  { numero: 'IV', titulo: 'Sem tela branca', descricao: 'Carrega sem piscar nem pular elementos.' },
+  { numero: 'V', titulo: 'Avisa se falhar', descricao: 'Erro claro com botão para tentar de novo.' },
+  { numero: 'VI', titulo: 'Leve no 4G', descricao: 'Rápido fora do Wi-Fi e bonito no WhatsApp.' },
 ]
 
 export const frentes = [
@@ -309,8 +279,8 @@ export const frentes = [
   },
   {
     id: 'pwa',
-    titulo: 'Apps Instaláveis',
-    resumo: 'Aplicativos instalados direto na tela inicial do celular sem taxas de loja.',
+    titulo: 'Apps PWA',
+    resumo: 'App de navegador instalável no celular, sem loja.',
     baseValor: 2200,
     manutencaoPercentual: 0.04,
     manutencaoMinima: 60,
@@ -463,8 +433,7 @@ export const modelosDemonstracao = [
     nome: 'Barbearia Corte Firme',
     formato: 'Página Única',
     url: '/modelo-barbearia/',
-    resumo:
-      'Visual industrial urbano para prestador local com serviços, galeria, horários e WhatsApp direto.',
+    resumo: 'Visual industrial urbano com serviços, horários e WhatsApp.',
   },
   {
     id: 'modelo-clinica',
@@ -472,8 +441,7 @@ export const modelosDemonstracao = [
     nome: 'Clínica Raiz Vital',
     formato: 'Site Completo',
     url: '/modelo-clinica/',
-    resumo:
-      'Visual sereno de saúde com páginas separadas de especialidades, equipe, dúvidas e pré-agendamento.',
+    resumo: 'Multipáginas com especialidades, equipe, dúvidas e agendamento.',
   },
   {
     id: 'modelo-padaria-admin',
@@ -481,8 +449,7 @@ export const modelosDemonstracao = [
     nome: "Padaria Trigo D'Ouro",
     formato: 'Site Gerenciável',
     url: '/modelo-padaria-admin/',
-    resumo:
-      'Visual artesanal com Painel do Funcionário completo em três abas, cargos e senha provisória.',
+    resumo: 'Vitrine com Painel do Funcionário completo em três abas.',
   },
   {
     id: 'modelo-oficina-sistema',
@@ -490,8 +457,7 @@ export const modelosDemonstracao = [
     nome: 'Oficina Ponto Certo',
     formato: 'Sistema com Login',
     url: '/modelo-oficina-sistema/',
-    resumo:
-      'Visual técnico automotivo com área isolada do cliente, ordens de serviço e painel da equipe.',
+    resumo: 'Área isolada do cliente, ordens de serviço e painel.',
   },
 ]
 
@@ -502,9 +468,8 @@ export const projetosPublicados = [
     categoria: 'Sites',
     status: 'Publicado',
     url: 'https://associacaogenebra.web.app',
-    resumo:
-      'Portal oficial das Associações de Moradores do Bairro Genebra, reunindo notícias, serviços locais, galeria de ações e canais de contato.',
-    destaques: ['Portal institucional', 'Notícias e serviços', 'Acesso público em produção'],
+    resumo: 'Portal institucional com notícias, serviços e galeria.',
+    destaques: ['Portal público', 'Notícias e serviços'],
   },
   {
     id: 'guia-bula',
@@ -512,9 +477,35 @@ export const projetosPublicados = [
     categoria: 'Agentes de IA',
     status: 'Publicado',
     url: 'https://guiabula.web.app',
-    resumo:
-      'Aplicativo instalável e assistente de IA com busca híbrida sobre mais de 72.000 apresentações oficiais da ANVISA, perfil de saúde familiar e cartão offline com QR.',
-    destaques: ['Base oficial ANVISA', 'App instalável offline', 'Cartão de saúde com QR'],
+    resumo: 'Assistente e PWA com busca híbrida em mais de 72 mil apresentações da ANVISA.',
+    destaques: ['Base ANVISA', 'Busca híbrida', 'PWA offline'],
+  },
+  {
+    id: 'lore-weavery',
+    nome: 'Lore Weavery',
+    categoria: 'Agentes de IA',
+    status: 'Publicado',
+    url: 'https://loreweavery.web.app',
+    resumo: 'Plataforma de RPG com agentes de IA e memória isolada.',
+    destaques: ['Multiagentes', 'Memória isolada'],
+  },
+  {
+    id: 'aeon-mistical',
+    nome: 'AEON Mistical',
+    categoria: 'Agentes de IA',
+    status: 'Publicado',
+    url: 'https://cabalahtarot.web.app',
+    resumo: 'Plataforma de estudo com Mini-RAG embarcado e entropia criptográfica.',
+    destaques: ['Mini-RAG', 'Motor criptográfico'],
+  },
+  {
+    id: 'kinklink',
+    nome: 'KinkLink',
+    categoria: 'Apps PWA',
+    status: 'Publicado',
+    url: 'https://kinklink-a4607.web.app',
+    resumo: 'App PWA de cartas com match mútuo privado em tempo real.',
+    destaques: ['App de navegador', 'Tempo real'],
   },
 ]
 
