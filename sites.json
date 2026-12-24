@@ -6,7 +6,8 @@
       "slug": "nosso-lar-moveis",
       "nome": "Nosso Lar Móveis e Modulados",
       "categoria": "sites comerciais",
-      "pasta": "sites comerciais/nosso lar - Proposta"
+      "pasta": "sites comerciais/nosso lar - Proposta",
+      "visivel": false
     }
   ]
 }

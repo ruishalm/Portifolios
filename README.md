@@ -63,29 +63,23 @@ demonstração** (admin só visual, dados no navegador).
 
 ## Deploy automático (push na main)
 
-`.github/workflows/deploy.yml`: todo push na `main` builda na raiz e
-publica Hosting + rules de Firestore/Storage em
-`rafamunhozdev.web.app`. Também dá pra rodar na mão em
-GitHub → Actions → "Deploy rafamunhozdev" → Run workflow.
-A config web `VITE_FIREBASE_*` fica no próprio workflow porque é
-pública (vai no JS publicado; segurança é das rules).
+`.github/workflows/deploy-firebase.yml`: todo push na `main` builda na raiz e
+publica Hosting + rules de Firestore/Storage em `rafamunhozdev.web.app`.
+Também dá pra disparar manualmente em GitHub → Actions → "Deploy Firebase Hosting" → Run workflow.
 
-Falta uma vez só, a chave da conta de serviço (nunca vai pro git nem
-pro chat):
+A autenticação usa **Workload Identity Federation (OIDC)** direto no Google Cloud —
+**sem chave JSON privada** (o projeto tem política que bloqueia chaves estáticas).
+O provider aceita apenas tokens assinados pelo GitHub para o repositório
+`ruishalm/Portifolios` na branch `main`.
 
-1. Console Firebase do projeto `rafamunhozdev` → engrenagem
-   (Configurações do projeto) → aba **Contas de serviço** →
-   **Gerar nova chave privada** → confirmar. Baixa um arquivo `.json`.
-2. GitHub, repo `Portifolios` → **Settings** →
-   **Secrets and variables** → **Actions** → **New repository secret**.
-3. Name: `FIREBASE_SERVICE_ACCOUNT_RAFAMUNHOZDEV`. Secret: colar o
-   conteúdo inteiro do `.json` baixado. **Add secret**.
-4. Apagar o `.json` da máquina depois de colar.
-5. GitHub → **Actions** → "Deploy rafamunhozdev" → **Run workflow**
-   (ou qualquer push novo na `main`) e conferir verde.
+Secrets opcionais no GitHub (`Settings` → `Secrets and variables` → `Actions`):
 
-Sem o secret, o workflow para no primeiro passo com essa instrução e
-não publica nada.
+- `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`,
+  `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`,
+  `VITE_FIREBASE_APP_ID`, `VITE_FIREBASE_MEASUREMENT_ID` (para ligar o Firebase real
+  no build dos protótipos; sem eles roda em modo demonstração).
+- `VITE_CHAT_API_URL` (URL do Cloudflare Worker do assistente Rui em `workers/chat-proxy/`;
+  sem ela, o Rui responde pela base oficial local).
 
 ## Estado do projeto Firebase (configurado em 23/dez/2026)
 
