@@ -19,11 +19,14 @@ const diferenciais = [
 export default function Hero() {
   return (
     <section id="topo" className={styles.hero} aria-labelledby="hero-titulo">
-      <div className={styles.container}>
-        <div className={styles.conteudo}>
+      <div className={styles.moldura}>
+        <div className={styles.container}>
           <p className={styles.eyebrow}>
             <span className={styles.tracoLatao} aria-hidden="true" />
-            <span>{barbearia.nome} — Centro</span>
+            <IconeTesoura size={16} />
+            <span>{barbearia.nome} · Oficina de Estilo</span>
+            <IconeNavalha size={16} />
+            <span className={styles.tracoLatao} aria-hidden="true" />
           </p>
 
           <h1 id="hero-titulo" className={styles.titulo}>
@@ -31,8 +34,7 @@ export default function Hero() {
           </h1>
 
           <p className={styles.descricao}>
-            Tesoura, máquina e navalha com acabamento limpo, café passado na recepção e
-            horário reservado direto pelo WhatsApp para você não perder tempo em fila.
+            Tesoura, máquina e navalha com acabamento limpo e horário marcado direto no WhatsApp.
           </p>
 
           <div className={styles.acoes}>
@@ -56,54 +58,37 @@ export default function Hero() {
             {diferenciais.map((item) => (
               <li key={item.id} className={styles.itemDiferencial}>
                 <span className={styles.iconeCheck}>
-                  <IconeCheck size={16} />
+                  <IconeCheck size={14} />
                 </span>
                 <span>{item.texto}</span>
               </li>
             ))}
           </ul>
+
+          <dl className={styles.faixaInfo} aria-label="Endereço e horários da barbearia">
+            <div className={styles.colunaInfo}>
+              <dt>
+                <IconePin size={15} />
+                <span>Endereço</span>
+              </dt>
+              <dd>{barbearia.endereco}</dd>
+            </div>
+            <div className={styles.colunaInfo}>
+              <dt>
+                <IconeRelogio size={15} />
+                <span>Terça a sexta</span>
+              </dt>
+              <dd>09:00 às 20:00</dd>
+            </div>
+            <div className={styles.colunaInfo}>
+              <dt>
+                <IconeRelogio size={15} />
+                <span>Sábado</span>
+              </dt>
+              <dd>08:30 às 18:00</dd>
+            </div>
+          </dl>
         </div>
-
-        <aside className={styles.painelOficina} aria-label="Resumo rápido da barbearia">
-          <div className={styles.cartaoPainel}>
-            <div className={styles.topoCartao}>
-              <span className={styles.seloOficina}>Oficina de estilo</span>
-              <div className={styles.parIcones}>
-                <IconeTesoura size={20} />
-                <IconeNavalha size={20} />
-              </div>
-            </div>
-
-            <div className={styles.emblemaCentral}>
-              <span className={styles.monograma} aria-hidden="true">CF</span>
-              <p className={styles.lema}>Precisão industrial. Ritual clássico.</p>
-            </div>
-
-            <dl className={styles.fichaRapida}>
-              <div className={styles.linhaFicha}>
-                <dt>
-                  <IconePin size={17} />
-                  <span>Endereço</span>
-                </dt>
-                <dd>{barbearia.endereco}</dd>
-              </div>
-              <div className={styles.linhaFicha}>
-                <dt>
-                  <IconeRelogio size={17} />
-                  <span>Terça a sexta</span>
-                </dt>
-                <dd>09:00 às 20:00</dd>
-              </div>
-              <div className={styles.linhaFicha}>
-                <dt>
-                  <IconeRelogio size={17} />
-                  <span>Sábado</span>
-                </dt>
-                <dd>08:30 às 18:00</dd>
-              </div>
-            </dl>
-          </div>
-        </aside>
       </div>
     </section>
   )

@@ -103,14 +103,14 @@ export function Home({ theme, onToggleTheme, onOpenAbout }) {
                   fill="none"
                   aria-hidden="true"
                 >
-                  <ellipse cx="120" cy="118" rx="88" ry="12" fill="currentColor" opacity="0.16" />
+                  <ellipse cx="120" cy="118" rx="88" ry="12" fill="currentColor" opacity="0.2" />
                   <path
                     d="M44 102c0-36 34-62 76-62s76 26 76 62c0 8-6 14-14 14H58c-8 0-14-6-14-14Z"
                     fill="currentColor"
                   />
                   <path
                     d="M84 56c6 12 6 26 0 38M120 48c7 14 7 30 0 44M156 56c6 12 6 26 0 38"
-                    stroke="var(--surface)"
+                    stroke="#9a4e1c"
                     strokeWidth="5"
                     strokeLinecap="round"
                   />
@@ -119,15 +119,12 @@ export function Home({ theme, onToggleTheme, onOpenAbout }) {
                     stroke="currentColor"
                     strokeWidth="3.5"
                     strokeLinecap="round"
-                    opacity="0.7"
+                    opacity="0.82"
                   />
                 </svg>
-              </div>
-              <div className={styles.heroCardCaption}>
-                <h2 className={styles.heroCardTitle}>Vitrine integrada ao balcão</h2>
-                <p className={styles.heroCardText}>
-                  Os pães e quitandas abaixo são carregados diretamente do Painel do Funcionário.
-                </p>
+                <span className={styles.heroArchBadge}>
+                  Fornadas do dia · Painel ao vivo
+                </span>
               </div>
             </aside>
           </div>

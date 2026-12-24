@@ -16,15 +16,19 @@
 }
 
 .hero {
-  padding: 2rem 0 2.5rem;
+  padding: 2rem 0 2.25rem;
   border-bottom: 1px solid var(--border);
-  background-color: var(--surface);
+  background: linear-gradient(135deg, #fdf6ea 0%, #f3e3c9 100%);
+}
+
+:global([data-theme='dark']) .hero {
+  background: linear-gradient(135deg, #1b140f 0%, #2a1d14 100%);
 }
 
 .heroGrid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.75rem;
+  gap: 2rem;
   align-items: center;
 }
 
@@ -32,6 +36,7 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  order: 2;
 }
 
 .kicker {
@@ -39,11 +44,11 @@
   align-items: center;
   gap: 0.45rem;
   align-self: flex-start;
-  padding: 0.35rem 0.75rem;
+  padding: 0.35rem 0.85rem;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background-color: var(--surface-alt);
-  color: var(--text);
+  background-color: var(--surface);
+  color: var(--accent);
   font-size: 0.8125rem;
   font-weight: 700;
 }
@@ -51,16 +56,16 @@
 .heroTitle {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 6vw, 3.25rem);
+  font-size: clamp(2rem, 5.5vw, 3.2rem);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.08;
   letter-spacing: -0.02em;
 }
 
 .heroLead {
   margin: 0;
-  max-width: 54ch;
-  font-size: 1.0625rem;
+  max-width: 52ch;
+  font-size: 1.05rem;
   color: var(--muted);
 }
 
@@ -78,8 +83,8 @@
   justify-content: center;
   gap: 0.5rem;
   min-height: 46px;
-  padding: 0.75rem 1.25rem;
-  border-radius: var(--radius-sm);
+  padding: 0.75rem 1.45rem;
+  border-radius: 999px;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
@@ -97,7 +102,7 @@
 
 .secondaryBtn {
   border: 1px solid var(--border);
-  background-color: var(--bg);
+  background-color: var(--surface);
   color: var(--text);
 }
 
@@ -106,47 +111,50 @@
 }
 
 .heroCard {
-  padding: 1.35rem;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border);
-  background-color: var(--bg);
-  box-shadow: var(--shadow-soft);
+  order: 1;
+  display: flex;
+  justify-content: center;
 }
 
 .heroArtFrame {
+  width: 100%;
+  max-width: 390px;
+  min-height: 360px;
+  padding: 2.75rem 1.75rem 1.5rem;
+  border-radius: 999px 999px 24px 24px;
+  background-color: #9a4e1c;
+  color: #fff8ee;
+  box-shadow: var(--shadow-elevated);
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  aspect-ratio: 16 / 10;
-  margin-bottom: 1rem;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background-color: var(--surface-alt);
-  color: var(--accent);
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+:global([data-theme='dark']) .heroArtFrame {
+  background-color: #7a3b14;
 }
 
 .heroArtSvg {
-  width: min(220px, 72%);
+  width: min(230px, 82%);
   height: auto;
+  margin-top: auto;
+  margin-bottom: auto;
 }
 
-.heroCardCaption {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.heroCardTitle {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.15rem;
+.heroArchBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  background-color: rgba(255, 248, 238, 0.16);
+  border: 1px solid rgba(255, 248, 238, 0.45);
+  color: #fff8ee;
+  font-size: 0.8rem;
   font-weight: 700;
-}
-
-.heroCardText {
-  margin: 0;
-  font-size: 0.9375rem;
-  color: var(--muted);
+  text-align: center;
 }
 
 .section {
@@ -431,12 +439,21 @@
 
 @media (min-width: 900px) {
   .hero {
-    padding: 3.25rem 0 3.5rem;
+    padding: 2.5rem 0 2.75rem;
   }
 
   .heroGrid {
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 2.5rem;
+    grid-template-columns: 0.88fr 1.12fr;
+    gap: 3rem;
+  }
+
+  .heroCard {
+    order: 1;
+    justify-content: flex-start;
+  }
+
+  .heroContent {
+    order: 2;
   }
 
   .pillarsGrid {

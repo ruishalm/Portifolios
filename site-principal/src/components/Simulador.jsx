@@ -341,6 +341,14 @@ export default function Simulador({ frenteId = 'sites' }) {
                           key={preset.id}
                           className={`${styles.modeloCard} ${ativo ? styles.modeloCardAtivo : ''}`}
                         >
+                          <div className={styles.modeloBrowserBar} aria-hidden="true">
+                            <span className={styles.browserDots}>
+                              <span />
+                              <span />
+                              <span />
+                            </span>
+                            <span className={styles.browserUrl}>{preset.urlModelo}</span>
+                          </div>
                           <div className={styles.modeloCapaWrap}>
                             <img
                               src={preset.capaModelo}
