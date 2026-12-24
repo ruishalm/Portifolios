@@ -2,9 +2,14 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  background-color: var(--surface);
-  border-bottom: 1px solid var(--border);
+  background-color: #0f2747;
+  color: #f4f7fb;
+  border-bottom: 3px solid #e8a838;
   box-shadow: var(--shadow-sm);
+}
+
+:global([data-theme='dark']) .header {
+  background-color: #0a1626;
 }
 
 .container {
@@ -28,6 +33,7 @@
   text-decoration: none;
   min-height: 44px;
   min-width: 0;
+  color: #f4f7fb;
 }
 
 .marcaIcone {
@@ -37,9 +43,9 @@
   width: 40px;
   height: 40px;
   flex-shrink: 0;
-  border-radius: 0.6rem;
-  background-color: var(--accent);
-  color: var(--on-accent);
+  border-radius: 4px;
+  background-color: #e8a838;
+  color: #0f2747;
 }
 
 .marcaTextos {
@@ -53,12 +59,12 @@
   font-size: 1.05rem;
   font-weight: 700;
   line-height: 1.15;
-  color: var(--text);
+  color: #f4f7fb;
 }
 
 .marcaSub {
   font-size: 0.75rem;
-  color: var(--muted);
+  color: #c6d4e8;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -78,10 +84,10 @@
   min-width: 44px;
   min-height: 44px;
   padding: 0.5rem;
-  border-radius: 0.55rem;
-  border: 1px solid var(--border);
-  background-color: var(--surface-alt);
-  color: var(--text);
+  border-radius: 4px;
+  border: 1px solid #254570;
+  background-color: #16335b;
+  color: #f4f7fb;
   cursor: pointer;
 }
 
@@ -92,10 +98,10 @@
   gap: 0.4rem;
   min-height: 44px;
   padding: 0.5rem 0.85rem;
-  border-radius: 0.55rem;
-  border: 1px solid var(--border);
-  background-color: var(--surface-alt);
-  color: var(--text);
+  border-radius: 4px;
+  border: 1px solid #254570;
+  background-color: #16335b;
+  color: #f4f7fb;
   font-weight: 600;
   font-size: 0.9rem;
   cursor: pointer;
@@ -107,7 +113,7 @@
   gap: 0.75rem;
   padding-top: 0.85rem;
   margin-top: 0.75rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid #254570;
 }
 
 .navAberto {
@@ -128,22 +134,23 @@
   align-items: center;
   min-height: 44px;
   padding: 0.55rem 0.85rem;
-  border-radius: 0.55rem;
+  border-radius: 4px;
   text-decoration: none;
   font-weight: 600;
   font-size: 0.95rem;
-  color: var(--text);
+  color: #e4ecf6;
   border: 1px solid transparent;
 }
 
 .link:hover {
-  background-color: var(--surface-alt);
+  background-color: #16335b;
+  color: #ffffff;
 }
 
 .linkAtivo {
-  background-color: var(--surface-alt);
-  border-color: var(--accent);
-  color: var(--accent);
+  background-color: #1c3e6e;
+  border-color: #e8a838;
+  color: #ffffff;
 }
 
 .acoesNav {
@@ -160,19 +167,27 @@
   gap: 0.45rem;
   min-height: 44px;
   padding: 0.55rem 0.9rem;
-  border-radius: 0.55rem;
-  font-weight: 600;
-  font-size: 0.9rem;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.88rem;
   cursor: pointer;
-  border: 1px solid var(--border);
-  background-color: var(--surface);
-  color: var(--text);
+  border: 1px solid #254570;
+  background-color: #16335b;
+  color: #f4f7fb;
+}
+
+.botaoTemaDesktop:hover {
+  background-color: #1c3e6e;
 }
 
 .botaoSobre {
-  border-color: var(--amber-border);
-  background-color: var(--amber-bg);
-  color: var(--amber);
+  border-color: #e8a838;
+  background-color: #fdf2dc;
+  color: #6e3f00;
+}
+
+.botaoSobre:hover {
+  background-color: #f7e3bc;
 }
 
 .botaoTemaDesktop {
