@@ -107,6 +107,49 @@ export default function Home() {
         </div>
       </section>
 
+      <section className={styles.secaoAlt} aria-labelledby="titulo-estrutura">
+        <div className={styles.container}>
+          <div className={styles.cabecalhoSecao}>
+            <h2 id="titulo-estrutura" className={styles.tituloSecao}>
+              Estrutura da oficina
+            </h2>
+            <p className={styles.subtituloSecao}>
+              Equipamentos de diagnóstico eletrônico e box organizado para cada revisão.
+            </p>
+          </div>
+
+          <div className={styles.gradeEstrutura}>
+            <figure className={styles.cardEstrutura}>
+              <div className={styles.frameEstrutura}>
+                <img
+                  src={`${import.meta.env.BASE_URL}img/bancada-diagnostico.jpg`}
+                  alt="Bancada de oficina moderna com tablet de diagnóstico eletrônico junto ao motor"
+                  loading="lazy"
+                  className={styles.fotoEstrutura}
+                />
+              </div>
+              <figcaption className={styles.legendaEstrutura}>
+                Diagnóstico eletrônico computadorizado
+              </figcaption>
+            </figure>
+
+            <figure className={styles.cardEstrutura}>
+              <div className={styles.frameEstrutura}>
+                <img
+                  src={`${import.meta.env.BASE_URL}img/revisao-mecanica.jpg`}
+                  alt="Mecânico inspecionando freios a disco e suspensão em elevador hidráulico"
+                  loading="lazy"
+                  className={styles.fotoEstrutura}
+                />
+              </div>
+              <figcaption className={styles.legendaEstrutura}>
+                Inspeção técnica de freios e suspensão
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
       <section className={styles.secao} aria-labelledby="titulo-servicos">
         <div className={styles.container}>
           <div className={styles.cabecalhoSecao}>

@@ -87,6 +87,16 @@ export function Header({ theme, onToggleTheme, onOpenAbout, variant = 'home' }) 
 
   return (
     <header className={styles.header}>
+      <div className={styles.portfolioBar}>
+        <div className={styles.portfolioInner}>
+          <a href="/" className={styles.portfolioBack}>
+            <IconArrowLeft size={15} />
+            <span>Voltar ao portfólio</span>
+          </a>
+          <span className={styles.portfolioTag}>Modelo Nível III</span>
+        </div>
+      </div>
+
       <div className={styles.inner}>
         <Link to="/" className={styles.brand}>
           <span className={styles.brandMark}>

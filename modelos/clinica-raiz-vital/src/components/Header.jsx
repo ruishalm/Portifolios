@@ -2,6 +2,7 @@ import { useEffect, useId, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { navegacao, siteConfig } from '../data/site'
 import {
+  ArrowLeftIcon,
   CloseIcon,
   InfoIcon,
   LeafMark,
@@ -41,7 +42,10 @@ export function Header({ theme, onToggleTheme, onOpenModeloModal, modelTriggerRe
     <header className={styles.header}>
       <div className={styles.utilityBar}>
         <div className={styles.utilityInner}>
-          <span className={styles.utilityTag}>Modelo demonstrativo Nível II</span>
+          <a href="/" className={styles.backLink}>
+            <ArrowLeftIcon size={15} />
+            <span>Voltar ao portfólio</span>
+          </a>
           <button
             ref={modelTriggerRef}
             type="button"
