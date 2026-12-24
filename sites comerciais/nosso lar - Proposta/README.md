@@ -15,13 +15,17 @@ Sem preços no site: valor é fechado no orçamento, como a loja já trabalha.
 Este site é a instância `siteId = nosso-lar-moveis` do projeto
 **rafamunhozdev** (arquitetura completa no README da raiz do repo):
 
-- Apresentação: `rafamunhozdev.web.app/nosso-lar-moveis/`, admin em `/admin`
-- Firestore: `sites/nosso-lar-moveis/projetos`, allowlist em
-  `sites/nosso-lar-moveis/config/admins`
+- Apresentação: `rafamunhozdev.web.app/nosso-lar-moveis/`, Painel do
+  funcionário em `/admin` (ou `/painel`)
+- Firestore: `sites/nosso-lar-moveis/projetos`, `funcionarios`, `cargos`,
+  `fornecedores`; allowlist legada em `config/admins`, só bootstrap
 - Storage: `sites/nosso-lar-moveis/projetos/`
-- Auth: claim `sites: ["nosso-lar-moveis"]` ou e-mail na allowlist;
-  claim `admin: true` é o dono. Login do `/admin` só por e-mail e senha,
-  sem botão de entrar com Google
+- Auth: e-mail/senha por funcionário, sem botão de entrar com Google.
+  `gerencia@gerencia.com` tem plenos poderes e cria as outras contas no
+  painel, com cargo e senha provisória; primeiro acesso troca a senha.
+  Permissões vivem em `funcionarios/{uid}` e as rules respeitam cada uma:
+  contatar clientes, criar/apagar postagens, editar fornecedores,
+  gerenciar equipe, plenos poderes
 
 ## Rodar sozinho (dev)
 
@@ -58,7 +62,9 @@ com as fotos que a própria loja sobe pelo `/admin`.
 ## Estrutura
 
 - `src/components/` — Header, Hero, Ambientes, Galeria, ComoFunciona, Horarios, Instagram, Footer (cada um com seu `.module.css`)
-- `src/pages/` — Home e Admin
+- `src/components/painel/` — AbaPostagens, AbaEquipe, AbaFornecedores do Painel do funcionário
+- `src/pages/` — Home e Admin (Painel do funcionário)
 - `src/lib/firebase.js` — inicialização preguiçosa, só com config presente
 - `src/lib/projetos.js` — projetos segmentados em `sites/{siteId}/projetos`
+- `src/lib/painel.js` — sessão, cargos, equipe e fornecedores do painel
 - `src/data/site.js` — `siteId`/`categoria` da instância + dados da loja
