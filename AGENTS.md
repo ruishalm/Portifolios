@@ -33,6 +33,7 @@ Estas regras valem para **todos os protótipos e sites** deste repositório (exc
 - **Zero pulo de layout (CLS)**: reservar altura ou `aspect-ratio` em imagens, mídia e skeletons para impedir deslocamento visual durante o carregamento.
 - **Sem emojis**: nunca usar emojis em interfaces, botões, títulos ou textos dos sites; quando houver necessidade de apoio visual, usar ícones vetoriais limpos (SVG).
 - **Redação direta e decidida**: escolher um único termo claro para cada título, botão ou rótulo; evitar parênteses com nome alternativo (`texto (texto alternativo)`, `Nome (Outro Nome)`) e termos dobrados com barra (`Nome/OutroNome`).
+- **Texto enxuto estilo Caveman**: frases curtas, secas e diretas; evitar textos longos, descrições redundantes e cards superexplicativos.
 
 ## 5. Verificação Obrigatória (Nunca entregar sem checar)
 - **Sempre testar se não quebrou** após criar ou editar qualquer site/componente:
