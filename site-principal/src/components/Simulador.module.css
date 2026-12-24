@@ -1,0 +1,751 @@
+.secao {
+  padding: 2.75rem 1rem;
+  border-bottom: 4px double var(--border-strong);
+  background: var(--bg);
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.cabecalho {
+  margin-bottom: 1.5rem;
+}
+
+.tag {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent-ink);
+}
+
+.titulo {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 5vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.faixaTransparencia {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  background: var(--status-warn-bg);
+  color: var(--status-warn-text);
+  border: 2px solid var(--status-warn-border);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.faixaTransparencia svg {
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+
+.abas {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.aba {
+  min-height: 48px;
+  padding: 0.6rem 0.75rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--border-strong);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.aba:hover {
+  background: var(--surface-alt);
+}
+
+.abaAtiva {
+  background: var(--accent);
+  color: var(--accent-text);
+  box-shadow: 3px 3px 0 var(--border-strong);
+}
+
+.abaAtiva:hover {
+  background: var(--accent-hover);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.configurador {
+  min-width: 0;
+}
+
+.resumoFrente {
+  margin: 0 0 1.25rem;
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.bloco {
+  margin-bottom: 1.75rem;
+  padding: 1.1rem;
+  background: var(--surface);
+  border: 2px solid var(--border-strong);
+}
+
+.subtitulo {
+  margin: 0 0 0.9rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1.5px solid var(--border);
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.presets {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.presetBtn {
+  text-align: left;
+  min-height: 44px;
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  background: var(--bg);
+  color: var(--text);
+  border: 2px solid var(--border);
+  cursor: pointer;
+}
+
+.presetBtn:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-alt);
+}
+
+.presetAtivo {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-accent);
+  background: var(--surface-alt);
+}
+
+.presetTopo {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.presetNumeral {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent-ink);
+}
+
+.badgeAtivo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.45rem;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.presetNome {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.presetResumo {
+  font-size: 0.87rem;
+  color: var(--text-muted);
+}
+
+.avisoLive {
+  margin: 0.9rem 0 0;
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  background: var(--surface-alt);
+  border: 1.5px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.avisoLive svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.subPresets {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.subPresetsLabel {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-ink);
+}
+
+.subPresetsGrade {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+}
+
+.subPresetBtn {
+  text-align: left;
+  padding: 0.75rem;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+}
+
+.subPresetBtn:hover {
+  border-color: var(--border-strong);
+}
+
+.subPresetAtivo {
+  border: 2px solid var(--accent-ink);
+  background: var(--surface-alt);
+}
+
+.subPresetNome {
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.subPresetResumo {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.listaModulos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.modulo {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  min-height: 48px;
+}
+
+.modulo:hover {
+  border-color: var(--border-strong);
+}
+
+.moduloMarcado {
+  border: 2px solid var(--border-strong);
+  box-shadow: 3px 3px 0 var(--accent);
+  background: var(--surface-alt);
+}
+
+.checkbox {
+  width: 22px;
+  height: 22px;
+  margin: 0.1rem 0 0;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.moduloCorpo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.moduloTopo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+}
+
+.moduloTitulo {
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+
+.moduloValor {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--accent-ink);
+  white-space: nowrap;
+}
+
+.moduloDesc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.moduloBadge {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 0.2rem;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.moduloNota {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.dominioDica {
+  margin: 0 0 0.85rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.dominioForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.dominioInput {
+  min-height: 46px;
+  padding: 0.65rem 0.85rem;
+  background: var(--bg);
+  color: var(--text);
+  border: 2px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+}
+
+.dominioBtn {
+  min-height: 46px;
+  padding: 0.65rem 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--text);
+  color: var(--bg);
+  border: 2px solid var(--border-strong);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.dominioBtn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.dominioStatusBox {
+  margin-top: 0.9rem;
+  min-height: 68px;
+}
+
+.dominioEmpty {
+  margin: 0;
+  padding: 0.85rem;
+  border: 1.5px dashed var(--border);
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.dominioSkeleton {
+  min-height: 68px;
+  padding: 0.85rem;
+  border: 1.5px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.skeletonLinhaMaior,
+.skeletonLinhaMenor {
+  display: block;
+  height: 14px;
+  background: linear-gradient(90deg, var(--skeleton-a) 25%, var(--skeleton-b) 50%, var(--skeleton-a) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite linear;
+}
+
+.skeletonLinhaMaior {
+  width: 68%;
+}
+
+.skeletonLinhaMenor {
+  width: 44%;
+}
+
+.statusOk,
+.statusWarn,
+.statusErro {
+  padding: 0.85rem;
+  border: 2px solid;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.statusOk {
+  background: var(--status-ok-bg);
+  border-color: var(--status-ok-border);
+  color: var(--status-ok-text);
+}
+
+.statusWarn {
+  background: var(--status-warn-bg);
+  border-color: var(--status-warn-border);
+  color: var(--status-warn-text);
+}
+
+.statusErro {
+  background: var(--status-err-bg);
+  border-color: var(--status-err-border);
+  color: var(--status-err-text);
+}
+
+.statusLinha {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+}
+
+.statusDetalhe {
+  margin: 0;
+  font-size: 0.84rem;
+}
+
+.btnIncluirDominio,
+.btnSecundarioPequeno {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--border-strong);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.resumo {
+  min-width: 0;
+}
+
+.resumoCard {
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 2px solid var(--border-strong);
+  box-shadow: var(--shadow-brutal);
+}
+
+.resumoEyebrow {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+
+.resumoModo {
+  margin: 0 0 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.resumoNumeral {
+  padding: 0.1rem 0.45rem;
+  border: 1.5px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+}
+
+.valorCaixa {
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background: var(--bg);
+  border: 2px solid var(--border-strong);
+  border-left: 6px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.valorLabel {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.valorFaixa {
+  font-family: var(--font-mono);
+  font-size: clamp(1.2rem, 4.5vw, 1.55rem);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.valorRef {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.manutencaoBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.85rem;
+  margin-bottom: 1rem;
+  background: var(--surface-alt);
+  border: 1.5px solid var(--border-strong);
+  cursor: pointer;
+}
+
+.manutencaoCorpo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.manutencaoTitulo {
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.manutencaoDesc {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.manutencaoValor {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  color: var(--accent-ink);
+}
+
+.listaResumo {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.listaResumo li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.86rem;
+}
+
+.listaResumo li span:last-child {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.notasExternas {
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  border: 1.5px dashed var(--border-strong);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.notasTitulo {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.notasExternas ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.avisoNegociacao {
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  border-left: 3px solid var(--border-strong);
+  padding-left: 0.7rem;
+}
+
+.acoesResumo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.btnEnviar,
+.btnCopiar {
+  min-height: 48px;
+  padding: 0.7rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 2px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btnEnviar {
+  background: var(--accent);
+  color: var(--accent-text);
+  box-shadow: 3px 3px 0 var(--border-strong);
+}
+
+.btnEnviar:hover {
+  background: var(--accent-hover);
+}
+
+.btnCopiar {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.btnCopiar:hover {
+  background: var(--surface-alt);
+}
+
+.feedbackOk,
+.feedbackErro {
+  margin: 0.75rem 0 0;
+  padding: 0.55rem 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1.5px solid;
+  font-size: 0.84rem;
+}
+
+.feedbackOk {
+  background: var(--status-ok-bg);
+  border-color: var(--status-ok-border);
+  color: var(--status-ok-text);
+}
+
+.feedbackErro {
+  background: var(--status-err-bg);
+  border-color: var(--status-err-border);
+  color: var(--status-err-text);
+}
+
+@media (min-width: 640px) {
+  .abas {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .presets {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .subPresetsGrade {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dominioForm {
+    flex-direction: row;
+  }
+
+  .dominioInput {
+    flex: 1;
+  }
+}
+
+@media (min-width: 980px) {
+  .secao {
+    padding: 4rem 1.5rem;
+  }
+
+  .layout {
+    grid-template-columns: 1.45fr 1fr;
+    gap: 2rem;
+  }
+
+  .resumo {
+    position: sticky;
+    top: 5.5rem;
+  }
+}
