@@ -20,7 +20,8 @@ Este site é a instância `siteId = nosso-lar-moveis` do projeto
   `sites/nosso-lar-moveis/config/admins`
 - Storage: `sites/nosso-lar-moveis/projetos/`
 - Auth: claim `sites: ["nosso-lar-moveis"]` ou e-mail na allowlist;
-  claim `admin: true` é o dono
+  claim `admin: true` é o dono. Login do `/admin` só por e-mail e senha,
+  sem botão de entrar com Google
 
 ## Rodar sozinho (dev)
 

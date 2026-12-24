@@ -6,6 +6,8 @@ import { ambientes } from '../data/site.js'
 import styles from './Admin.module.css'
 
 // Área da loja: login + postar foto de projeto.
+// Login só por e-mail e senha, sem botão de entrar com Google
+// (o provedor Google continua ativo no Firebase, só não aparece aqui).
 // Sem Firebase configurado é demonstração visual (ver README) — não é login de verdade.
 export default function Admin() {
   const [logado, setLogado] = useState(false)
