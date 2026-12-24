@@ -52,12 +52,24 @@ function identificarPreset(frente, ids) {
   return match ? match.id : 'custom'
 }
 
+function calcularValorPreset(frente, preset) {
+  if (!Array.isArray(preset.modulos)) return frente.baseValor
+  return (
+    frente.baseValor +
+    preset.modulos.reduce((acc, id) => {
+      const mod = frente.modulos.find((item) => item.id === id)
+      return acc + (mod ? mod.valor : 0)
+    }, 0)
+  )
+}
+
 export default function Simulador({ frenteId = 'sites' }) {
   const [selecionados, setSelecionados] = useState([])
   const [presetAtivo, setPresetAtivo] = useState('nivel-1')
   const [subPresetAtivo, setSubPresetAtivo] = useState('')
   const [avisoAjuste, setAvisoAjuste] = useState('')
   const [modalidade, setModalidade] = useState('plano12')
+  const [mostrarExtras, setMostrarExtras] = useState(false)
 
   const [dominioInput, setDominioInput] = useState('')
   const [dominioEstado, setDominioEstado] = useState('empty')
@@ -79,13 +91,15 @@ export default function Simulador({ frenteId = 'sites' }) {
     setPresetAtivo(primeiro.id)
     setSubPresetAtivo('')
     setAvisoAjuste('')
+    setMostrarExtras(false)
     setCopiaStatus('idle')
   }, [frenteId])
 
   function aplicarPreset(preset) {
     if (preset.id === 'custom') {
       setPresetAtivo('custom')
-      setAvisoAjuste('Modo Sob Medida ativado. Marque os recursos desejados abaixo.')
+      setMostrarExtras(true)
+      setAvisoAjuste('Sob Medida ativo. Marque os recursos abaixo.')
       setCopiaStatus('idle')
       return
     }
@@ -93,7 +107,8 @@ export default function Simulador({ frenteId = 'sites' }) {
     setSelecionados(proximos)
     setPresetAtivo(preset.id)
     setSubPresetAtivo('')
-    setAvisoAjuste(`Nível ${preset.numeral} selecionado: ${preset.nome}.`)
+    setMostrarExtras(false)
+    setAvisoAjuste(`Nível ${preset.numeral}: ${preset.nome}.`)
     setCopiaStatus('idle')
   }
 
@@ -102,7 +117,8 @@ export default function Simulador({ frenteId = 'sites' }) {
     setSelecionados(expandido.ids)
     setPresetAtivo('custom')
     setSubPresetAtivo(sub.id)
-    setAvisoAjuste(`Modelo Sob Medida aplicado: ${sub.nome}.`)
+    setMostrarExtras(true)
+    setAvisoAjuste(`Preset aplicado: ${sub.nome}.`)
     setCopiaStatus('idle')
   }
 
@@ -281,6 +297,16 @@ export default function Simulador({ frenteId = 'sites' }) {
 
   const linkWhatsApp = montarLinkWhatsApp(resumoTexto)
 
+  const presetsComCapa = useMemo(
+    () => frente.presets.filter((preset) => Boolean(preset.capaModelo)),
+    [frente],
+  )
+  const presetCustom = useMemo(
+    () => frente.presets.find((preset) => preset.id === 'custom'),
+    [frente],
+  )
+  const temSitesModelo = presetsComCapa.length > 0
+
   return (
     <section id="simulador" className={styles.secao} aria-labelledby="simulador-titulo">
       <div className={styles.container}>
@@ -291,9 +317,7 @@ export default function Simulador({ frenteId = 'sites' }) {
           </h2>
           <p className={styles.faixaTransparencia}>
             <IconeAlerta tamanho={18} />
-            <span>
-              Preços abertos. Monte abaixo e compare entrega única com plano de 12 meses.
-            </span>
+            <span>Preços abertos. Compare plano 12 meses e entrega única.</span>
           </p>
         </div>
 
@@ -302,33 +326,134 @@ export default function Simulador({ frenteId = 'sites' }) {
             <p className={styles.resumoFrente}>{frente.resumo}</p>
 
             <div className={styles.bloco}>
-              <h3 className={styles.subtitulo}>Nível base</h3>
-              <div className={styles.presets}>
-                {frente.presets.map((preset) => {
-                  const ativo = preset.id === presetAtivo
-                  return (
+              <h3 className={styles.subtitulo}>
+                {temSitesModelo ? 'Modelos ao vivo' : 'Nível base'}
+              </h3>
+
+              {temSitesModelo ? (
+                <>
+                  <div className={styles.modelosGrid}>
+                    {presetsComCapa.map((preset) => {
+                      const ativo = preset.id === presetAtivo
+                      const valorPreset = calcularValorPreset(frente, preset)
+                      return (
+                        <article
+                          key={preset.id}
+                          className={`${styles.modeloCard} ${ativo ? styles.modeloCardAtivo : ''}`}
+                        >
+                          <div className={styles.modeloCapaWrap}>
+                            <img
+                              src={preset.capaModelo}
+                              alt={`Prévia do modelo ${preset.nomeModelo}`}
+                              loading="lazy"
+                              className={styles.modeloCapa}
+                            />
+                          </div>
+                          <div className={styles.modeloCorpo}>
+                            <div className={styles.modeloMeta}>
+                              <span className={styles.modeloNivel}>
+                                {ativo && <IconeCheck tamanho={13} />}
+                                <span>
+                                  {preset.numeral} · {preset.nome}
+                                </span>
+                              </span>
+                              <span className={styles.modeloPreco}>
+                                {formatarMoeda(valorPreset)}
+                              </span>
+                            </div>
+                            <h4 className={styles.modeloTitulo}>{preset.nomeModelo}</h4>
+                            <p className={styles.modeloResumo}>{preset.resumo}</p>
+                            <div className={styles.modeloAcoes}>
+                              <button
+                                type="button"
+                                className={`${styles.btnSelecionarModelo} ${
+                                  ativo ? styles.btnSelecionarAtivo : ''
+                                }`}
+                                aria-pressed={ativo}
+                                onClick={() => aplicarPreset(preset)}
+                              >
+                                {ativo && <IconeCheck tamanho={14} />}
+                                <span>{ativo ? 'Selecionado' : 'Selecionar'}</span>
+                              </button>
+                              <a
+                                href={preset.urlModelo}
+                                target="_blank"
+                                rel="noreferrer"
+                                className={styles.btnAbrirModelo}
+                              >
+                                <span>Abrir site</span>
+                                <IconeExterno tamanho={14} />
+                              </a>
+                            </div>
+                          </div>
+                        </article>
+                      )
+                    })}
+                  </div>
+
+                  {presetCustom && (
                     <button
-                      key={preset.id}
                       type="button"
-                      className={`${styles.presetBtn} ${ativo ? styles.presetAtivo : ''}`}
-                      onClick={() => aplicarPreset(preset)}
-                      aria-pressed={ativo}
+                      className={`${styles.customBar} ${
+                        presetAtivo === 'custom' ? styles.customBarAtivo : ''
+                      }`}
+                      onClick={() => aplicarPreset(presetCustom)}
+                      aria-pressed={presetAtivo === 'custom'}
                     >
-                      <span className={styles.presetTopo}>
-                        <span className={styles.presetNumeral}>{preset.numeral}</span>
-                        {ativo && (
-                          <span className={styles.badgeAtivo}>
-                            <IconeCheck tamanho={14} />
-                            <span>Ativo</span>
-                          </span>
-                        )}
+                      <span className={styles.customBarEsq}>
+                        <span className={styles.presetNumeral}>{presetCustom.numeral}</span>
+                        <span className={styles.customBarTexto}>
+                          <span className={styles.presetNome}>{presetCustom.nome}</span>
+                          <span className={styles.presetResumo}>{presetCustom.resumo}</span>
+                        </span>
                       </span>
-                      <span className={styles.presetNome}>{preset.nome}</span>
-                      <span className={styles.presetResumo}>{preset.resumo}</span>
+                      {presetAtivo === 'custom' ? (
+                        <span className={styles.badgeAtivo}>
+                          <IconeCheck tamanho={14} />
+                          <span>Ativo</span>
+                        </span>
+                      ) : (
+                        <span className={styles.customBarAcao}>Configurar</span>
+                      )}
                     </button>
-                  )
-                })}
-              </div>
+                  )}
+                </>
+              ) : (
+                <div className={styles.presets}>
+                  {frente.presets.map((preset) => {
+                    const ativo = preset.id === presetAtivo
+                    const valorPreset =
+                      preset.id === 'custom' ? null : calcularValorPreset(frente, preset)
+                    return (
+                      <button
+                        key={preset.id}
+                        type="button"
+                        className={`${styles.presetBtn} ${ativo ? styles.presetAtivo : ''}`}
+                        onClick={() => aplicarPreset(preset)}
+                        aria-pressed={ativo}
+                      >
+                        <span className={styles.presetTopo}>
+                          <span className={styles.presetNumeral}>{preset.numeral}</span>
+                          {ativo ? (
+                            <span className={styles.badgeAtivo}>
+                              <IconeCheck tamanho={14} />
+                              <span>Ativo</span>
+                            </span>
+                          ) : (
+                            valorPreset !== null && (
+                              <span className={styles.presetPreco}>
+                                {formatarMoeda(valorPreset)}
+                              </span>
+                            )
+                          )}
+                        </span>
+                        <span className={styles.presetNome}>{preset.nome}</span>
+                        <span className={styles.presetResumo}>{preset.resumo}</span>
+                      </button>
+                    )
+                  })}
+                </div>
+              )}
 
               {avisoAjuste && (
                 <p className={styles.avisoLive} role="status" aria-live="polite">
@@ -339,7 +464,7 @@ export default function Simulador({ frenteId = 'sites' }) {
 
               {frente.subPresets && presetAtivo === 'custom' && (
                 <div className={styles.subPresets}>
-                  <p className={styles.subPresetsLabel}>Modelos prontos para Sob Medida</p>
+                  <p className={styles.subPresetsLabel}>Presets rápidos</p>
                   <div className={styles.subPresetsGrade}>
                     {frente.subPresets.map((sub) => {
                       const ativo = sub.id === subPresetAtivo
@@ -361,87 +486,111 @@ export default function Simulador({ frenteId = 'sites' }) {
               )}
             </div>
 
-            {modulosEstrutura.length > 0 && (
-              <div className={styles.bloco}>
-                <h3 className={styles.subtitulo}>Estrutura do projeto</h3>
-                <div className={styles.listaModulos}>
-                  {modulosEstrutura.map((mod) => {
-                    const marcado = selecionados.includes(mod.id)
-                    const dependenteAtivo = frente.modulos.some(
-                      (outro) => outro.requer.includes(mod.id) && selecionados.includes(outro.id),
-                    )
-                    return (
-                      <label
-                        key={mod.id}
-                        className={`${styles.modulo} ${marcado ? styles.moduloMarcado : ''}`}
-                      >
-                        <input
-                          type="checkbox"
-                          checked={marcado}
-                          onChange={() => alternarModulo(mod)}
-                          className={styles.checkbox}
-                        />
-                        <span className={styles.moduloCorpo}>
-                          <span className={styles.moduloTopo}>
-                            <span className={styles.moduloTitulo}>{mod.titulo}</span>
-                            <span className={styles.moduloValor}>
-                              + {formatarMoeda(mod.valor)}
-                            </span>
-                          </span>
-                          <span className={styles.moduloDesc}>{mod.descricao}</span>
-                          {dependenteAtivo && (
-                            <span className={styles.moduloBadge}>
-                              Necessário para outro recurso ativo
-                            </span>
-                          )}
-                        </span>
-                      </label>
-                    )
-                  })}
-                </div>
-              </div>
-            )}
+            <div className={styles.blocoExtras}>
+              <button
+                type="button"
+                className={`${styles.extrasToggleBtn} ${
+                  mostrarExtras ? styles.extrasToggleAberto : ''
+                }`}
+                aria-expanded={mostrarExtras}
+                aria-controls="simulador-extras"
+                onClick={() => setMostrarExtras((prev) => !prev)}
+              >
+                <span className={styles.extrasToggleTitulo}>
+                  {mostrarExtras ? 'Ocultar recursos' : 'Personalizar recursos'}
+                </span>
+                <span className={styles.extrasToggleBadge}>
+                  {selecionados.length} {selecionados.length === 1 ? 'ativo' : 'ativos'}
+                </span>
+              </button>
 
-            <div className={styles.bloco}>
-              <h3 className={styles.subtitulo}>Recursos adicionais</h3>
-              <div className={styles.listaModulos}>
-                {modulosAdicionais.map((mod) => {
-                  const marcado = selecionados.includes(mod.id)
-                  const nomesReq = mod.requer
-                    .map((id) => frente.modulos.find((m) => m.id === id)?.titulo)
-                    .filter(Boolean)
-                  return (
-                    <label
-                      key={mod.id}
-                      className={`${styles.modulo} ${marcado ? styles.moduloMarcado : ''}`}
-                    >
-                      <input
-                        type="checkbox"
-                        checked={marcado}
-                        onChange={() => alternarModulo(mod)}
-                        className={styles.checkbox}
-                      />
-                      <span className={styles.moduloCorpo}>
-                        <span className={styles.moduloTopo}>
-                          <span className={styles.moduloTitulo}>{mod.titulo}</span>
-                          <span className={styles.moduloValor}>
-                            + {formatarMoeda(mod.valor)}
-                          </span>
-                        </span>
-                        <span className={styles.moduloDesc}>{mod.descricao}</span>
-                        {nomesReq.length > 0 && (
-                          <span className={styles.moduloBadge}>
-                            Ativa junto: {nomesReq.join(', ')}
-                          </span>
-                        )}
-                        {mod.notaCustoExtra && (
-                          <span className={styles.moduloNota}>{mod.notaCustoExtra}</span>
-                        )}
-                      </span>
-                    </label>
-                  )
-                })}
-              </div>
+              {mostrarExtras && (
+                <div id="simulador-extras" className={styles.extrasPainel}>
+                  {modulosEstrutura.length > 0 && (
+                    <div className={styles.grupoModulos}>
+                      <h3 className={styles.subtitulo}>Estrutura do projeto</h3>
+                      <div className={styles.listaModulos}>
+                        {modulosEstrutura.map((mod) => {
+                          const marcado = selecionados.includes(mod.id)
+                          const dependenteAtivo = frente.modulos.some(
+                            (outro) =>
+                              outro.requer.includes(mod.id) && selecionados.includes(outro.id),
+                          )
+                          return (
+                            <label
+                              key={mod.id}
+                              className={`${styles.modulo} ${marcado ? styles.moduloMarcado : ''}`}
+                            >
+                              <input
+                                type="checkbox"
+                                checked={marcado}
+                                onChange={() => alternarModulo(mod)}
+                                className={styles.checkbox}
+                              />
+                              <span className={styles.moduloCorpo}>
+                                <span className={styles.moduloTopo}>
+                                  <span className={styles.moduloTitulo}>{mod.titulo}</span>
+                                  <span className={styles.moduloValor}>
+                                    + {formatarMoeda(mod.valor)}
+                                  </span>
+                                </span>
+                                <span className={styles.moduloDesc}>{mod.descricao}</span>
+                                {dependenteAtivo && (
+                                  <span className={styles.moduloBadge}>
+                                    Obrigatório por outro item
+                                  </span>
+                                )}
+                              </span>
+                            </label>
+                          )
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className={styles.grupoModulos}>
+                    <h3 className={styles.subtitulo}>Recursos adicionais</h3>
+                    <div className={styles.listaModulos}>
+                      {modulosAdicionais.map((mod) => {
+                        const marcado = selecionados.includes(mod.id)
+                        const nomesReq = mod.requer
+                          .map((id) => frente.modulos.find((m) => m.id === id)?.titulo)
+                          .filter(Boolean)
+                        return (
+                          <label
+                            key={mod.id}
+                            className={`${styles.modulo} ${marcado ? styles.moduloMarcado : ''}`}
+                          >
+                            <input
+                              type="checkbox"
+                              checked={marcado}
+                              onChange={() => alternarModulo(mod)}
+                              className={styles.checkbox}
+                            />
+                            <span className={styles.moduloCorpo}>
+                              <span className={styles.moduloTopo}>
+                                <span className={styles.moduloTitulo}>{mod.titulo}</span>
+                                <span className={styles.moduloValor}>
+                                  + {formatarMoeda(mod.valor)}
+                                </span>
+                              </span>
+                              <span className={styles.moduloDesc}>{mod.descricao}</span>
+                              {nomesReq.length > 0 && (
+                                <span className={styles.moduloBadge}>
+                                  Ativa: {nomesReq.join(', ')}
+                                </span>
+                              )}
+                              {mod.notaCustoExtra && (
+                                <span className={styles.moduloNota}>{mod.notaCustoExtra}</span>
+                              )}
+                            </span>
+                          </label>
+                        )
+                      })}
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
 
             {frente.id === 'sites' && (
