@@ -7,10 +7,9 @@ import {
   IconInfo,
   IconLock,
   IconMenu,
-  IconMoon,
-  IconSun,
   IconWheat,
 } from './Icons'
+import ThemeToggle from './ThemeToggle'
 import styles from './Header.module.css'
 
 export function Header({ theme, onToggleTheme, onOpenAbout, variant = 'home' }) {
@@ -115,15 +114,7 @@ export function Header({ theme, onToggleTheme, onOpenAbout, variant = 'home' }) 
         </nav>
 
         <div className={styles.controls}>
-          <button
-            type="button"
-            className={styles.iconBtn}
-            onClick={onToggleTheme}
-            aria-label={isDark ? 'Ativar tema claro' : 'Ativar tema escuro'}
-          >
-            {isDark ? <IconSun size={18} /> : <IconMoon size={18} />}
-            <span className={styles.themeLabel}>{isDark ? 'Tema claro' : 'Tema escuro'}</span>
-          </button>
+          <ThemeToggle isDark={isDark} onToggle={onToggleTheme} />
 
           <button
             ref={menuButtonRef}
