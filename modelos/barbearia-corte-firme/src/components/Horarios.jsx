@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { barbearia, horariosAtendimento, zapBarbearia } from '../data/site'
+import { barbearia, horariosAtendimento } from '../data/site'
 import {
   IconeAlerta,
   IconeCheck,
@@ -32,7 +32,7 @@ function calcularEstadoAgora() {
   return { aberto: false, rotulo: 'Fechado hoje — retorno na terça às 09:00' }
 }
 
-export default function Horarios() {
+export default function Horarios({ onAbrirWhatsappDemo }) {
   const statusAtual = useMemo(() => calcularEstadoAgora(), [])
   const [avisoCopia, setAvisoCopia] = useState(null)
 
@@ -104,15 +104,14 @@ export default function Horarios() {
             </address>
 
             <div className={styles.acoesEndereco}>
-              <a
-                href={zapBarbearia()}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
                 className={styles.botaoZap}
+                onClick={(event) => onAbrirWhatsappDemo('', event.currentTarget)}
               >
                 <IconeWhatsapp size={19} />
                 <span>Agendar no WhatsApp</span>
-              </a>
+              </button>
 
               <button
                 type="button"

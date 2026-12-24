@@ -1,4 +1,4 @@
-import { barbearia, zapBarbearia } from '../data/site'
+import { barbearia } from '../data/site'
 import {
   IconeCheck,
   IconeNavalha,
@@ -16,7 +16,7 @@ const diferenciais = [
   { id: 'preco', texto: 'Preços claros sem surpresa' },
 ]
 
-export default function Hero() {
+export default function Hero({ onAbrirWhatsappDemo }) {
   return (
     <section id="topo" className={styles.hero} aria-labelledby="hero-titulo">
       <div className={styles.moldura}>
@@ -38,15 +38,14 @@ export default function Hero() {
           </p>
 
           <div className={styles.acoes}>
-            <a
-              href={zapBarbearia()}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
               className={styles.botaoPrimario}
+              onClick={(event) => onAbrirWhatsappDemo('', event.currentTarget)}
             >
               <IconeWhatsapp size={20} />
               <span>Agendar no WhatsApp</span>
-            </a>
+            </button>
 
             <a href="#servicos" className={styles.botaoSecundario}>
               <span>Ver serviços</span>

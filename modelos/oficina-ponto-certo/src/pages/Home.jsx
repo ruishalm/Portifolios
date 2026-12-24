@@ -120,6 +120,10 @@ export default function Home() {
 
           <div className={styles.gradeEstrutura}>
             <figure className={styles.cardEstrutura}>
+              <div className={styles.monitorBar}>
+                <span className={styles.monitorDot} aria-hidden="true" />
+                <span>BOX 01 · DIAGNÓSTICO ELETRÔNICO</span>
+              </div>
               <div className={styles.frameEstrutura}>
                 <img
                   src={`${import.meta.env.BASE_URL}img/bancada-diagnostico.jpg`}
@@ -128,12 +132,13 @@ export default function Home() {
                   className={styles.fotoEstrutura}
                 />
               </div>
-              <figcaption className={styles.legendaEstrutura}>
-                Diagnóstico eletrônico computadorizado
-              </figcaption>
             </figure>
 
             <figure className={styles.cardEstrutura}>
+              <div className={styles.monitorBar}>
+                <span className={styles.monitorDot} aria-hidden="true" />
+                <span>BOX 02 · FREIOS E SUSPENSÃO</span>
+              </div>
               <div className={styles.frameEstrutura}>
                 <img
                   src={`${import.meta.env.BASE_URL}img/revisao-mecanica.jpg`}
@@ -142,9 +147,6 @@ export default function Home() {
                   className={styles.fotoEstrutura}
                 />
               </div>
-              <figcaption className={styles.legendaEstrutura}>
-                Inspeção técnica de freios e suspensão
-              </figcaption>
             </figure>
           </div>
         </div>

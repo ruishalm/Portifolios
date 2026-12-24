@@ -184,18 +184,38 @@
 
 .cardEstrutura {
   margin: 0;
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  background-color: #0f2747;
+  border: 2px solid #0f2747;
+  border-radius: 4px;
   overflow: hidden;
   box-shadow: var(--shadow-sm);
+}
+
+.monitorBar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background-color: #0f2747;
+  color: #f4f7fb;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.monitorDot {
+  width: 8px;
+  height: 8px;
+  background-color: #e8a838;
+  flex-shrink: 0;
 }
 
 .frameEstrutura {
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background-color: var(--surface-alt);
+  background-color: #132238;
 }
 
 .fotoEstrutura {
@@ -205,37 +225,33 @@
   object-fit: cover;
 }
 
-.legendaEstrutura {
-  padding: 0.85rem 1rem;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--text);
-}
-
 .gradeServicos {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem;
+  gap: 1px;
+  background-color: var(--border);
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
 }
 
 .cardServico {
   background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 0.8rem;
-  padding: 1.2rem;
-  box-shadow: var(--shadow-sm);
+  border: 0;
+  border-radius: 0;
+  padding: 1.45rem;
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.7rem;
 }
 
 .iconeServico {
-  width: 42px;
-  height: 42px;
-  border-radius: 0.6rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
   background-color: var(--surface-alt);
   border: 1px solid var(--border);
   color: var(--accent);
@@ -245,7 +261,7 @@
 }
 
 .cardTitulo {
-  font-size: 1.08rem;
+  font-size: 1.1rem;
   color: var(--text);
 }
 
@@ -257,13 +273,17 @@
 
 .prazo {
   display: inline-flex;
+  align-self: flex-start;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.85rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 3px;
+  background-color: var(--amber-bg);
+  border: 1px solid var(--amber-border);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.76rem;
   font-weight: 700;
   color: var(--amber);
-  padding-top: 0.35rem;
-  border-top: 1px solid var(--border);
 }
 
 .gradeAvisos {
@@ -278,7 +298,8 @@
 .cardAviso {
   background-color: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 0.8rem;
+  border-left: 4px solid var(--accent);
+  border-radius: 4px;
   padding: 1.2rem;
   box-shadow: var(--shadow-sm);
   display: flex;
@@ -287,8 +308,8 @@
 }
 
 .cardAvisoDestaque {
-  border-color: var(--amber-border);
-  border-width: 2px;
+  border-left-color: var(--amber-border);
+  border-left-width: 5px;
 }
 
 .avisoSelos {
