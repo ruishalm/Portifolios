@@ -7,6 +7,9 @@ const config = {
   messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 }
+// Exportada pro painel criar conta de funcionário num app secundário do
+// Auth (ver lib/painel.js) sem deslogar quem está gerenciando.
+export const firebaseConfig = config
 export const firebaseConfigurado = Boolean(config.apiKey && config.projectId)
 let cache = null
 export async function getFirebase() {
