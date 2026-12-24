@@ -97,31 +97,11 @@ export function Home({ theme, onToggleTheme, onOpenAbout }) {
 
             <aside className={styles.heroCard} aria-label="Destaque do forno">
               <div className={styles.heroArtFrame}>
-                <svg
-                  className={styles.heroArtSvg}
-                  viewBox="0 0 240 150"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <ellipse cx="120" cy="118" rx="88" ry="12" fill="currentColor" opacity="0.2" />
-                  <path
-                    d="M44 102c0-36 34-62 76-62s76 26 76 62c0 8-6 14-14 14H58c-8 0-14-6-14-14Z"
-                    fill="currentColor"
-                  />
-                  <path
-                    d="M84 56c6 12 6 26 0 38M120 48c7 14 7 30 0 44M156 56c6 12 6 26 0 38"
-                    stroke="#9a4e1c"
-                    strokeWidth="5"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M96 26c-4-7-2-13 3-18M120 22c-4-7-2-13 3-18M144 26c-4-7-2-13 3-18"
-                    stroke="currentColor"
-                    strokeWidth="3.5"
-                    strokeLinecap="round"
-                    opacity="0.82"
-                  />
-                </svg>
+                <img
+                  src={`${import.meta.env.BASE_URL}img/pao-artesanal.jpg`}
+                  alt="Pão rústico de fermentação natural com casca dourada sobre tecido terracota"
+                  className={styles.heroArchPhoto}
+                />
                 <span className={styles.heroArchBadge}>
                   Fornadas do dia · Painel ao vivo
                 </span>
@@ -218,6 +198,36 @@ export function Home({ theme, onToggleTheme, onOpenAbout }) {
               <p className={styles.sectionLead}>
                 Receitas simples, tempo de maturação respeitado e controle diário direto pela equipe da casa.
               </p>
+            </div>
+
+            <div className={styles.galleryGrid}>
+              <figure className={styles.galleryItem}>
+                <div className={styles.galleryFrame}>
+                  <img
+                    src={`${import.meta.env.BASE_URL}img/fornada.jpg`}
+                    alt="Pães artesanais crocantes recém-saídos do forno de pedra"
+                    loading="lazy"
+                    className={styles.galleryPhoto}
+                  />
+                </div>
+                <figcaption className={styles.galleryCaption}>
+                  Forno de pedra aceso toda manhã
+                </figcaption>
+              </figure>
+
+              <figure className={styles.galleryItem}>
+                <div className={styles.galleryFrame}>
+                  <img
+                    src={`${import.meta.env.BASE_URL}img/croissant.jpg`}
+                    alt="Croissants folhados de manteiga em bandeja de madeira"
+                    loading="lazy"
+                    className={styles.galleryPhoto}
+                  />
+                </div>
+                <figcaption className={styles.galleryCaption}>
+                  Folhados de manteiga assados na hora
+                </figcaption>
+              </figure>
             </div>
 
             <div className={styles.pillarsGrid}>

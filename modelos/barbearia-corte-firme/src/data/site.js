@@ -5,7 +5,7 @@ export const barbearia = {
   nome: 'Barbearia Corte Firme',
   nomeCurto: 'Corte Firme',
   subtitulo: 'Cortes urbanos e barbearia clássica',
-  endereco: 'Rua das Oficinas, 240 — Centro',
+  endereco: 'Rua Quinze de Novembro, 240 — Centro',
   cidadeReferencia: 'Atendimento local com hora marcada',
   telefoneExibicao: '(15) 98153-9443',
   whatsapp: '5515981539443',
@@ -105,6 +105,8 @@ export const quadrosAmbiente = [
     titulo: 'Aço escovado e latão',
     descricao: 'Bancadas amplas, iluminação direta e ferramentas higienizadas a cada atendimento.',
     estilo: 'bancada',
+    imagem: 'img/bancada.jpg',
+    alt: 'Interior de barbearia clássica com cadeiras de couro escuro, espelhos e detalhes em latão',
   },
   {
     id: 'degrade-preciso',
@@ -112,6 +114,8 @@ export const quadrosAmbiente = [
     titulo: 'Degradê de precisão',
     descricao: 'Transições limpas e linhas simétricas respeitando o formato do rosto e do fio.',
     estilo: 'degrade',
+    imagem: 'img/degrade.jpg',
+    alt: 'Barbeiro fazendo corte degradê preciso com máquina de acabamento',
   },
   {
     id: 'toalha-quente',
@@ -119,6 +123,8 @@ export const quadrosAmbiente = [
     titulo: 'Toalha quente e navalha',
     descricao: 'Preparação calma da pele antes da lâmina para um barbear confortável e sem irritação.',
     estilo: 'navalha',
+    imagem: 'img/navalha.jpg',
+    alt: 'Ritual clássico de barba com toalha quente e navalha metálica',
   },
   {
     id: 'espera-cafe',
@@ -126,6 +132,8 @@ export const quadrosAmbiente = [
     titulo: 'Café passado e som ambiente',
     descricao: 'Chegue no horário combinado, tome um café e sente direto na cadeira sem fila longa.',
     estilo: 'cafe',
+    imagem: 'img/cafe.jpg',
+    alt: 'Xícara de café espresso sobre balcão de madeira escura na recepção da barbearia',
   },
 ]
 

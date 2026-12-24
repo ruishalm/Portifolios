@@ -117,44 +117,47 @@
 }
 
 .heroArtFrame {
+  position: relative;
   width: 100%;
   max-width: 390px;
-  min-height: 360px;
-  padding: 2.75rem 1.75rem 1.5rem;
+  aspect-ratio: 4 / 4.2;
   border-radius: 999px 999px 24px 24px;
   background-color: #9a4e1c;
-  color: #fff8ee;
+  border: 6px solid #9a4e1c;
   box-shadow: var(--shadow-elevated);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
+  overflow: hidden;
 }
 
 :global([data-theme='dark']) .heroArtFrame {
   background-color: #7a3b14;
+  border-color: #7a3b14;
 }
 
-.heroArtSvg {
-  width: min(230px, 82%);
-  height: auto;
-  margin-top: auto;
-  margin-bottom: auto;
+.heroArchPhoto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .heroArchBadge {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  max-width: calc(100% - 2rem);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 0.45rem 0.95rem;
   border-radius: 999px;
-  background-color: rgba(255, 248, 238, 0.16);
-  border: 1px solid rgba(255, 248, 238, 0.45);
+  background-color: rgba(35, 22, 14, 0.86);
+  border: 1px solid rgba(255, 248, 238, 0.55);
   color: #fff8ee;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   text-align: center;
+  white-space: nowrap;
 }
 
 .section {
@@ -292,6 +295,43 @@
   gap: 0.75rem;
 }
 
+.galleryGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.galleryItem {
+  margin: 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+
+.galleryFrame {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--surface-alt);
+}
+
+.galleryPhoto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.galleryCaption {
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
 .pillarsGrid {
   display: grid;
   grid-template-columns: 1fr;
@@ -424,6 +464,10 @@
   .heroActions {
     flex-direction: row;
     flex-wrap: wrap;
+  }
+
+  .galleryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .postsGrid {

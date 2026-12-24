@@ -6,6 +6,47 @@
   background-color: var(--surface);
 }
 
+.portfolioBar {
+  background-color: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+}
+
+.portfolioInner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.portfolioBack {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.portfolioBack:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.portfolioTag {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
 .inner {
   display: flex;
   align-items: center;
@@ -156,8 +197,10 @@
 }
 
 @media (min-width: 640px) {
+  .portfolioInner,
   .inner {
-    padding: 0.75rem 1.5rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
   }
 
   .themeLabel {

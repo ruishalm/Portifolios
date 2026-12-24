@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { siteConfig } from '../data/site.js'
 import { useTheme } from '../lib/theme.jsx'
 import {
+  IconArrowLeft,
   IconClose,
   IconInfo,
   IconMenu,
@@ -39,6 +40,16 @@ export default function Header({ onAbrirSobre }) {
       <a className="skipLink" href="#conteudo">
         Pular para o conteúdo
       </a>
+
+      <div className={styles.faixaPortfolio}>
+        <div className={styles.faixaPortfolioInner}>
+          <a href="/" className={styles.linkVoltarPortfolio}>
+            <IconArrowLeft size={15} />
+            <span>Voltar ao portfólio</span>
+          </a>
+          <span className={styles.faixaNivelTag}>Modelo Nível IV</span>
+        </div>
+      </div>
 
       <div className={styles.container}>
         <div className={styles.barraSuperior}>

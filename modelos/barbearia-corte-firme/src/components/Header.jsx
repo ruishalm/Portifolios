@@ -5,6 +5,7 @@ import {
   IconeInfo,
   IconeLua,
   IconeMenu,
+  IconeSetaEsquerda,
   IconeSol,
   IconeTesoura,
   IconeWhatsapp,
@@ -58,10 +59,10 @@ export default function Header({ tema, onAlternarTema, onAbrirModal }) {
     <header className={styles.header}>
       <div className={styles.faixaModelo}>
         <div className={styles.containerFaixa}>
-          <span className={styles.avisoModelo}>
-            <IconeInfo size={16} />
-            <span>Exemplo demonstrativo de página única</span>
-          </span>
+          <a href="/" className={styles.linkVoltar}>
+            <IconeSetaEsquerda size={15} />
+            <span>Voltar ao portfólio</span>
+          </a>
           <button
             type="button"
             className={styles.botaoFaixa}

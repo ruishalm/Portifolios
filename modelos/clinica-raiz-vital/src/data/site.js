@@ -5,7 +5,7 @@ export const siteConfig = {
   slogan: 'Cuidado integrado no seu ritmo',
   subtitulo:
     'Atendimento humanizado em Nutrição, Fisioterapia, Psicologia e Clínica Geral, com escuta atenta e planos de cuidado realistas.',
-  endereco: 'Rua das Acácias, 412, Jardim Botânico, Sorocaba, SP',
+  endereco: 'Rua das Acácias, 412 — Jardim Botânico',
   horario: 'Segunda a sexta, das 8h às 19h. Sábados, das 8h às 13h.',
   telefoneExibicao: '15 3012-4890',
   whatsappModelo: '5515981539443',
@@ -292,14 +292,14 @@ export const modeloInfo = {
     'Este protótipo demonstra um site institucional completo para clínicas e consultórios, com páginas separadas por objetivo, navegação acessível por teclado e proteção explícita contra falhas silenciosas.',
   topicos: [
     {
-      titulo: 'Arquitetura multipáginas em subpasta',
+      titulo: 'Páginas organizadas por assunto',
       texto:
-        'Cada área tem sua própria rota dedicada para especialidades, equipe, dúvidas e contato, mantendo carregamento rápido, URLs compartilháveis e compatibilidade com publicação em subpasta.',
+        'Cada área tem página própria para especialidades, equipe, dúvidas e contato, facilitando achar informação e compartilhar links diretos.',
     },
     {
-      titulo: 'Defesa contra erro silencioso e pulo de layout',
+      titulo: 'Feedback claro em cada ação',
       texto:
-        'As transições de filtro e o formulário de pré-agendamento reservam espaço fixo com skeleton loading e exibem estados claros de vazio, erro recuperável e sucesso com resumo.',
+        'Filtros e formulário de pré-agendamento reservam espaço para evitar pulos na tela e exibem aviso claro de carregamento, vazio, erro ou sucesso.',
     },
     {
       titulo: 'Acessibilidade e adaptação visual',
