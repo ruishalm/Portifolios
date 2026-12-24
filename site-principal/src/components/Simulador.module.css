@@ -532,69 +532,73 @@
   font-size: 0.88rem;
 }
 
-.valorCaixa {
-  padding: 1rem;
+.modalidades {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.7rem;
   margin-bottom: 1rem;
-  background: var(--bg);
-  border: 2px solid var(--border-strong);
-  border-left: 6px solid var(--accent);
+}
+
+.modalidadeCard {
+  text-align: left;
+  padding: 0.9rem;
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.3rem;
+  background: var(--bg);
+  color: var(--text);
+  border: 2px solid var(--border);
+  cursor: pointer;
 }
 
-.valorLabel {
+.modalidadeCard:hover {
+  border-color: var(--border-strong);
+}
+
+.modalidadeAtiva {
+  border: 2px solid var(--border-strong);
+  border-left: 6px solid var(--accent);
+  background: var(--surface-alt);
+  box-shadow: 3px 3px 0 var(--border-strong);
+}
+
+.modalidadeTopo {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.modalidadeNome {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.78rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
+  letter-spacing: 0.06em;
 }
 
-.valorFaixa {
+.seloVantagem {
+  padding: 0.12rem 0.45rem;
+  background: var(--accent);
+  color: var(--accent-text);
   font-family: var(--font-mono);
-  font-size: clamp(1.2rem, 4.5vw, 1.55rem);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.modalidadeValor {
+  font-family: var(--font-mono);
+  font-size: clamp(1.05rem, 3.6vw, 1.3rem);
   font-weight: 700;
   color: var(--text);
 }
 
-.valorRef {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--text-muted);
-}
-
-.manutencaoBox {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.65rem;
-  padding: 0.85rem;
-  margin-bottom: 1rem;
-  background: var(--surface-alt);
-  border: 1.5px solid var(--border-strong);
-  cursor: pointer;
-}
-
-.manutencaoCorpo {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-}
-
-.manutencaoTitulo {
-  font-weight: 700;
-  font-size: 0.92rem;
-}
-
-.manutencaoDesc {
+.modalidadeDetalhe {
   font-size: 0.82rem;
   color: var(--text-muted);
-}
-
-.manutencaoValor {
-  font-family: var(--font-mono);
-  font-size: 0.88rem;
-  color: var(--accent-ink);
 }
 
 .listaResumo {

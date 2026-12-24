@@ -5,13 +5,12 @@ import { IconeFechar, IconeLua, IconeMenu, IconeSol, IconeWhatsApp } from './Ico
 import styles from './Header.module.css'
 
 const links = [
-  { href: '#padrao', label: 'Padrão' },
-  { href: '#simulador', label: 'Simulador' },
-  { href: '#vitrine', label: 'Projetos' },
-  { href: '#contato', label: 'Contato' },
+  { href: '#buscar', label: 'Serviços', acao: 'servicos' },
+  { href: '#buscar', label: 'Projetos', acao: 'projetos' },
+  { href: '#contato', label: 'Contato', acao: null },
 ]
 
-export default function Header({ tema, onAlternarTema }) {
+export default function Header({ tema, onAlternarTema, onSelecionarAba }) {
   const [menuAberto, setMenuAberto] = useState(false)
 
   useEffect(() => {
@@ -29,6 +28,13 @@ export default function Header({ tema, onAlternarTema }) {
   const urlWhatsapp = montarLinkWhatsApp(
     'Olá, Rafa. Vim pelo seu portfólio e quero conversar sobre um projeto.',
   )
+
+  function handleLink(item) {
+    setMenuAberto(false)
+    if (item.acao === 'projetos' && onSelecionarAba) {
+      onSelecionarAba('projetos')
+    }
+  }
 
   return (
     <header className={styles.header}>
@@ -71,11 +77,11 @@ export default function Header({ tema, onAlternarTema }) {
         >
           <ul className={styles.lista}>
             {links.map((item) => (
-              <li key={item.href}>
+              <li key={item.label}>
                 <a
                   href={item.href}
                   className={styles.link}
-                  onClick={() => setMenuAberto(false)}
+                  onClick={() => handleLink(item)}
                 >
                   {item.label}
                 </a>

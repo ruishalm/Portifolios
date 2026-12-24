@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { frentes } from '../data/site.js'
 import { consultarDominioBR } from '../lib/dominio.js'
-import { calcularFaixa, formatarMoeda, montarLinkWhatsApp } from '../lib/whatsapp.js'
+import { calcularFaixa, calcularPlanoAnual, formatarMoeda, montarLinkWhatsApp } from '../lib/whatsapp.js'
 import {
   IconeAlerta,
   IconeBusca,
@@ -51,13 +51,12 @@ function identificarPreset(frente, ids) {
   return match ? match.id : 'custom'
 }
 
-export default function Simulador({ selecaoExterna }) {
-  const [frenteId, setFrenteId] = useState('sites')
+export default function Simulador({ frenteId = 'sites' }) {
   const [selecionados, setSelecionados] = useState([])
   const [presetAtivo, setPresetAtivo] = useState('nivel-1')
   const [subPresetAtivo, setSubPresetAtivo] = useState('')
   const [avisoAjuste, setAvisoAjuste] = useState('')
-  const [incluirManutencao, setIncluirManutencao] = useState(false)
+  const [modalidade, setModalidade] = useState('plano12')
 
   const [dominioInput, setDominioInput] = useState('')
   const [dominioEstado, setDominioEstado] = useState('empty')
@@ -73,29 +72,14 @@ export default function Simulador({ selecaoExterna }) {
   )
 
   useEffect(() => {
-    if (!selecaoExterna) return
-    const alvo = frentes.find((item) => item.id === selecaoExterna.frenteId)
-    if (!alvo) return
-    const preset = alvo.presets.find((item) => item.id === selecaoExterna.presetId) || alvo.presets[0]
-    setFrenteId(alvo.id)
-    setSelecionados(Array.isArray(preset.modulos) ? preset.modulos : [])
-    setPresetAtivo(preset.id)
-    setSubPresetAtivo('')
-    setAvisoAjuste(`Formato carregado: ${alvo.titulo}, ${preset.nome}.`)
-    setCopiaStatus('idle')
-  }, [selecaoExterna])
-
-  function trocarFrente(novoId) {
-    const alvo = frentes.find((item) => item.id === novoId)
-    if (!alvo) return
+    const alvo = frentes.find((item) => item.id === frenteId) || frentes[0]
     const primeiro = alvo.presets[0]
-    setFrenteId(alvo.id)
     setSelecionados(Array.isArray(primeiro.modulos) ? primeiro.modulos : [])
     setPresetAtivo(primeiro.id)
     setSubPresetAtivo('')
     setAvisoAjuste('')
     setCopiaStatus('idle')
-  }
+  }, [frenteId])
 
   function aplicarPreset(preset) {
     if (preset.id === 'custom') {
@@ -217,10 +201,7 @@ export default function Simulador({ selecaoExterna }) {
 
   const faixa = useMemo(() => calcularFaixa(valorBaseTotal), [valorBaseTotal])
 
-  const valorManutencao = useMemo(() => {
-    const proporcional = Math.round((valorBaseTotal * frente.manutencaoPercentual) / 10) * 10
-    return Math.max(frente.manutencaoMinima, proporcional)
-  }, [frente, valorBaseTotal])
+  const planoAnual = useMemo(() => calcularPlanoAnual(valorBaseTotal), [valorBaseTotal])
 
   const presetAtualObj =
     frente.presets.find((item) => item.id === presetAtivo) ||
@@ -255,11 +236,17 @@ export default function Simulador({ selecaoExterna }) {
     if (frente.id === 'sites' && dominioEscolhido) {
       linhas.push(`Domínio consultado: ${dominioEscolhido} (disponível)`)
     }
-    linhas.push(
-      `Estimativa inicial: ${formatarMoeda(faixa.minimo)} a ${formatarMoeda(faixa.maximo)}`,
-    )
-    if (incluirManutencao) {
-      linhas.push(`Manutenção mensal opcional: ${formatarMoeda(valorManutencao)} por mês`)
+    if (modalidade === 'plano12') {
+      linhas.push('Modalidade: Plano 12 meses com manutenção')
+      linhas.push(
+        `Entrada estimada: ${formatarMoeda(planoAnual.entrada)} + 12x de ${formatarMoeda(planoAnual.mensal)} por mês`,
+      )
+      linhas.push(`Total em 12 meses: ${formatarMoeda(planoAnual.totalAnual)}`)
+    } else {
+      linhas.push('Modalidade: Entrega única sem mensalidade')
+      linhas.push(
+        `Estimativa inicial: ${formatarMoeda(faixa.minimo)} a ${formatarMoeda(faixa.maximo)}`,
+      )
     }
     linhas.push('Sei que é um valor estimado para iniciarmos a negociação do escopo.')
     return linhas.join('\n')
@@ -269,11 +256,13 @@ export default function Simulador({ selecaoExterna }) {
     faixa.minimo,
     frente.id,
     frente.titulo,
-    incluirManutencao,
+    modalidade,
     modulosAtivos,
+    planoAnual.entrada,
+    planoAnual.mensal,
+    planoAnual.totalAnual,
     presetAtualObj.nome,
     presetAtualObj.numeral,
-    valorManutencao,
   ])
 
   async function copiarResumo() {
@@ -297,33 +286,15 @@ export default function Simulador({ selecaoExterna }) {
         <div className={styles.cabecalho}>
           <p className={styles.tag}>Orçamento aberto</p>
           <h2 id="simulador-titulo" className={styles.titulo}>
-            Simulador de projeto e estimativa
+            {frente.titulo}
           </h2>
           <p className={styles.faixaTransparencia}>
             <IconeAlerta tamanho={18} />
             <span>
-              Sem chamar no privado só para descobrir preço. Monte a configuração abaixo e veja a
-              faixa estimada na hora.
+              Sem chamar no privado só para descobrir preço. Monte a configuração abaixo e compare
+              entrega única com o plano de 12 meses.
             </span>
           </p>
-        </div>
-
-        <div className={styles.abas} role="tablist" aria-label="Frentes de serviço">
-          {frentes.map((item) => {
-            const ativa = item.id === frente.id
-            return (
-              <button
-                key={item.id}
-                type="button"
-                role="tab"
-                aria-selected={ativa}
-                className={`${styles.aba} ${ativa ? styles.abaAtiva : ''}`}
-                onClick={() => trocarFrente(item.id)}
-              >
-                {item.titulo}
-              </button>
-            )
-          })}
         </div>
 
         <div className={styles.layout}>
@@ -593,33 +564,54 @@ export default function Simulador({ selecaoExterna }) {
                 </span>
               </p>
 
-              <div className={styles.valorCaixa}>
-                <span className={styles.valorLabel}>Investimento único estimado</span>
-                <strong className={styles.valorFaixa}>
-                  {formatarMoeda(faixa.minimo)} a {formatarMoeda(faixa.maximo)}
-                </strong>
-                <span className={styles.valorRef}>
-                  Referência central: {formatarMoeda(valorBaseTotal)}
-                </span>
-              </div>
-
-              <label className={styles.manutencaoBox}>
-                <input
-                  type="checkbox"
-                  checked={incluirManutencao}
-                  onChange={(e) => setIncluirManutencao(e.target.checked)}
-                  className={styles.checkbox}
-                />
-                <span className={styles.manutencaoCorpo}>
-                  <span className={styles.manutencaoTitulo}>Manutenção mensal opcional</span>
-                  <span className={styles.manutencaoDesc}>
-                    10% da referência do projeto, com mínimo de R$ 100 por mês.
+              <div
+                className={styles.modalidades}
+                role="group"
+                aria-label="Modalidade de contratação"
+              >
+                <button
+                  type="button"
+                  aria-pressed={modalidade === 'plano12'}
+                  className={`${styles.modalidadeCard} ${
+                    modalidade === 'plano12' ? styles.modalidadeAtiva : ''
+                  }`}
+                  onClick={() => setModalidade('plano12')}
+                >
+                  <span className={styles.modalidadeTopo}>
+                    <span className={styles.modalidadeNome}>Plano 12 meses</span>
+                    <span className={styles.seloVantagem}>Mais vantajoso</span>
                   </span>
-                  <strong className={styles.manutencaoValor}>
-                    {formatarMoeda(valorManutencao)} por mês
+                  <strong className={styles.modalidadeValor}>
+                    {formatarMoeda(planoAnual.entrada)} + 12x {formatarMoeda(planoAnual.mensal)}
                   </strong>
-                </span>
-              </label>
+                  <span className={styles.modalidadeDetalhe}>
+                    Total em 12 meses: {formatarMoeda(planoAnual.totalAnual)} com manutenção
+                    inclusa.
+                    {planoAnual.economia > 0
+                      ? ` Economia de ${formatarMoeda(planoAnual.economia)} sobre o valor único.`
+                      : ''}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  aria-pressed={modalidade === 'unico'}
+                  className={`${styles.modalidadeCard} ${
+                    modalidade === 'unico' ? styles.modalidadeAtiva : ''
+                  }`}
+                  onClick={() => setModalidade('unico')}
+                >
+                  <span className={styles.modalidadeTopo}>
+                    <span className={styles.modalidadeNome}>Entrega única</span>
+                  </span>
+                  <strong className={styles.modalidadeValor}>
+                    {formatarMoeda(faixa.minimo)} a {formatarMoeda(faixa.maximo)}
+                  </strong>
+                  <span className={styles.modalidadeDetalhe}>
+                    Referência central {formatarMoeda(valorBaseTotal)}, sem mensalidade.
+                  </span>
+                </button>
+              </div>
 
               <ul className={styles.listaResumo}>
                 <li>
