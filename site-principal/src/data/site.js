@@ -13,39 +13,39 @@ export const perfil = {
 export const padraoQualidade = [
   {
     numero: 'I',
-    titulo: 'Mobile primeiro',
+    titulo: 'Feito para celular',
     descricao:
-      'Todo layout nasce desenhado para celular, com leitura confortável e botões de fácil toque antes de expandir para telas grandes.',
+      'Abre bem em qualquer tela, sem texto cortado e com botões fáceis de tocar.',
   },
   {
     numero: 'II',
-    titulo: 'Tema claro e escuro',
+    titulo: 'Modo claro e escuro',
     descricao:
-      'Todo projeto entrega modo claro e escuro completos, respeitando a preferência do aparelho e salvando a escolha do visitante.',
+      'Acompanha a preferência do aparelho e deixa o visitante trocar com um toque.',
   },
   {
     numero: 'III',
-    titulo: 'Acessibilidade garantida',
+    titulo: 'Fácil de ler para qualquer pessoa',
     descricao:
-      'Navegação por teclado, HTML semântico, foco visível, alto contraste e status que nunca dependem apenas de cor.',
+      'Contraste forte, letras legíveis e avisos claros que não dependem apenas de cor.',
   },
   {
     numero: 'IV',
-    titulo: 'Carregamento com skeleton',
+    titulo: 'Sem tela branca nem pulos',
     descricao:
-      'Nenhuma tela pisca ou fica em branco enquanto busca dados. Áreas reservadas impedem saltos visuais no celular.',
+      'Enquanto carrega, a página mantém tudo no lugar sem piscar ou bagunçar a tela.',
   },
   {
     numero: 'V',
-    titulo: 'Zero erro silencioso',
+    titulo: 'Avisa se algo der errado',
     descricao:
-      'Cada consulta e formulário informa estado de carregamento, vazio, sucesso ou erro humano com ação de tentar novamente.',
+      'Se cair a internet ou falhar um envio, aparece uma mensagem clara com botão para tentar de novo.',
   },
   {
     numero: 'VI',
-    titulo: 'Leve no 4G com prévia social',
+    titulo: 'Rápido no 4G e apresentável no WhatsApp',
     descricao:
-      'Código enxuto sem bibliotecas pesadas e metadados configurados para o link abrir apresentável ao enviar no WhatsApp.',
+      'Carrega leve fora do Wi-Fi e mostra título e resumo certinhos ao enviar o link.',
   },
 ]
 
