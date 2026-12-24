@@ -67,3 +67,13 @@ Estas regras valem para **todos os protótipos e sites** deste repositório (exc
 - **Para o site principal (`rafamunhozdev.web.app/`)**:
   - `feat/<feature>` (commits atômicos) → `dev` → `main`.
 - **Higiene**: não commitar diretamente na `main` e remover a branch `feat/...` após o merge.
+
+## 9. Painel do Funcionário (Padrão para Sites com Admin)
+Todo site portfólio ou protótipo que possuir painel administrativo (`/admin`) deve seguir este padrão:
+- **3 abas**: `Postagens`, `Equipe` e `Fornecedores`.
+- **Gerência com plenos poderes**: cria contas de funcionários com senha provisória; no primeiro acesso o sistema obriga a troca de senha.
+- **Cargos reutilizáveis**: cadastro de cargo com nome e níveis de acesso configuráveis, incluindo a opção de plenos poderes.
+- **Permissões granulares**: contatar clientes, criar postagens e apagar postagens.
+- **Fornecedores**: lista organizada com telefones úteis.
+- **Login limpo e mobile-first**: sem botão de login com Google no admin; interface totalmente mobile-first.
+- **Bancada de demonstração (modo demo sem segredo)**: `gerente@gerencia.com` / `gerente` (plenos poderes) e `atendente@gerencia.com` / `atendente` (acesso restrito).
