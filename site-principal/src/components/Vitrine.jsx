@@ -1,4 +1,4 @@
-import { projetosPublicados } from '../data/site.js'
+import { modelosDemonstracao, projetosPublicados } from '../data/site.js'
 import { IconeCheck, IconeExterno } from './Icones.jsx'
 import styles from './Vitrine.module.css'
 
@@ -12,8 +12,8 @@ export default function Vitrine() {
             Projetos publicados
           </h2>
           <p className={styles.descricao}>
-            Propostas sob medida de clientes ficam em links privados. Abaixo estão apenas projetos
-            públicos em funcionamento.
+            Propostas sob medida de clientes ficam em links privados. Abaixo estão os projetos
+            públicos em funcionamento e os sites-modelo demonstrativos.
           </p>
         </div>
 
@@ -50,10 +50,38 @@ export default function Vitrine() {
           ))}
         </div>
 
-        <p className={styles.notaModelos}>
-          Modelos demonstrativos interativos serão adicionados aqui assim que cada site-modelo for
-          publicado, com todas as informações dentro do próprio modelo.
-        </p>
+        <div className={styles.blocoModelos}>
+          <div className={styles.cabecalhoModelos}>
+            <p className={styles.tag}>Demonstrações interativas</p>
+            <h3 className={styles.subtitulo}>Modelos reais para navegar</h3>
+            <p className={styles.descricao}>
+              Cada exemplo tem identidade visual própria do seu nicho e traz as explicações e
+              defesas dentro do próprio site.
+            </p>
+          </div>
+
+          <div className={styles.gradeModelos}>
+            {modelosDemonstracao.map((modelo) => (
+              <article key={modelo.id} className={styles.card}>
+                <div className={styles.cardTopo}>
+                  <span className={styles.nivel}>{modelo.nivel}</span>
+                  <span className={styles.categoria}>{modelo.formato}</span>
+                </div>
+                <h4 className={styles.cardTitulo}>{modelo.nome}</h4>
+                <p className={styles.cardTexto}>{modelo.resumo}</p>
+                <a
+                  href={modelo.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={styles.btnModelo}
+                >
+                  <span>Abrir modelo</span>
+                  <IconeExterno tamanho={16} />
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   )

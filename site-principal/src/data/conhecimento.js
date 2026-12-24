@@ -1,6 +1,8 @@
 import { frentes, padraoQualidade, perfil, projetosPublicados } from './site.js'
 
 function resumirFrente(frente) {
+  const mapaTitulos = new Map(frente.modulos.map((m) => [m.id, m.titulo]))
+
   const linhasPresets = frente.presets
     .filter((p) => Array.isArray(p.modulos))
     .map((p) => {
@@ -13,9 +15,17 @@ function resumirFrente(frente) {
       return `${p.numeral} ${p.nome}: referência de R$ ${soma.toLocaleString('pt-BR')}. ${p.resumo}`
     })
 
-  const linhasModulos = frente.modulos.map(
-    (m) => `${m.titulo} (+R$ ${m.valor.toLocaleString('pt-BR')}): ${m.descricao}`,
-  )
+  const linhasModulos = frente.modulos.map((m) => {
+    const extras = []
+    if (Array.isArray(m.requer) && m.requer.length > 0) {
+      extras.push(`exige ${m.requer.map((id) => mapaTitulos.get(id) || id).join(' e ')}`)
+    }
+    if (Array.isArray(m.exclui) && m.exclui.length > 0) {
+      extras.push(`substitui ${m.exclui.map((id) => mapaTitulos.get(id) || id).join(' e ')}`)
+    }
+    const sufixo = extras.length > 0 ? `, ${extras.join('; ')}` : ''
+    return `${m.titulo} (+R$ ${m.valor.toLocaleString('pt-BR')}${sufixo}): ${m.descricao}`
+  })
 
   return `${frente.titulo}. ${frente.resumo} Níveis: ${linhasPresets.join(' ')} Recursos adicionais: ${linhasModulos.join(' ')}`
 }
@@ -24,7 +34,7 @@ const SUGESTOES_POR_FRENTE = {
   sites: [
     'Como funciona o plano de 12 meses?',
     'Como registro um domínio .com.br?',
-    'Como funciona o painel do funcionário?',
+    'Posso ver os sites-modelo no ar?',
   ],
   agentes: [
     'Como funciona o custo da API de IA?',
@@ -61,7 +71,7 @@ export const baseConhecimento = [
       'pacote',
       'sob medida',
       ...(frente.id === 'sites'
-        ? ['site', 'landing', 'pagina', 'ecommerce', 'loja', 'catalogo', 'pix', 'agendamento']
+        ? ['site', 'landing', 'pagina', 'ecommerce', 'loja', 'catalogo', 'pix', 'agendamento', 'login', 'loguin', 'conta']
         : []),
       ...(frente.id === 'agentes'
         ? ['ia', 'chatbot', 'bot', 'assistente', 'rag', 'whatsapp', 'atendente', 'inteligencia artificial']
@@ -76,6 +86,30 @@ export const baseConhecimento = [
     proximasPerguntas: SUGESTOES_POR_FRENTE[frente.id] || [],
     conteudo: resumirFrente(frente),
   })),
+  {
+    id: 'regras-dependencia',
+    titulo: 'Regras de combinação entre site, login e IA',
+    palavrasChave: [
+      'login',
+      'loguin',
+      'landing',
+      'pagina unica',
+      'simples',
+      'combinacao',
+      'dependencia',
+      'agente',
+      'ia',
+      'somar',
+      'loja',
+      'banco',
+    ],
+    proximasPerguntas: [
+      'Como funciona o plano de 12 meses?',
+      'Qual o prazo de entrega?',
+    ],
+    conteudo:
+      'Não existe Página Única com login de clientes ou loja online. Quando o cliente pede login e banco próprio, o projeto precisa da base completa do Nível IV Sistema com Login, que inclui Múltiplas páginas e Painel do funcionário, com referência de R$ 4.500. Quando o cliente já está contratando um site e quer adicionar IA dentro dele, usa-se o adicional da frente Sites: Atendente de IA com base própria por +R$ 900 ou Agente de IA com integrações por +R$ 1.800. Nunca some o agente avulso de R$ 1.500 por cima de um site. Exemplo exato: site com login e atendente de IA soma R$ 4.500 mais R$ 900, totalizando R$ 5.400 de referência negociável.',
+  },
   {
     id: 'recomendacoes',
     titulo: 'Qual formato combina com cada negócio',
@@ -103,7 +137,7 @@ export const baseConhecimento = [
     proximasPerguntas: [
       'Como funciona o plano de 12 meses?',
       'Qual o prazo de entrega?',
-      'Como funciona o painel do funcionário?',
+      'Posso ver os sites-modelo no ar?',
     ],
     conteudo:
       'Para autônomos e prestadores locais que só precisam aparecer bem e levar clientes ao WhatsApp, a Página Única a partir de R$ 1.000 resolve rápido. Para clínicas, consultórios e escritórios com várias especialidades, o Site Completo de R$ 1.800 organiza tudo em páginas separadas. Para comércios que trocam fotos, produtos ou equipe com frequência, o Site Gerenciável de R$ 2.800 traz o Painel do Funcionário. Operações com clientes logados usam o Sistema com Login de R$ 4.500. Para vender pelo celular sem taxa de plataforma, o Catálogo para WhatsApp funciona muito bem. Para responder dúvidas o dia inteiro sem inventar preços, o ideal é um Agente de IA com base própria.',
@@ -125,7 +159,6 @@ export const baseConhecimento = [
     proximasPerguntas: [
       'Como funciona o plano de 12 meses?',
       'Como registro um domínio .com.br?',
-      'Como funciona o atendimento?',
     ],
     conteudo:
       'Os prazos de referência são de cerca de 5 a 7 dias úteis para Página Única, 10 a 15 dias úteis para Site Completo e 15 a 30 dias úteis para Site Gerenciável, Sistema com Login ou Agente de IA operacional. O prazo exato é combinado na conversa inicial conforme o tamanho do projeto e o envio dos materiais do cliente.',
@@ -168,17 +201,18 @@ export const baseConhecimento = [
       'anual',
       'entrada',
       'permanencia',
+      'parar',
     ],
     proximasPerguntas: [
-      'E se eu cancelar antes de 12 meses?',
       'Qual o prazo de entrega?',
+      'Como funciona o domínio .com.br?',
     ],
     conteudo:
-      'Todo projeto oferece duas modalidades lado a lado no simulador. Na Entrega única, você paga o valor cheio estimado uma vez, sem mensalidade. No Plano 12 meses com manutenção, a entrada cai para cerca de 40% e você paga 4% ao mês durante 12 meses, com piso mínimo de R$ 60 mensais. Na Página Única de R$ 1.000, por exemplo, fica R$ 160 de entrada mais 12x de R$ 60, somando R$ 880 no primeiro ano. O total anual sempre fica abaixo do valor à vista para compensar a permanência.',
+      'Todo projeto oferece duas modalidades no simulador. Na Entrega única, você paga o valor cheio estimado uma vez, sem mensalidade. No Plano 12 meses com manutenção, a entrada cai para cerca de 40% e você paga 4% ao mês durante 12 meses, com piso mínimo de R$ 60 mensais. Na Página Única de R$ 1.000, fica R$ 160 de entrada mais 12x de R$ 60, somando R$ 880 no primeiro ano. O total anual é menor que o valor à vista pela permanência de 12 meses. Regra de saída: antes de completar 12 meses é necessário pagar a diferença até o valor à vista para encerrar e levar todos os dados; somente após os 12 meses o cancelamento da mensalidade é livre sem diferença adicional, levando todos os dados e arquivos.',
   },
   {
     id: 'cancelamento',
-    titulo: 'Cancelamento e o que acontece depois dos 12 meses',
+    titulo: 'Cancelamento e saída do Plano 12 meses',
     palavrasChave: [
       'cancelar',
       'cancelamento',
@@ -186,6 +220,10 @@ export const baseConhecimento = [
       'multa',
       'fidelidade',
       'desistir',
+      'parar',
+      'mensalidade',
+      'qualquer momento',
+      'lucrar',
       'depois',
       'apos 12 meses',
       'encerrar',
@@ -196,10 +234,33 @@ export const baseConhecimento = [
     ],
     proximasPerguntas: [
       'Como funciona o domínio .com.br?',
-      'Como funciona o plano de 12 meses?',
+      'Como funciona a entrega única?',
     ],
     conteudo:
-      'Sem pegadinha: se quiser encerrar o Plano 12 meses antes de completar 1 ano, basta pagar a diferença que falta para completar o valor à vista do projeto, e Rafa Munhoz entrega todos os dados e arquivos. Depois dos 12 meses, você continua pagando a mensalidade apenas enquanto quiser manter hospedagem e manutenção; se decidir parar, recebe todos os dados e segue livremente com o projeto.',
+      'Existem duas regras sempre aplicadas juntas no Plano 12 meses: antes de completar 12 meses, se quiser parar de pagar ou encerrar, é necessário pagar a diferença que falta para completar o valor à vista do projeto, sem vantagem financeira por desistência antecipada, e todos os dados e arquivos são entregues. Somente depois de completar 12 meses o cancelamento da mensalidade é livre a qualquer momento, sem custo adicional, recebendo todos os dados e arquivos para seguir com o projeto.',
+  },
+  {
+    id: 'etica-e-limites',
+    titulo: 'Postura ética e projetos não aceitos',
+    palavrasChave: [
+      'ilegal',
+      'crime',
+      'golpe',
+      'fraude',
+      'hack',
+      'invadir',
+      'pirataria',
+      'fora da lei',
+      'etica',
+      'dev',
+      'proibido',
+    ],
+    proximasPerguntas: [
+      'Quais serviços você oferece?',
+      'O que não faz parte do serviço?',
+    ],
+    conteudo:
+      'Nem o assistente Rui nem Rafa Munhoz aceitam ou desenvolvem projetos ilegais, golpes, fraudes, invasões ou qualquer atividade fora da lei. O trabalho é voltado exclusivamente para negócios e projetos legítimos.',
   },
   {
     id: 'escopo-nao-faz',
@@ -230,6 +291,29 @@ export const baseConhecimento = [
       'O foco é engenharia de sites, sistemas, aplicativos instaláveis, automações e agentes de IA. Tráfego pago, gestão de redes sociais e criação de identidade visual completa não fazem parte do serviço. Quando necessário para não travar o projeto, é possível criar um logotipo ou arte simples, mas isso não é a especialidade nem substitui um designer dedicado.',
   },
   {
+    id: 'modelos-interativos',
+    titulo: 'Sites-modelo demonstrativos no ar',
+    palavrasChave: [
+      'modelo',
+      'modelos',
+      'exemplo',
+      'exemplos',
+      'demonstracao',
+      'ver site',
+      'barbearia',
+      'clinica',
+      'padaria',
+      'oficina',
+      'nivel',
+    ],
+    proximasPerguntas: [
+      'Como funciona o painel do funcionário?',
+      'Como funciona o plano de 12 meses?',
+    ],
+    conteudo:
+      'Existem 4 sites-modelo reais e navegáveis com identidades visuais próprias na vitrine do portfólio: Barbearia Corte Firme no Nível I Página Única em /modelo-barbearia/, Clínica Raiz Vital no Nível II Site Completo em /modelo-clinica/, Padaria Trigo DOuro no Nível III Site Gerenciável com Painel do Funcionário em /modelo-padaria-admin/, e Oficina Ponto Certo no Nível IV Sistema com Área do Cliente em /modelo-oficina-sistema/. Cada modelo traz explicações e defesas de segurança dentro da própria página.',
+  },
+  {
     id: 'dominio',
     titulo: 'Domínio .com.br e registro',
     palavrasChave: [
@@ -245,8 +329,8 @@ export const baseConhecimento = [
       'subdominio',
     ],
     proximasPerguntas: [
-      'O que acontece se eu cancelar depois?',
       'Qual o prazo de entrega?',
+      'Como funciona o cancelamento?',
     ],
     conteudo:
       'Você pode começar com subdomínio gratuito sem custo extra. Para domínio próprio .com.br, o registro é sempre feito no CPF ou CNPJ do próprio cliente no Registro.br, cerca de R$ 40 por ano. Rafa Munhoz entra como contato técnico para cuidar da compra assistida, DNS e certificado HTTPS, mantendo a titularidade 100% com o cliente. A consulta de disponibilidade funciona ao vivo no simulador de Sites.',
@@ -271,7 +355,7 @@ export const baseConhecimento = [
     ],
     proximasPerguntas: [
       'Quanto custa um site gerenciável?',
-      'Como funciona o plano de 12 meses?',
+      'Posso ver os sites-modelo no ar?',
     ],
     conteudo:
       'Todo site gerenciável entrega o Painel do Funcionário pensado primeiro para celular e sem botão de login com Google. Ele possui 3 abas fixas: Postagens, Equipe e Fornecedores com telefones úteis. A gerência cria contas com senha provisória e o primeiro acesso obriga a troca. Cargos são reutilizáveis e controlam permissões de plenos poderes, contatar clientes, criar postagens e apagar postagens. Em modo demonstração, os acessos públicos são gerente@gerencia.com com senha gerente e atendente@gerencia.com com senha atendente.',
@@ -296,7 +380,7 @@ export const baseConhecimento = [
     ],
     proximasPerguntas: [
       'Quanto custa um site?',
-      'Quais projetos já estão no ar?',
+      'Posso ver os sites-modelo no ar?',
     ],
     conteudo: padraoQualidade.map((item) => `${item.titulo}: ${item.descricao}`).join(' '),
   },
@@ -339,7 +423,7 @@ export const baseConhecimento = [
     ],
     proximasPerguntas: [
       'Como funciona o custo da API de IA?',
-      'Quanto custa um agente de IA?',
+      'Quanto custa adicionar IA no meu site?',
     ],
     conteudo:
       'Rui é o assistente exemplo deste portfólio, ancorado na base oficial de serviços, valores, prazos e regras de atendimento para não inventar informações. Ele também está à venda: qualquer negócio pode contratar um assistente no mesmo formato treinado com seus próprios produtos, preços, horários e regras.',
@@ -362,7 +446,7 @@ export const baseConhecimento = [
     ],
     proximasPerguntas: [
       'Quanto custa um app instalável?',
-      'Funciona sem internet?',
+      'Qual o prazo de entrega?',
     ],
     conteudo:
       'O aplicativo instalável funciona direto pelo navegador e é adicionado à tela inicial no Android e no iPhone, abrindo em tela cheia e com suporte offline. Não exige taxa anual nem processo longo de aprovação nas lojas da Apple e do Google.',
@@ -383,8 +467,8 @@ export const baseConhecimento = [
       'remedio',
     ],
     proximasPerguntas: [
+      'Posso ver os sites-modelo no ar?',
       'Quanto custa um site?',
-      'Quem é o Rui e posso ter um igual?',
     ],
     conteudo: projetosPublicados.map((p) => `${p.nome} (${p.url}): ${p.resumo}`).join(' '),
   },
@@ -412,6 +496,10 @@ export const baseConhecimento = [
       'linkedin',
       'github',
       'falar',
+      'dev',
+      'desenvolvedor',
+      'programador',
+      'quem',
     ],
     proximasPerguntas: [],
     conteudo: `Rafa Munhoz atua com ${perfil.cargo}. WhatsApp direto: ${perfil.whatsappExibicao}. E-mail: ${perfil.email}. GitHub: ${perfil.github}. LinkedIn: ${perfil.linkedin}.`,

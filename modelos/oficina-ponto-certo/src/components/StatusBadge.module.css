@@ -1,0 +1,41 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 0.45rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  border-width: 2px;
+}
+
+.analise {
+  color: var(--status-analise-fg);
+  background-color: var(--status-analise-bg);
+  border-style: dashed;
+  border-color: var(--status-analise-border);
+}
+
+.peca {
+  color: var(--status-peca-fg);
+  background-color: var(--status-peca-bg);
+  border-style: dotted;
+  border-color: var(--status-peca-border);
+}
+
+.retirada {
+  color: var(--status-retirada-fg);
+  background-color: var(--status-retirada-bg);
+  border-style: double;
+  border-width: 3px;
+  border-color: var(--status-retirada-border);
+}
+
+.concluido {
+  color: var(--status-concluido-fg);
+  background-color: var(--status-concluido-bg);
+  border-style: solid;
+  border-color: var(--status-concluido-border);
+}

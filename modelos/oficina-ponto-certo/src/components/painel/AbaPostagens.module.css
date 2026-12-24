@@ -1,0 +1,42 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.grade {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+.postTitulo {
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.meta {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.resumo {
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.erroBloco {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  align-items: flex-start;
+}
+
+@media (min-width: 720px) {
+  .grade {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

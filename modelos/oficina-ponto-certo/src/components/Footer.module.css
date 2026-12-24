@@ -1,0 +1,130 @@
+.footer {
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+  margin-top: 3rem;
+}
+
+.container {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 1.5rem;
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.bloco {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.titulo {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.texto {
+  font-size: 0.92rem;
+  color: var(--muted);
+  max-width: 34ch;
+}
+
+.endereco {
+  font-style: normal;
+  font-size: 0.92rem;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.horarios {
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.botaoSobre {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.55rem 0.9rem;
+  margin-top: 0.35rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--amber-border);
+  background-color: var(--amber-bg);
+  color: var(--amber);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.base {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.notaDemo {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.credito {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+@media (min-width: 760px) {
+  .container {
+    padding: 2.5rem 1.5rem 1.75rem;
+  }
+
+  .grade {
+    grid-template-columns: 1.2fr 1fr 0.8fr;
+    gap: 2.5rem;
+  }
+
+  .base {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
