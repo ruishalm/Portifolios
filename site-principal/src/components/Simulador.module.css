@@ -693,6 +693,28 @@
   background: var(--surface-alt);
 }
 
+.btnModelo {
+  min-height: 46px;
+  padding: 0.65rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 2px solid var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.btnModelo:hover {
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
+}
+
 .feedbackOk,
 .feedbackErro {
   margin: 0.75rem 0 0;

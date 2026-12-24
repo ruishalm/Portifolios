@@ -8,6 +8,7 @@ import {
   IconeCheck,
   IconeCopiar,
   IconeErro,
+  IconeExterno,
   IconeWhatsApp,
 } from './Icones.jsx'
 import styles from './Simulador.module.css'
@@ -663,6 +664,18 @@ export default function Simulador({ frenteId = 'sites' }) {
                   <IconeCopiar tamanho={17} />
                   <span>Copiar resumo</span>
                 </button>
+
+                {presetAtualObj.urlModelo && (
+                  <a
+                    href={presetAtualObj.urlModelo}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={styles.btnModelo}
+                  >
+                    <span>Abrir modelo ao vivo</span>
+                    <IconeExterno tamanho={16} />
+                  </a>
+                )}
               </div>
 
               {copiaStatus === 'ok' && (

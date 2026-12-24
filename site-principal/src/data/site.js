@@ -63,6 +63,7 @@ export const frentes = [
         nome: 'Página Única',
         resumo: 'Presença rápida para autônomos e anúncios com botão direto para o WhatsApp.',
         modulos: [],
+        urlModelo: '/modelo-barbearia/',
       },
       {
         id: 'nivel-2',
@@ -70,6 +71,7 @@ export const frentes = [
         nome: 'Site Completo',
         resumo: 'Múltiplas páginas para apresentar serviços, catálogo, história e dúvidas.',
         modulos: ['multipaginas'],
+        urlModelo: '/modelo-clinica/',
       },
       {
         id: 'nivel-3',
@@ -77,6 +79,7 @@ export const frentes = [
         nome: 'Site Gerenciável',
         resumo: 'Inclui painel do funcionário com abas de postagens, equipe e fornecedores.',
         modulos: ['multipaginas', 'admin'],
+        urlModelo: '/modelo-padaria-admin/',
       },
       {
         id: 'nivel-4',
@@ -84,6 +87,7 @@ export const frentes = [
         nome: 'Sistema com Login',
         resumo: 'Área autenticada para clientes e equipe com banco de dados dedicado.',
         modulos: ['multipaginas', 'admin', 'loginDb'],
+        urlModelo: '/modelo-oficina-sistema/',
       },
       {
         id: 'custom',
@@ -449,6 +453,45 @@ export const frentes = [
         exclui: [],
       },
     ],
+  },
+]
+
+export const modelosDemonstracao = [
+  {
+    id: 'modelo-barbearia',
+    nivel: 'Nível I',
+    nome: 'Barbearia Corte Firme',
+    formato: 'Página Única',
+    url: '/modelo-barbearia/',
+    resumo:
+      'Visual industrial urbano para prestador local com serviços, galeria, horários e WhatsApp direto.',
+  },
+  {
+    id: 'modelo-clinica',
+    nivel: 'Nível II',
+    nome: 'Clínica Raiz Vital',
+    formato: 'Site Completo',
+    url: '/modelo-clinica/',
+    resumo:
+      'Visual sereno de saúde com páginas separadas de especialidades, equipe, dúvidas e pré-agendamento.',
+  },
+  {
+    id: 'modelo-padaria-admin',
+    nivel: 'Nível III',
+    nome: "Padaria Trigo D'Ouro",
+    formato: 'Site Gerenciável',
+    url: '/modelo-padaria-admin/',
+    resumo:
+      'Visual artesanal com Painel do Funcionário completo em três abas, cargos e senha provisória.',
+  },
+  {
+    id: 'modelo-oficina-sistema',
+    nivel: 'Nível IV',
+    nome: 'Oficina Ponto Certo',
+    formato: 'Sistema com Login',
+    url: '/modelo-oficina-sistema/',
+    resumo:
+      'Visual técnico automotivo com área isolada do cliente, ordens de serviço e painel da equipe.',
   },
 ]
 

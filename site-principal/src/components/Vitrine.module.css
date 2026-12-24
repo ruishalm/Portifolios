@@ -135,17 +135,70 @@
   background: var(--accent-hover);
 }
 
-.notaModelos {
-  margin: 1.5rem 0 0;
-  padding: 0.95rem 1.1rem;
-  border: 1.5px dashed var(--border-strong);
-  background: var(--surface);
-  font-size: 0.9rem;
-  color: var(--text-muted);
+.blocoModelos {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 2px solid var(--border-strong);
+}
+
+.cabecalhoModelos {
+  margin-bottom: 1.25rem;
+}
+
+.subtitulo {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.gradeModelos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.1rem;
+}
+
+.nivel {
+  padding: 0.2rem 0.55rem;
+  border: 1.5px solid var(--accent-ink);
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.btnModelo {
+  margin-top: auto;
+  min-height: 46px;
+  padding: 0.65rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--bg);
+  color: var(--text);
+  border: 2px solid var(--border-strong);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.btnModelo:hover {
+  background: var(--surface-alt);
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
 }
 
 @media (min-width: 640px) {
   .gradePublicados {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gradeModelos {
     grid-template-columns: repeat(2, 1fr);
   }
 }
