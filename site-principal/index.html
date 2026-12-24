@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Rafa Munhoz — Sites, Sistemas e Agentes de IA</title>
+    <meta
+      name="description"
+      content="Engenharia web e sistemas de IA em Alumínio, SP. Sites rápidos, painel do funcionário, agentes com base própria, apps instaláveis e automações com valores abertos."
+    />
+    <meta property="og:title" content="Rafa Munhoz — Sites, Sistemas e Agentes de IA" />
+    <meta
+      property="og:description"
+      content="Monte uma estimativa transparente para sites, agentes de IA, apps instaláveis e automações. Mobile primeiro, acessível e direto ao WhatsApp."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://rafamunhozdev.web.app/" />
+    <meta property="og:image" content="https://rafamunhozdev.web.app/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('rm-theme');
+          var theme = saved === 'light' || saved === 'dark'
+            ? saved
+            : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
