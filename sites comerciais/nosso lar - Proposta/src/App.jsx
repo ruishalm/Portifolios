@@ -8,6 +8,7 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/admin" element={<Admin />} />
+      <Route path="/painel" element={<Admin />} />
       <Route path="*" element={<Home />} />
     </Routes>
   </>)
