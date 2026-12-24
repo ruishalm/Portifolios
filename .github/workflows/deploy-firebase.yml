@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 jobs:
   build_and_deploy:
@@ -21,6 +22,12 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Authenticate to Google Cloud via OIDC
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: 'projects/922087188883/locations/global/workloadIdentityPools/github-pool/providers/github-provider'
+          service_account: 'firebase-adminsdk-fbsvc@rafamunhozdev.iam.gserviceaccount.com'
+
       - name: Build unified portfolio
         run: npm run build
         env:
@@ -33,10 +40,5 @@ jobs:
           VITE_FIREBASE_MEASUREMENT_ID: ${{ secrets.VITE_FIREBASE_MEASUREMENT_ID }}
           VITE_CHAT_API_URL: ${{ secrets.VITE_CHAT_API_URL }}
 
-      - name: Deploy to Firebase Hosting
-        uses: FirebaseExtended/action-hosting-deploy@v0
-        with:
-          repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_RAFAMUNHOZDEV }}
-          channelId: live
-          projectId: rafamunhozdev
+      - name: Deploy Hosting and Rules
+        run: npx -y firebase-tools@latest deploy --only hosting,firestore:rules,storage --project rafamunhozdev --non-interactive
