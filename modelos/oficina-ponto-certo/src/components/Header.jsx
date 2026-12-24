@@ -7,10 +7,9 @@ import {
   IconClose,
   IconInfo,
   IconMenu,
-  IconMoon,
-  IconSun,
   IconWrench,
 } from './Icons.jsx'
+import ThemeToggle from './ThemeToggle.jsx'
 import styles from './Header.module.css'
 
 export default function Header({ onAbrirSobre }) {
@@ -64,16 +63,7 @@ export default function Header({ onAbrirSobre }) {
           </Link>
 
           <div className={styles.controlesMobile}>
-            <button
-              type="button"
-              className={styles.botaoIcone}
-              onClick={toggleTheme}
-              aria-pressed={ehEscuro}
-              aria-label={ehEscuro ? 'Ativar tema claro' : 'Ativar tema escuro'}
-              title={ehEscuro ? 'Tema claro' : 'Tema escuro'}
-            >
-              {ehEscuro ? <IconSun size={19} /> : <IconMoon size={19} />}
-            </button>
+            <ThemeToggle isDark={ehEscuro} onToggle={toggleTheme} />
 
             <button
               type="button"
@@ -141,15 +131,11 @@ export default function Header({ onAbrirSobre }) {
               <span>Sobre este modelo</span>
             </button>
 
-            <button
-              type="button"
-              className={`${styles.botaoTemaDesktop}`}
-              onClick={toggleTheme}
-              aria-pressed={ehEscuro}
-            >
-              {ehEscuro ? <IconSun size={17} /> : <IconMoon size={17} />}
-              <span>{ehEscuro ? 'Tema claro' : 'Tema escuro'}</span>
-            </button>
+            <ThemeToggle
+              isDark={ehEscuro}
+              onToggle={toggleTheme}
+              className={styles.toggleDesktop}
+            />
           </div>
         </nav>
       </div>

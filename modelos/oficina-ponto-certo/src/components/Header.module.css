@@ -232,7 +232,7 @@
   background-color: #f7e3bc;
 }
 
-.botaoTemaDesktop {
+.toggleDesktop {
   display: none;
 }
 
@@ -286,8 +286,7 @@
     white-space: nowrap;
   }
 
-  .botaoTemaDesktop {
+  .toggleDesktop {
     display: inline-flex;
-    white-space: nowrap;
   }
 }
