@@ -136,6 +136,40 @@
   background: var(--surface-alt);
 }
 
+.modeloBrowserBar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.6rem;
+  background: var(--surface-alt);
+  border-bottom: 1.5px solid var(--border-strong);
+  min-width: 0;
+}
+
+.browserDots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  flex-shrink: 0;
+}
+
+.browserDots span {
+  width: 6px;
+  height: 6px;
+  border: 1.25px solid var(--border-strong);
+  background: var(--bg);
+}
+
+.browserUrl {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
 .modeloCapaWrap {
   width: 100%;
   aspect-ratio: 1200 / 630;
