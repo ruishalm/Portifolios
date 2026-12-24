@@ -1,0 +1,36 @@
+.pagina {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.principal {
+  flex: 1;
+}
+
+.principal:focus {
+  outline: none;
+}
+
+.skipLink {
+  position: absolute;
+  left: 0.75rem;
+  top: -120px;
+  z-index: 100;
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  background-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  transition: top 0.15s ease;
+}
+
+.skipLink:focus {
+  top: 0.75rem;
+}

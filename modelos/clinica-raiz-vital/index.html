@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <title>Clínica Raiz Vital — Saúde Integrada e Acolhimento</title>
+    <meta
+      name="description"
+      content="Clínica Raiz Vital: cuidado integrado em Nutrição, Fisioterapia, Psicologia e Clínica Geral. Atendimento presencial e teleconsulta com agendamento claro."
+    />
+    <meta property="og:title" content="Clínica Raiz Vital — Saúde Integrada e Acolhimento" />
+    <meta
+      property="og:description"
+      content="Especialidades em Nutrição, Fisioterapia, Psicologia e Clínica Geral em um ambiente sereno, acessível e sem pressa."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://rafamunhozdev.web.app/modelo-clinica/" />
+    <meta property="og:image" content="https://rafamunhozdev.web.app/modelo-clinica/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('rv-theme');
+          var theme =
+            saved === 'light' || saved === 'dark'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

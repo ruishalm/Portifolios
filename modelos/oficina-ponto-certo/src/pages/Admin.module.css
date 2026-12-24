@@ -1,0 +1,301 @@
+.pagina {
+  padding: 1.75rem 0 2.5rem;
+}
+
+.container {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.cabecalho {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.voltar {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.titulo {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  color: var(--text);
+}
+
+.subtitulo {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.erro,
+.ok {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.9rem 1rem;
+  border-radius: 0.65rem;
+  font-size: 0.92rem;
+}
+
+.erro {
+  background-color: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger-fg);
+}
+
+.ok {
+  background-color: var(--success-bg);
+  border: 1px solid var(--success-border);
+  color: var(--success-fg);
+}
+
+.loginGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.cartaoForm,
+.cartaoDemo {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.subtituloCard {
+  font-size: 1.15rem;
+  color: var(--text);
+}
+
+.primeiroTopo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--amber);
+}
+
+.dica {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.campo input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  color: var(--text);
+  font-weight: 400;
+}
+
+.demoTitulo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--amber);
+}
+
+.demoTitulo h2 {
+  font-size: 1.1rem;
+}
+
+.demoBloco {
+  padding: 0.85rem;
+  border-radius: 0.65rem;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.demoCred {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.demoCred code {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.25rem;
+  color: var(--text);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.botao,
+.botaoSecundario,
+.botaoPerigo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border-radius: 0.55rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.botao {
+  border: 0;
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.botao:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.botao:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.botaoSecundario {
+  border: 1px solid var(--border);
+  background-color: var(--surface-alt);
+  color: var(--text);
+}
+
+.botaoPerigo {
+  border: 1px solid var(--danger-border);
+  background-color: var(--danger-bg);
+  color: var(--danger-fg);
+}
+
+.barraSessao {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.sessaoInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.sessaoNome {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.sessaoControles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.cargoBadge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.5rem;
+  background-color: var(--amber-bg);
+  border: 1px solid var(--amber-border);
+  color: var(--amber);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.abas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 0.45rem;
+}
+
+.aba {
+  min-height: 44px;
+  padding: 0.55rem 0.65rem;
+  border-radius: 0.55rem;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.aba:hover {
+  color: var(--text);
+  background-color: var(--surface-alt);
+}
+
+.abaAtiva {
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.abaAtiva:hover {
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.conteudoAba {
+  padding-top: 0.25rem;
+}
+
+@media (min-width: 720px) {
+  .container {
+    padding: 0 1.5rem;
+  }
+
+  .loginGrid {
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: start;
+  }
+
+  .barraSessao {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

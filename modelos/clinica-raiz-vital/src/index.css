@@ -1,0 +1,140 @@
+:root {
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f4f8f7;
+  --surface: #ffffff;
+  --surface-alt: #e5efed;
+  --text: #12201e;
+  --muted: #4a5e5a;
+  --accent: #0f6e66;
+  --accent-hover: #0b5750;
+  --accent-ink: #0f6e66;
+  --accent-text: #ffffff;
+  --border: #c4d6d2;
+  --skeleton-a: #dde8e5;
+  --skeleton-b: #ebf3f1;
+  --status-ok-bg: #e4f3ec;
+  --status-ok-border: #146342;
+  --status-ok-text: #0f4730;
+  --status-err-bg: #fbeaea;
+  --status-err-border: #9e2228;
+  --status-err-text: #6e1419;
+  --status-info-bg: #e5efed;
+  --status-info-border: #0f6e66;
+  --status-info-text: #12201e;
+  --shadow-soft: 0 2px 10px rgba(18, 32, 30, 0.06);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0d1615;
+  --surface: #15211f;
+  --surface-alt: #1e2e2b;
+  --text: #edf5f3;
+  --muted: #9db5b0;
+  --accent: #38b2a6;
+  --accent-hover: #4cc7bb;
+  --accent-ink: #38b2a6;
+  --accent-text: #0d1615;
+  --border: #2e4540;
+  --skeleton-a: #1e2e2b;
+  --skeleton-b: #273c38;
+  --status-ok-bg: #132920;
+  --status-ok-border: #6bd4a5;
+  --status-ok-text: #d9f7e8;
+  --status-err-bg: #2e1719;
+  --status-err-border: #f28b8f;
+  --status-err-text: #fde2e3;
+  --status-info-bg: #172926;
+  --status-info-border: #38b2a6;
+  --status-info-text: #edf5f3;
+  --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.28);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  line-height: 1.25;
+  margin: 0;
+  color: var(--text);
+}
+
+p {
+  margin: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent-ink);
+  outline-offset: 3px;
+}
+
+@keyframes skeletonPulse {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

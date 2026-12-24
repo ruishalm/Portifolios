@@ -8,6 +8,38 @@
       "categoria": "sites comerciais",
       "pasta": "sites comerciais/nosso lar - Proposta",
       "visivel": false
+    },
+    {
+      "slug": "modelo-barbearia",
+      "nome": "Barbearia Corte Firme",
+      "categoria": "modelos",
+      "pasta": "modelos/barbearia-corte-firme",
+      "tipo": "modelo",
+      "visivel": true
+    },
+    {
+      "slug": "modelo-clinica",
+      "nome": "Clínica Raiz Vital",
+      "categoria": "modelos",
+      "pasta": "modelos/clinica-raiz-vital",
+      "tipo": "modelo",
+      "visivel": true
+    },
+    {
+      "slug": "modelo-padaria-admin",
+      "nome": "Padaria Trigo D'Ouro",
+      "categoria": "modelos",
+      "pasta": "modelos/padaria-trigo-douro",
+      "tipo": "modelo",
+      "visivel": true
+    },
+    {
+      "slug": "modelo-oficina-sistema",
+      "nome": "Oficina Ponto Certo",
+      "categoria": "modelos",
+      "pasta": "modelos/oficina-ponto-certo",
+      "tipo": "modelo",
+      "visivel": true
     }
   ]
 }

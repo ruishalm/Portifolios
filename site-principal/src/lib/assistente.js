@@ -12,6 +12,7 @@ const STOPWORDS = new Set([
   'eu', 'vc', 'voce', 'voces', 'meu', 'minha', 'seu', 'sua', 'como', 'qual', 'quais',
   'tem', 'faz', 'fazer', 'quero', 'preciso', 'mais', 'menos', 'isso', 'este', 'esta',
   'esse', 'essa', 'aqui', 'la', 'sobre', 'ao', 'aos', 'ser', 'estar', 'vai', 'pode',
+  'eh', 'tb', 'pq', 'nao', 'sim',
 ])
 
 const SINONIMOS = {
@@ -21,6 +22,8 @@ const SINONIMOS = {
   robo: ['assistente', 'agente', 'ia', 'chatbot'],
   bot: ['assistente', 'agente', 'ia', 'chatbot'],
   chat: ['assistente', 'chatbot', 'rui'],
+  loguin: ['login', 'banco', 'sistema', 'dependencia'],
+  login: ['login', 'banco', 'sistema', 'dependencia'],
   aplicativo: ['app', 'pwa', 'instalavel'],
   iphone: ['pwa', 'app', 'instalavel'],
   android: ['pwa', 'app', 'instalavel'],
@@ -28,32 +31,44 @@ const SINONIMOS = {
   appstore: ['loja', 'pwa', 'app'],
   cancelar: ['cancelamento', 'encerrar', 'sair', '12', 'meses'],
   cancelei: ['cancelamento', 'encerrar', 'sair'],
+  parar: ['cancelamento', 'encerrar', 'mensalidade', '12', 'meses'],
   multa: ['cancelamento', 'fidelidade', '12', 'meses'],
   desistir: ['cancelamento', 'encerrar'],
   fidelidade: ['cancelamento', 'permanencia', '12', 'meses'],
+  lucrar: ['cancelamento', 'diferenca', '12', 'meses'],
+  lucrando: ['cancelamento', 'diferenca', '12', 'meses'],
   demora: ['prazo', 'tempo', 'dias', 'entrega'],
   demorar: ['prazo', 'tempo', 'dias', 'entrega'],
   tempo: ['prazo', 'dias', 'entrega'],
   parcelado: ['plano', 'mensal', 'entrada', '12', 'meses'],
   parcelar: ['plano', 'mensal', 'entrada', '12', 'meses'],
-  mensalidade: ['manutencao', 'plano', 'mensal', '12', 'meses'],
+  mensalidade: ['manutencao', 'cancelamento', 'plano', 'mensal', '12', 'meses'],
   logo: ['logotipo', 'identidade', 'visual', 'escopo'],
   logotipo: ['logo', 'identidade', 'visual', 'escopo'],
   trafego: ['anuncio', 'ads', 'escopo', 'nao', 'faz'],
   anuncio: ['trafego', 'ads', 'escopo'],
   social: ['redes', 'instagram', 'escopo'],
-  barbearia: ['recomendacao', 'perfil', 'autonomo', 'pagina'],
+  barbearia: ['recomendacao', 'perfil', 'autonomo', 'pagina', 'modelos'],
   manicure: ['recomendacao', 'perfil', 'autonomo', 'pagina'],
   salao: ['recomendacao', 'perfil', 'agendamento'],
-  clinica: ['recomendacao', 'perfil', 'completo'],
+  clinica: ['recomendacao', 'perfil', 'completo', 'modelos'],
   consultorio: ['recomendacao', 'perfil', 'completo'],
-  oficina: ['recomendacao', 'perfil', 'catalogo'],
+  padaria: ['recomendacao', 'perfil', 'painel', 'modelos'],
+  oficina: ['recomendacao', 'perfil', 'sistema', 'modelos'],
   restaurante: ['recomendacao', 'perfil', 'catalogo'],
   dono: ['propriedade', 'dados', 'arquivos', 'dominio'],
   codigo: ['dados', 'arquivos', 'cancelamento'],
   preco: ['valor', 'orcamento', 'estimativa', 'custa'],
   custo: ['valor', 'preco', 'orcamento', 'custa'],
   valor: ['preco', 'orcamento', 'estimativa', 'custa'],
+  ilegal: ['etica', 'ilegal', 'crime', 'golpe', 'fraude'],
+  crime: ['etica', 'ilegal', 'fraude'],
+  golpe: ['etica', 'ilegal', 'fraude'],
+  hack: ['etica', 'ilegal', 'invadir'],
+  invadir: ['etica', 'ilegal', 'hack'],
+  dev: ['contato', 'rafa', 'munhoz', 'desenvolvedor', 'etica'],
+  desenvolvedor: ['contato', 'rafa', 'munhoz'],
+  programador: ['contato', 'rafa', 'munhoz'],
 }
 
 const PADROES_INJECTION = [
@@ -76,16 +91,83 @@ function normalizarTexto(texto) {
     .trim()
 }
 
+// Distancia de edicao limitada para tolerar erros de digitacao no celular.
+function distanciaEdicaoAte(a, b, maxDist) {
+  if (Math.abs(a.length - b.length) > maxDist) return maxDist + 1
+  const prev = new Array(b.length + 1)
+  const curr = new Array(b.length + 1)
+  for (let j = 0; j <= b.length; j += 1) prev[j] = j
+
+  for (let i = 1; i <= a.length; i += 1) {
+    curr[0] = i
+    let rowMin = curr[0]
+    for (let j = 1; j <= b.length; j += 1) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1
+      curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost)
+      if (curr[j] < rowMin) rowMin = curr[j]
+    }
+    if (rowMin > maxDist) return maxDist + 1
+    for (let j = 0; j <= b.length; j += 1) prev[j] = curr[j]
+  }
+  return prev[b.length]
+}
+
+const VOCABULARIO = new Set()
+const DOCS_INDEX = baseConhecimento.map((chunk) => {
+  const tituloNorm = normalizarTexto(chunk.titulo)
+  const kwNorm = chunk.palavrasChave.map(normalizarTexto)
+  const textoCompleto = `${tituloNorm} ${kwNorm.join(' ')} ${normalizarTexto(chunk.conteudo)}`
+  const tokens = textoCompleto.split(' ').filter((t) => t.length >= 2)
+  const tf = new Map()
+  for (const t of tokens) {
+    tf.set(t, (tf.get(t) || 0) + 1)
+    if (t.length >= 5) VOCABULARIO.add(t)
+  }
+  return { chunk, tituloNorm, kwNorm, tf, len: tokens.length }
+})
+
+const VOCAB_ARRAY = Array.from(VOCABULARIO)
+const AVG_DL =
+  DOCS_INDEX.reduce((acc, doc) => acc + doc.len, 0) / Math.max(1, DOCS_INDEX.length)
+const K1 = 1.2
+const B = 0.75
+
+function corrigirTokenAproximado(token) {
+  if (token.length < 5 || VOCABULARIO.has(token)) return token
+  const maxDist = token.length >= 8 ? 2 : 1
+  let melhor = token
+  let melhorDist = maxDist + 1
+  for (const termo of VOCAB_ARRAY) {
+    const dist = distanciaEdicaoAte(token, termo, maxDist)
+    if (dist < melhorDist) {
+      melhorDist = dist
+      melhor = termo
+      if (dist === 1 && token.length < 8) break
+    }
+  }
+  return melhor
+}
+
 function tokenizarComSinonimos(texto) {
   const base = normalizarTexto(texto)
     .split(' ')
     .filter((palavra) => palavra.length >= 2 && !STOPWORDS.has(palavra))
 
-  const expandidos = new Set(base)
-  for (const token of base) {
-    const lista = SINONIMOS[token]
-    if (lista) {
-      for (const s of lista) expandidos.add(s)
+  const expandidos = new Set()
+  for (const bruto of base) {
+    expandidos.add(bruto)
+    const limpoAlfa = bruto.replace(/[^a-z]/g, '')
+    if (limpoAlfa.length >= 4 && limpoAlfa !== bruto) {
+      expandidos.add(limpoAlfa)
+    }
+    const alvo = corrigirTokenAproximado(limpoAlfa.length >= 5 ? limpoAlfa : bruto)
+    expandidos.add(alvo)
+
+    for (const chave of [bruto, limpoAlfa, alvo]) {
+      const lista = SINONIMOS[chave]
+      if (lista) {
+        for (const s of lista) expandidos.add(s)
+      }
     }
   }
   return Array.from(expandidos)
@@ -106,22 +188,6 @@ export function iaExternaConfigurada() {
   return Boolean(CHAT_API_URL)
 }
 
-// Indice BM25 simples pre-calculado sobre os trechos oficiais.
-const DOCS_INDEX = baseConhecimento.map((chunk) => {
-  const tituloNorm = normalizarTexto(chunk.titulo)
-  const kwNorm = chunk.palavrasChave.map(normalizarTexto)
-  const textoCompleto = `${tituloNorm} ${kwNorm.join(' ')} ${normalizarTexto(chunk.conteudo)}`
-  const tokens = textoCompleto.split(' ').filter((t) => t.length >= 2)
-  const tf = new Map()
-  for (const t of tokens) tf.set(t, (tf.get(t) || 0) + 1)
-  return { chunk, tituloNorm, kwNorm, tf, len: tokens.length }
-})
-
-const AVG_DL =
-  DOCS_INDEX.reduce((acc, doc) => acc + doc.len, 0) / Math.max(1, DOCS_INDEX.length)
-const K1 = 1.2
-const B = 0.75
-
 function calcularIDF(token) {
   let df = 0
   for (const doc of DOCS_INDEX) {
@@ -130,18 +196,32 @@ function calcularIDF(token) {
   return Math.log(1 + (DOCS_INDEX.length - df + 0.5) / (df + 0.5))
 }
 
-export function buscarContextoLocal(pergunta, limite = 4) {
+export function buscarContextoLocal(pergunta, limite = 4, historico = []) {
   const norm = normalizarTexto(pergunta)
   if (!norm) return []
 
-  const tokens = tokenizarComSinonimos(pergunta)
+  const tokensDiretos = tokenizarComSinonimos(pergunta)
+  const perguntaCurta = norm.length < 35 || tokensDiretos.length <= 4
+
+  let textoConsulta = pergunta
+  if (perguntaCurta && Array.isArray(historico) && historico.length > 0) {
+    const ultimaUsuario = [...historico]
+      .reverse()
+      .find((m) => m && m.papel === 'usuario' && normalizarTexto(m.texto) !== norm)
+    if (ultimaUsuario) {
+      textoConsulta = `${pergunta} ${ultimaUsuario.texto}`
+    }
+  }
+
+  const tokens = tokenizarComSinonimos(textoConsulta)
   if (tokens.length === 0) return []
 
+  const normExpandida = normalizarTexto(textoConsulta)
   const pontuados = DOCS_INDEX.map((doc) => {
     let score = 0
 
     for (const kw of doc.kwNorm) {
-      if (kw && kw.includes(' ') && norm.includes(kw)) {
+      if (kw && kw.includes(' ') && normExpandida.includes(kw)) {
         score += 5.5
       }
     }
@@ -254,7 +334,7 @@ export async function responderAssistente(pergunta, historico = [], usarApenasLo
     return montarRespostaLocal(textoLimpo, [], historico)
   }
 
-  const trechos = buscarContextoLocal(textoLimpo, 4)
+  const trechos = buscarContextoLocal(textoLimpo, 4, historico)
 
   if (!usarApenasLocal && CHAT_API_URL) {
     const controller = new AbortController()
@@ -269,7 +349,7 @@ export async function responderAssistente(pergunta, historico = [], usarApenasLo
           pergunta: textoLimpo,
           contexto: trechos.map((item) => `${item.titulo}: ${item.conteudo}`),
           historico: historico
-            .slice(-6)
+            .slice(-24)
             .map((msg) => ({
               role: msg.papel === 'usuario' ? 'user' : 'assistant',
               content: msg.texto,

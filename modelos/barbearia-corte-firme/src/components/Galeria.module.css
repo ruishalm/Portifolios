@@ -1,0 +1,169 @@
+.secao {
+  padding: 3rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--surface-alt);
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.cabecalho {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+
+.titulo {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.subtitulo {
+  max-width: 60ch;
+  color: var(--text-muted);
+}
+
+.grade {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.cartao {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.quadroVisual {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  color: var(--accent-ink);
+  overflow: hidden;
+}
+
+.bancada {
+  background-color: var(--surface-alt);
+  background-image:
+    linear-gradient(to right, rgba(140, 98, 34, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(140, 98, 34, 0.11) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.degrade {
+  background-color: var(--surface-alt);
+  background-image: repeating-linear-gradient(
+    -35deg,
+    transparent,
+    transparent 14px,
+    rgba(140, 98, 34, 0.12) 14px,
+    rgba(140, 98, 34, 0.12) 16px
+  );
+}
+
+.navalha {
+  background-color: var(--surface-alt);
+  background-image: radial-gradient(
+    circle at 80% 25%,
+    rgba(212, 162, 76, 0.22),
+    transparent 55%
+  );
+}
+
+.cafe {
+  background-color: var(--surface-alt);
+  background-image: radial-gradient(
+    circle at 25% 75%,
+    rgba(140, 98, 34, 0.18),
+    transparent 58%
+  );
+}
+
+.numeroQuadro {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.9rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.arteWrap {
+  width: 100%;
+  max-width: 280px;
+}
+
+.svgArte {
+  width: 100%;
+  height: auto;
+}
+
+.legenda {
+  padding: 1.15rem 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-ink);
+}
+
+.tituloQuadro {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.descricaoQuadro {
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+@media (min-width: 640px) {
+  .grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .secao {
+    padding: 4rem 1.5rem;
+  }
+}

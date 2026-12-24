@@ -1,0 +1,557 @@
+.pagina {
+  padding: 1.75rem 0 2.5rem;
+}
+
+.container {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.cabecalhoPagina {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.voltar {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.titulo {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  color: var(--text);
+}
+
+.subtitulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.loginGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.cartaoForm,
+.cartaoDemo {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.subtituloCard {
+  font-size: 1.15rem;
+  color: var(--text);
+}
+
+.demoTitulo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--amber);
+}
+
+.demoTitulo h2 {
+  font-size: 1.1rem;
+}
+
+.demoTexto {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.demoBloco {
+  padding: 0.85rem;
+  border-radius: 0.65rem;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.demoCred {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.demoCred code {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.25rem;
+  color: var(--text);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  color: var(--text);
+  font-weight: 400;
+}
+
+.campo textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.botaoPrimario,
+.botaoSecundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.6rem 1.1rem;
+  border-radius: 0.55rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.botaoPrimario {
+  border: 0;
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.botaoPrimario:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.botaoPrimario:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.botaoSecundario {
+  border: 1px solid var(--border);
+  background-color: var(--surface-alt);
+  color: var(--text);
+}
+
+.topoAutenticado {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.identidadeCliente {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.seloIsolamento {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: flex-start;
+  padding: 0.25rem 0.65rem;
+  border-radius: 0.4rem;
+  background-color: var(--amber-bg);
+  border: 1px solid var(--amber-border);
+  color: var(--amber);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.secao {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cabecalhoSecao {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.tituloSecao {
+  font-size: 1.3rem;
+  color: var(--text);
+}
+
+.gradeVeiculos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+.cardVeiculo {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.veiculoTopo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.veiculoIcone {
+  width: 36px;
+  height: 36px;
+  border-radius: 0.5rem;
+  background-color: var(--surface-alt);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.placa {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.35rem;
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border);
+}
+
+.veiculoModelo {
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.veiculoMeta,
+.veiculoKm {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.ordensHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.filtroBotao {
+  min-height: 44px;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filtroAtivo {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.listaOrdens {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.cardOrdem {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  padding: 1.1rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.ordemTopo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.ordemIdent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.codigoOs {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.ordemTitulo {
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.ordemVeiculo {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.detalhesOs {
+  margin: 0;
+  padding: 0.75rem;
+  border-radius: 0.55rem;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.detalhesOs dt {
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.detalhesOs dd {
+  margin: 0.15rem 0 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ordemObs {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+.novoVeiculoBox {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+  padding: 0.9rem;
+  border-radius: 0.65rem;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.sugestoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+}
+
+.chipSugestao {
+  min-height: 44px;
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface-alt);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.checkDemo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  font-size: 0.88rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.checkDemo input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+}
+
+.acoesForm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.alertaErro,
+.alertaSucesso {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.9rem 1rem;
+  border-radius: 0.65rem;
+  font-size: 0.92rem;
+}
+
+.alertaErro {
+  background-color: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger-fg);
+}
+
+.alertaSucesso {
+  background-color: var(--success-bg);
+  border: 1px solid var(--success-border);
+  color: var(--success-fg);
+}
+
+.erroAcoes {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.caixaVazia {
+  background-color: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  color: var(--muted);
+}
+
+.skeletonCard,
+.skeletonOrdem,
+.skeletonAgendamento {
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background: linear-gradient(
+    90deg,
+    var(--skeleton-base) 25%,
+    var(--skeleton-shine) 50%,
+    var(--skeleton-base) 75%
+  );
+  background-size: 200% 100%;
+  animation: pulsoSkeleton 1.4s ease-in-out infinite;
+}
+
+.skeletonCard {
+  height: 132px;
+}
+
+.skeletonOrdem {
+  height: 196px;
+}
+
+.skeletonAgendamento {
+  height: 320px;
+}
+
+@keyframes pulsoSkeleton {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (min-width: 720px) {
+  .container {
+    padding: 0 1.5rem;
+  }
+
+  .loginGrid {
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: start;
+  }
+
+  .topoAutenticado {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .gradeVeiculos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ordemTopo {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .detalhesOs {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .formGrid {
+    grid-template-columns: 1.3fr 0.7fr;
+  }
+
+  .novoVeiculoBox {
+    grid-template-columns: 1.3fr 0.9fr 0.6fr;
+  }
+}

@@ -1,0 +1,150 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: rgba(14, 19, 27, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal {
+  width: 100%;
+  max-width: 38rem;
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  box-shadow: var(--shadow-md);
+  padding: 1.25rem;
+}
+
+.topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.tituloGrupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  align-self: flex-start;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.4rem;
+  background-color: var(--amber-bg);
+  border: 1px solid var(--amber-border);
+  color: var(--amber);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.titulo {
+  font-size: 1.35rem;
+}
+
+.fechar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 0.55rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.corpo {
+  padding: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.intro {
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.topicos {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.topicos strong {
+  color: var(--text);
+}
+
+.topicos code {
+  background-color: var(--surface-alt);
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.3rem;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+
+.rodape {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.linkPortfolio {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.6rem 1rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface-alt);
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.botaoOk {
+  min-height: 44px;
+  padding: 0.6rem 1.25rem;
+  border-radius: 0.55rem;
+  border: 0;
+  background-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (min-width: 640px) {
+  .modal {
+    padding: 1.5rem;
+  }
+
+  .rodape {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

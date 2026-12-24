@@ -19,6 +19,22 @@
         "destination": "/nosso-lar-moveis/index.html"
       },
       {
+        "source": "/modelo-barbearia/**",
+        "destination": "/modelo-barbearia/index.html"
+      },
+      {
+        "source": "/modelo-clinica/**",
+        "destination": "/modelo-clinica/index.html"
+      },
+      {
+        "source": "/modelo-padaria-admin/**",
+        "destination": "/modelo-padaria-admin/index.html"
+      },
+      {
+        "source": "/modelo-oficina-sistema/**",
+        "destination": "/modelo-oficina-sistema/index.html"
+      },
+      {
         "source": "**",
         "destination": "/index.html"
       }

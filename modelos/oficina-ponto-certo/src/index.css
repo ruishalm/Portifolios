@@ -1,0 +1,181 @@
+:root,
+[data-theme='light'] {
+  --bg: #f2f4f8;
+  --surface: #ffffff;
+  --surface-alt: #e2e8f2;
+  --text: #111824;
+  --muted: #4a5568;
+  --accent: #1d4f91;
+  --accent-hover: #163d72;
+  --on-accent: #ffffff;
+  --amber: #9a5b08;
+  --amber-bg: #fdf2dc;
+  --amber-border: #9a5b08;
+  --border: #c5cfdf;
+  --skeleton-base: #dce3ee;
+  --skeleton-shine: #edf1f8;
+
+  --status-analise-fg: #1d4f91;
+  --status-analise-bg: #e7effb;
+  --status-analise-border: #1d4f91;
+
+  --status-peca-fg: #9a5b08;
+  --status-peca-bg: #fdf2dc;
+  --status-peca-border: #9a5b08;
+
+  --status-retirada-fg: #0e5a50;
+  --status-retirada-bg: #e1f4f0;
+  --status-retirada-border: #0e5a50;
+
+  --status-concluido-fg: #1b5e2e;
+  --status-concluido-bg: #e4f3e8;
+  --status-concluido-border: #1b5e2e;
+
+  --danger-fg: #991b1b;
+  --danger-bg: #fdecec;
+  --danger-border: #b91c1c;
+
+  --success-fg: #1b5e2e;
+  --success-bg: #e4f3e8;
+  --success-border: #1b5e2e;
+
+  --shadow-sm: 0 1px 2px rgba(17, 24, 36, 0.06);
+  --shadow-md: 0 8px 24px rgba(17, 24, 36, 0.1);
+}
+
+[data-theme='dark'] {
+  --bg: #0e131b;
+  --surface: #161d29;
+  --surface-alt: #1f2938;
+  --text: #eef2f7;
+  --muted: #a4b1c4;
+  --accent: #6aa3f0;
+  --accent-hover: #8ab7f5;
+  --on-accent: #0e131b;
+  --amber: #e8a838;
+  --amber-bg: #2c2110;
+  --amber-border: #e8a838;
+  --border: #303d52;
+  --skeleton-base: #1f2938;
+  --skeleton-shine: #2a374a;
+
+  --status-analise-fg: #9ec5fa;
+  --status-analise-bg: #172740;
+  --status-analise-border: #6aa3f0;
+
+  --status-peca-fg: #f0ba5a;
+  --status-peca-bg: #2d210f;
+  --status-peca-border: #e8a838;
+
+  --status-retirada-fg: #66e3cf;
+  --status-retirada-bg: #102a26;
+  --status-retirada-border: #2dd4bf;
+
+  --status-concluido-fg: #7de39c;
+  --status-concluido-bg: #12291a;
+  --status-concluido-border: #4ade80;
+
+  --danger-fg: #fca5a5;
+  --danger-bg: #2e1518;
+  --danger-border: #f87171;
+
+  --success-fg: #7de39c;
+  --success-bg: #12291a;
+  --success-border: #4ade80;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  line-height: 1.2;
+  margin: 0;
+  letter-spacing: -0.015em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skipLink {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 1000;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.skipLink:focus {
+  left: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,82 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.gradeCampos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+.cartaoAcesso {
+  background-color: var(--amber-bg);
+  border: 1px solid var(--amber-border);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.dadosAcesso {
+  font-size: 0.92rem;
+  word-break: break-word;
+}
+
+.dadosAcesso code {
+  background-color: var(--surface);
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.3rem;
+  border: 1px solid var(--border);
+}
+
+.topoPessoa {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.nomePessoa {
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.controlesPessoa {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.gradeCargos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+.formCargo {
+  margin-top: 1rem;
+}
+
+@media (min-width: 680px) {
+  .gradeCampos,
+  .gradeCargos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .topoPessoa {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .controlesPessoa {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
