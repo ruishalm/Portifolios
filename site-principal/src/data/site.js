@@ -475,11 +475,3 @@ export const projetosPublicados = [
   },
 ]
 
-export const perguntasRapidas = [
-  'Quanto custa um site?',
-  'Como funciona o plano de 12 meses?',
-  'E se eu cancelar o plano de 12 meses?',
-  'Qual o prazo de entrega?',
-  'Como registro um domínio .com.br?',
-  'Quem é o Rui e posso ter um igual?',
-]
