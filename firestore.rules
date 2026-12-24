@@ -1,20 +1,53 @@
 rules_version = '2';
 // Projeto único rafamunhozdev, segmentado por instância de protótipo:
-//   sites/{siteId}/projetos/{id}   -> galeria pública, escrita só de quem edita o site
-//   sites/{siteId}/config/admins   -> allowlist { emails: [...] } daquele site
-// Quem edita um site: custom claim admin=true (dono), ou claim sites=[...]
-// contendo o siteId, ou e-mail na allowlist do próprio site.
-// Semear a allowlist pelo console do Firebase (Firestore > sites >
-// nosso-lar-moveis > config > admins, campo emails array de strings).
+//   sites/{siteId}/projetos/{id}       -> galeria pública
+//   sites/{siteId}/funcionarios/{uid}  -> quem trabalha no painel, com
+//                                         cargoId + permissoes (snapshot do cargo)
+//   sites/{siteId}/cargos/{id}         -> cargos reutilizáveis (nome + permissoes)
+//   sites/{siteId}/fornecedores/{id}   -> telefones úteis do painel
+//   sites/{siteId}/config/admins       -> allowlist legada, só bootstrap
+//
+// Autorização (sem passo manual por conta nova): a gerência cria a conta no
+// painel e o documento em funcionarios/ nasce junto, com as permissões do
+// cargo. As rules leem esse documento — ninguém precisa mexer em allowlist.
+//   - gerencia@gerencia.com: plenos poderes sempre, por convenção do painel.
+//   - claim admin=true: dono (Rafa), plenos poderes.
+//   - funcionario com permissoes.plenos=true: plenos poderes.
+//   - demais: cada permissão vale por si (contatarClientes, criarPostagens,
+//     apagarPostagens, editarFornecedores, gerenciarEquipe).
+// A allowlist config/admins só serve pro primeiro acesso de contas criadas
+// fora do painel (ex.: atendente semeado no console): ela permite criar o
+// próprio documento de funcionário com permissões padrão de atendente, e
+// nada além disso. Depois do documento criado, quem manda é ele.
 service cloud.firestore {
   match /databases/{database}/documents {
 
     function logado() { return request.auth != null; }
     function dono() { return logado() && request.auth.token.get('admin', false) == true; }
-    function claimDoSite(siteId) {
-      return logado()
-        && request.auth.token.get('sites', []) is list
-        && siteId in request.auth.token.get('sites', []);
+    function gerencia() {
+      return logado() && request.auth.token.email == 'gerencia@gerencia.com';
+    }
+    function caminhoFuncionario(siteId) {
+      return /databases/$(database)/documents/sites/$(siteId)/funcionarios/$(request.auth.uid);
+    }
+    function funcionario(siteId) {
+      return logado() && exists(caminhoFuncionario(siteId))
+        ? get(caminhoFuncionario(siteId)).data
+        : null;
+    }
+    function ativo(siteId) {
+      let f = funcionario(siteId);
+      return f != null && f.get('ativo', true) == true;
+    }
+    function plenos(siteId) {
+      let f = funcionario(siteId);
+      return dono() || gerencia()
+        || (ativo(siteId) && f.get('permissoes', {}).get('plenos', false) == true);
+    }
+    function pode(siteId, permissao) {
+      let f = funcionario(siteId);
+      return plenos(siteId)
+        || (ativo(siteId) && f.get('permissoes', {}).get(permissao, false) == true);
     }
     function naAllowlist(siteId) {
       return logado()
@@ -22,36 +55,103 @@ service cloud.firestore {
         && request.auth.token.email in
              get(/databases/$(database)/documents/sites/$(siteId)/config/admins).data.get('emails', []);
     }
-    function edita(siteId) { return dono() || claimDoSite(siteId) || naAllowlist(siteId); }
+    // Permissões padrão de quem se provisiona pelo bootstrap da allowlist:
+    // atende e posta, não apaga nem gerencia ninguém.
+    function permissoesPadrao(p) {
+      return p.get('plenos', false) == false
+        && p.get('gerenciarEquipe', false) == false
+        && p.get('apagarPostagens', false) == false
+        && p.get('editarFornecedores', false) == false;
+    }
+    // Quem não tem plenos poderes não concede plenos poderes nem gerência
+    // de equipe a ninguém (nem a si mesmo, nem via cargo).
+    function semEscalada(siteId, novas, antigas) {
+      return plenos(siteId)
+        || ((novas.get('plenos', false) == false || antigas.get('plenos', false) == true)
+            && (novas.get('gerenciarEquipe', false) == false
+                || antigas.get('gerenciarEquipe', false) == true));
+    }
 
     match /sites/{siteId} {
-      // Documento do site (nome, categoria, slug): leitura pública,
-      // escrita só de quem edita o site.
       allow read: if true;
-      allow write: if edita(siteId);
+      allow write: if plenos(siteId);
 
       match /projetos/{id} {
         allow read: if true;
-        allow create, update: if edita(siteId)
+        allow create, update: if pode(siteId, 'criarPostagens')
           && request.resource.data.siteId == siteId
           && request.resource.data.titulo is string
           && request.resource.data.titulo.size() > 0
           && request.resource.data.titulo.size() < 200
           && request.resource.data.foto is string;
-        allow delete: if edita(siteId);
+        allow delete: if pode(siteId, 'apagarPostagens');
+      }
+
+      match /funcionarios/{uid} {
+        // Cada um lê o próprio documento; a lista da equipe é de quem
+        // gerencia equipe (ou plenos).
+        allow get: if logado() && (request.auth.uid == uid || pode(siteId, 'gerenciarEquipe'));
+        allow list: if pode(siteId, 'gerenciarEquipe');
+        // Gerência cria a conta e o documento junto. Bootstrap: conta da
+        // allowlist (ou a própria gerência) cria o próprio documento.
+        allow create: if (pode(siteId, 'gerenciarEquipe')
+              && semEscalada(siteId, request.resource.data.get('permissoes', {}), {}))
+          || (logado() && request.auth.uid == uid
+              && request.resource.data.email == request.auth.token.email
+              && ((gerencia() && request.resource.data.get('permissoes', {}).get('plenos', false) == true)
+                  || (naAllowlist(siteId)
+                      && permissoesPadrao(request.resource.data.get('permissoes', {})))));
+        // Gerência edita qualquer um, menos rebaixar/desativar a gerência.
+        // O próprio funcionário só troca nome e baixa a flag de primeiro
+        // acesso (a troca de senha em si é no Auth).
+        allow update: if (pode(siteId, 'gerenciarEquipe')
+              && resource.data.email != 'gerencia@gerencia.com'
+              && semEscalada(siteId, request.resource.data.get('permissoes', {}),
+                             resource.data.get('permissoes', {})))
+          || (logado() && request.auth.uid == uid
+              && request.resource.data.email == resource.data.email
+              && request.resource.data.get('permissoes', {}) == resource.data.get('permissoes', {})
+              && request.resource.data.get('cargoId', '') == resource.data.get('cargoId', '')
+              && request.resource.data.get('ativo', true) == resource.data.get('ativo', true));
+        allow delete: if plenos(siteId)
+          && resource.data.email != 'gerencia@gerencia.com'
+          && request.auth.uid != uid;
+      }
+
+      match /cargos/{id} {
+        allow read: if ativo(siteId) || gerencia() || dono();
+        allow create: if pode(siteId, 'gerenciarEquipe')
+          && request.resource.data.nome is string
+          && request.resource.data.nome.size() > 0
+          && semEscalada(siteId, request.resource.data.get('permissoes', {}), {});
+        allow update: if pode(siteId, 'gerenciarEquipe')
+          && request.resource.data.nome is string
+          && request.resource.data.nome.size() > 0
+          && semEscalada(siteId, request.resource.data.get('permissoes', {}),
+                         resource.data.get('permissoes', {}));
+        allow delete: if pode(siteId, 'gerenciarEquipe');
+      }
+
+      match /fornecedores/{id} {
+        allow read: if ativo(siteId) || gerencia() || dono();
+        allow create, update: if pode(siteId, 'editarFornecedores')
+          && request.resource.data.nome is string
+          && request.resource.data.nome.size() > 0
+          && request.resource.data.telefone is string
+          && request.resource.data.telefone.size() > 0;
+        allow delete: if pode(siteId, 'editarFornecedores');
       }
 
       match /config/{doc} {
-        // Allowlist não é pública: só quem já edita o site lê/altera.
-        // A primeira semeadura é pelo console (que ignora rules).
-        allow read, write: if edita(siteId);
+        // Allowlist legada: só plenos poderes lê/altera. Conta nova do
+        // painel não passa por aqui.
+        allow read, write: if plenos(siteId);
       }
 
-      // Qualquer outra subcoleção futura do site nasce fechada pro público
-      // e aberta só pra quem edita o site. Abrir leitura de propósito,
+      // Qualquer outra subcoleção futura nasce fechada; abrir de propósito,
       // coleção por coleção, quando um protótipo precisar.
       match /{colecao}/{id} {
-        allow read, write: if edita(siteId);
+        allow read, write: if plenos(siteId);
       }
     }
 
