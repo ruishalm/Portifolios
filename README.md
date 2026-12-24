@@ -78,8 +78,8 @@ Secrets opcionais no GitHub (`Settings` → `Secrets and variables` → `Actions
   `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`,
   `VITE_FIREBASE_APP_ID`, `VITE_FIREBASE_MEASUREMENT_ID` (para ligar o Firebase real
   no build dos protótipos; sem eles roda em modo demonstração).
-- `VITE_CHAT_API_URL` (URL do Cloudflare Worker do assistente Rui em `workers/chat-proxy/`;
-  sem ela, o Rui responde pela base oficial local).
+- `VITE_CHAT_API_URL` (opcional; em produção no Hosting a rota `/api/rui` já aponta
+  automaticamente para o serviço Cloud Run `rui-chat-proxy` em `services/rui-chat-proxy/`).
 
 ## Estado do projeto Firebase (configurado em 23/dez/2026)
 
