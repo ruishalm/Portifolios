@@ -3,13 +3,12 @@ import { barbearia } from '../data/site'
 import {
   IconeFechar,
   IconeInfo,
-  IconeLua,
   IconeMenu,
   IconeSetaEsquerda,
-  IconeSol,
   IconeTesoura,
   IconeWhatsapp,
 } from './Icones'
+import ThemeToggle from './ThemeToggle'
 import styles from './Header.module.css'
 
 const linksSecao = [
@@ -51,9 +50,6 @@ export default function Header({ tema, onAlternarTema, onAbrirModal, onAbrirWhat
     setMenuAberto(false)
     onAbrirModal(event.currentTarget)
   }
-
-  const proximoTemaLabel = tema === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro'
-  const temaTexto = tema === 'dark' ? 'Tema claro' : 'Tema escuro'
 
   return (
     <header className={styles.header}>
@@ -105,28 +101,11 @@ export default function Header({ tema, onAlternarTema, onAbrirModal, onAbrirWhat
               <span>Sobre este modelo</span>
             </button>
 
-            <button
-              type="button"
-              className={styles.botaoTema}
-              onClick={onAlternarTema}
-              aria-label={proximoTemaLabel}
-              title={proximoTemaLabel}
-            >
-              {tema === 'dark' ? <IconeSol size={18} /> : <IconeLua size={18} />}
-              <span className={styles.textoTema}>{temaTexto}</span>
-            </button>
+            <ThemeToggle isDark={tema === 'dark'} onToggle={onAlternarTema} />
           </nav>
 
           <div className={styles.acoesMobile}>
-            <button
-              type="button"
-              className={styles.botaoTema}
-              onClick={onAlternarTema}
-              aria-label={proximoTemaLabel}
-              title={proximoTemaLabel}
-            >
-              {tema === 'dark' ? <IconeSol size={19} /> : <IconeLua size={19} />}
-            </button>
+            <ThemeToggle isDark={tema === 'dark'} onToggle={onAlternarTema} />
 
             <button
               ref={botaoMenuRef}

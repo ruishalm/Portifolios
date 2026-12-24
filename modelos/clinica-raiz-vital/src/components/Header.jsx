@@ -7,9 +7,8 @@ import {
   InfoIcon,
   LeafMark,
   MenuIcon,
-  MoonIcon,
-  SunIcon,
 } from './Icons'
+import ThemeToggle from './ThemeToggle'
 import styles from './Header.module.css'
 
 export function Header({ theme, onToggleTheme, onOpenModeloModal, modelTriggerRef }) {
@@ -33,10 +32,6 @@ export function Header({ theme, onToggleTheme, onOpenModeloModal, modelTriggerRe
   }, [menuOpen])
 
   const isDark = theme === 'dark'
-  const themeButtonLabel = isDark ? 'Tema claro' : 'Tema escuro'
-  const themeAriaLabel = isDark
-    ? 'Alternar para tema claro'
-    : 'Alternar para tema escuro'
 
   return (
     <header className={styles.header}>
@@ -83,16 +78,7 @@ export function Header({ theme, onToggleTheme, onOpenModeloModal, modelTriggerRe
         </nav>
 
         <div className={styles.controls}>
-          <button
-            type="button"
-            className={styles.themeButton}
-            onClick={onToggleTheme}
-            aria-label={themeAriaLabel}
-            aria-pressed={isDark}
-          >
-            {isDark ? <SunIcon size={19} /> : <MoonIcon size={19} />}
-            <span className={styles.themeLabel}>{themeButtonLabel}</span>
-          </button>
+          <ThemeToggle isDark={isDark} onToggle={onToggleTheme} />
 
           <button
             type="button"

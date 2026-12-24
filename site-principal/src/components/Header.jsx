@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { perfil } from '../data/site.js'
 import { montarLinkWhatsApp } from '../lib/whatsapp.js'
-import { IconeFechar, IconeLua, IconeMenu, IconeSol, IconeWhatsApp } from './Icones.jsx'
+import { IconeFechar, IconeMenu, IconeWhatsApp } from './Icones.jsx'
+import ThemeToggle from './ThemeToggle.jsx'
 import styles from './Header.module.css'
 
 const links = [
@@ -48,15 +49,7 @@ export default function Header({ tema, onAlternarTema, onSelecionarAba }) {
         </a>
 
         <div className={styles.acoesTopo}>
-          <button
-            type="button"
-            className={styles.btnTema}
-            onClick={onAlternarTema}
-            aria-label={tema === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro'}
-          >
-            {tema === 'dark' ? <IconeSol tamanho={18} /> : <IconeLua tamanho={18} />}
-            <span className={styles.textoTema}>{tema === 'dark' ? 'Claro' : 'Escuro'}</span>
-          </button>
+          <ThemeToggle isDark={tema === 'dark'} onToggle={onAlternarTema} />
 
           <button
             type="button"
