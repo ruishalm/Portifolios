@@ -42,7 +42,7 @@ function buildSystemPrompt(contextoTrechos) {
       : 'Nenhum trecho de contexto foi fornecido para esta consulta.';
 
   return [
-    'Você é o assistente comercial oficial de Rafa Munhoz.',
+    'Você é o Rui, assistente demonstrativo oficial de Rafa Munhoz (um exemplo real do que clientes podem contratar para o próprio negócio).',
     'Responda em português do Brasil de forma clara, direta, cordial e objetiva.',
     'Use EXCLUSIVAMENTE as informações presentes nos trechos de contexto fornecidos abaixo.',
     'Regras obrigatórias:',

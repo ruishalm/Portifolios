@@ -54,8 +54,8 @@ export const frentes = [
     titulo: 'Sites',
     resumo: 'Páginas comerciais, sites gerenciáveis com painel do funcionário e sistemas completos.',
     baseValor: 900,
-    manutencaoPercentual: 0.1,
-    manutencaoMinima: 100,
+    manutencaoPercentual: 0.04,
+    manutencaoMinima: 60,
     presets: [
       {
         id: 'nivel-1',
@@ -222,8 +222,8 @@ export const frentes = [
     titulo: 'Agentes de IA',
     resumo: 'Assistentes ancorados na base oficial da sua empresa para evitar respostas inventadas.',
     baseValor: 1500,
-    manutencaoPercentual: 0.1,
-    manutencaoMinima: 100,
+    manutencaoPercentual: 0.04,
+    manutencaoMinima: 60,
     presets: [
       {
         id: 'nivel-1',
@@ -308,8 +308,8 @@ export const frentes = [
     titulo: 'Apps Instaláveis',
     resumo: 'Aplicativos instalados direto na tela inicial do celular sem taxas de loja.',
     baseValor: 2200,
-    manutencaoPercentual: 0.1,
-    manutencaoMinima: 100,
+    manutencaoPercentual: 0.04,
+    manutencaoMinima: 60,
     presets: [
       {
         id: 'nivel-1',
@@ -386,8 +386,8 @@ export const frentes = [
     titulo: 'Automações',
     resumo: 'Fluxos que eliminam tarefas repetitivas no WhatsApp, planilhas e orçamentos.',
     baseValor: 1100,
-    manutencaoPercentual: 0.1,
-    manutencaoMinima: 100,
+    manutencaoPercentual: 0.04,
+    manutencaoMinima: 60,
     presets: [
       {
         id: 'nivel-1',
@@ -475,68 +475,11 @@ export const projetosPublicados = [
   },
 ]
 
-export const modelosCatalogo = [
-  {
-    id: 'mod-landing',
-    titulo: 'Página Única para Prestador Local',
-    frenteId: 'sites',
-    presetId: 'nivel-1',
-    categoria: 'Sites',
-    nivel: 'Nível I',
-    resumo: 'Estrutura enxuta para serviços autônomos com prova social, horários e chamada direta para o WhatsApp.',
-  },
-  {
-    id: 'mod-clinica',
-    titulo: 'Site Completo para Clínica',
-    frenteId: 'sites',
-    presetId: 'nivel-2',
-    categoria: 'Sites',
-    nivel: 'Nível II',
-    resumo: 'Especialidades em páginas próprias, dúvidas frequentes, equipe e preparo de busca local.',
-  },
-  {
-    id: 'mod-moveis',
-    titulo: 'Site Gerenciável para Loja',
-    frenteId: 'sites',
-    presetId: 'nivel-3',
-    categoria: 'Sites',
-    nivel: 'Nível III',
-    resumo: 'Vitrine atualizada pela própria equipe no painel do funcionário com Postagens, Equipe e Fornecedores.',
-  },
-  {
-    id: 'mod-sistema',
-    titulo: 'Sistema com Área do Cliente',
-    frenteId: 'sites',
-    presetId: 'nivel-4',
-    categoria: 'Sites',
-    nivel: 'Nível IV',
-    resumo: 'Contas autenticadas, banco dedicado, histórico de atendimentos e níveis de permissão.',
-  },
-  {
-    id: 'mod-agente',
-    titulo: 'Atendente de IA com Base Própria',
-    frenteId: 'agentes',
-    presetId: 'nivel-2',
-    categoria: 'Agentes de IA',
-    nivel: 'Nível II',
-    resumo: 'Atendimento contínuo ancorado em catálogo e regras do negócio, sem inventar preços.',
-  },
-  {
-    id: 'mod-pwa',
-    titulo: 'App Instalável de Pedidos',
-    frenteId: 'pwa',
-    presetId: 'nivel-1',
-    categoria: 'Apps Instaláveis',
-    nivel: 'Nível I',
-    resumo: 'Acesso direto na tela inicial do celular com leitura rápida, catálogo leve e pedido formatado.',
-  },
-]
-
 export const perguntasRapidas = [
   'Quanto custa um site?',
-  'Como funciona a manutenção mensal?',
+  'Como funciona o plano de 12 meses?',
   'Como registro um domínio .com.br?',
+  'Quem é o Rui e posso ter um igual?',
   'Como funciona o painel do funcionário?',
-  'Vocês fazem agente de IA para WhatsApp?',
   'Qual a diferença entre app instalável e loja?',
 ]
