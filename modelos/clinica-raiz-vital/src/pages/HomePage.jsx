@@ -75,6 +75,43 @@ export function HomePage() {
         </ul>
       </section>
 
+      <section className={styles.section} aria-labelledby="espaco-title">
+        <div className={styles.sectionHeader}>
+          <h2 id="espaco-title" className={styles.sectionTitle}>
+            Nosso espaço
+          </h2>
+          <p className={styles.sectionLead}>
+            Ambiente calmo, iluminação natural e salas preparadas para cada especialidade.
+          </p>
+        </div>
+
+        <div className={styles.spaceGrid}>
+          <figure className={styles.spaceCard}>
+            <div className={styles.spaceFrame}>
+              <img
+                src={`${import.meta.env.BASE_URL}img/recepcao.jpg`}
+                alt="Recepção clara com madeira natural, plantas e tons suaves"
+                loading="lazy"
+                className={styles.spacePhoto}
+              />
+            </div>
+            <figcaption className={styles.spaceCaption}>Recepção acolhedora e tranquila</figcaption>
+          </figure>
+
+          <figure className={styles.spaceCard}>
+            <div className={styles.spaceFrame}>
+              <img
+                src={`${import.meta.env.BASE_URL}img/consultorio.jpg`}
+                alt="Consultório minimalista com janelas amplas e mobiliário de madeira clara"
+                loading="lazy"
+                className={styles.spacePhoto}
+              />
+            </div>
+            <figcaption className={styles.spaceCaption}>Salas amplas com luz natural</figcaption>
+          </figure>
+        </div>
+      </section>
+
       <section className={styles.section} aria-labelledby="atalhos-title">
         <div className={styles.sectionHeader}>
           <h2 id="atalhos-title" className={styles.sectionTitle}>

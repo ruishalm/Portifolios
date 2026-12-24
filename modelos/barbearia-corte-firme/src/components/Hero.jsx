@@ -24,7 +24,7 @@ export default function Hero() {
           <p className={styles.eyebrow}>
             <span className={styles.tracoLatao} aria-hidden="true" />
             <IconeTesoura size={16} />
-            <span>{barbearia.nome} · Oficina de Estilo</span>
+            <span>{barbearia.nome} · Barbearia Clássica</span>
             <IconeNavalha size={16} />
             <span className={styles.tracoLatao} aria-hidden="true" />
           </p>
