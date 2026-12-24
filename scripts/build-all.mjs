@@ -22,25 +22,47 @@ if (existsSync(envPath)) {
   }
 }
 
+const usaShell = process.platform === 'win32'
+const npmCmd = usaShell ? 'npm.cmd' : 'npm'
+const npxCmd = usaShell ? 'npx.cmd' : 'npx'
+
 rmSync(path.join(raiz, 'dist'), { recursive: true, force: true })
 mkdirSync(path.join(raiz, 'dist'), { recursive: true })
+
+const pastaPrincipal = path.join(raiz, 'site-principal')
+const temSitePrincipal = existsSync(path.join(pastaPrincipal, 'package.json'))
+
+if (temSitePrincipal) {
+  console.log('\n== Site principal -> /')
+  if (!existsSync(path.join(pastaPrincipal, 'node_modules'))) {
+    execFileSync(npmCmd, ['install'], { cwd: pastaPrincipal, stdio: 'inherit', env, shell: usaShell })
+  }
+  execFileSync(npxCmd, ['vite', 'build',
+    '--base', '/',
+    '--outDir', path.join(raiz, 'dist'),
+    '--emptyOutDir',
+  ], { cwd: pastaPrincipal, stdio: 'inherit', env, shell: usaShell })
+}
 
 for (const s of sites) {
   const pasta = path.join(raiz, s.pasta)
   console.log(`\n== ${s.nome} -> /${s.slug}/`)
   if (!existsSync(path.join(pasta, 'node_modules'))) {
-    execFileSync('npm', ['install'], { cwd: pasta, stdio: 'inherit', env })
+    execFileSync(npmCmd, ['install'], { cwd: pasta, stdio: 'inherit', env, shell: usaShell })
   }
-  execFileSync('npx', ['vite', 'build',
+  execFileSync(npxCmd, ['vite', 'build',
     '--base', `/${s.slug}/`,
     '--outDir', path.join(raiz, 'dist', s.slug),
     '--emptyOutDir',
-  ], { cwd: pasta, stdio: 'inherit', env })
+  ], { cwd: pasta, stdio: 'inherit', env, shell: usaShell })
 }
 
-const itens = sites.map((s) =>
-  `      <li><a href="/${s.slug}/">${s.nome}</a> <small>${s.categoria}</small></li>`).join('\n')
-writeFileSync(path.join(raiz, 'dist', 'index.html'), `<!doctype html>
+if (!temSitePrincipal) {
+  const itens = sites
+    .filter((s) => s.visivel !== false)
+    .map((s) => `      <li><a href="/${s.slug}/">${s.nome}</a> <small>${s.categoria}</small></li>`)
+    .join('\n')
+  writeFileSync(path.join(raiz, 'dist', 'index.html'), `<!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
@@ -60,4 +82,5 @@ ${itens}
   </body>
 </html>
 `)
-console.log('\nPronto: dist/ com', sites.length, 'protótipo(s) + índice na raiz.')
+}
+console.log('\nPronto: dist/ com', sites.length, 'protótipo(s)' + (temSitePrincipal ? ' + site principal na raiz.' : ' + índice na raiz.'))
