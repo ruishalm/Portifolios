@@ -1,8 +1,18 @@
+import { useMemo, useState } from 'react'
 import { modelosDemonstracao, projetosPublicados } from '../data/site.js'
 import { IconeCheck, IconeExterno } from './Icones.jsx'
 import styles from './Vitrine.module.css'
 
+const filtros = ['Todos', 'Sites', 'Agentes de IA', 'Apps PWA']
+
 export default function Vitrine() {
+  const [filtro, setFiltro] = useState('Todos')
+
+  const projetosFiltrados = useMemo(() => {
+    if (filtro === 'Todos') return projetosPublicados
+    return projetosPublicados.filter((item) => item.categoria === filtro)
+  }, [filtro])
+
   return (
     <section className={styles.secao} aria-labelledby="vitrine-titulo">
       <div className={styles.container}>
@@ -12,13 +22,29 @@ export default function Vitrine() {
             Projetos publicados
           </h2>
           <p className={styles.descricao}>
-            Propostas sob medida de clientes ficam em links privados. Abaixo estão os projetos
-            públicos em funcionamento e os sites-modelo demonstrativos.
+            Projetos reais em produção e modelos demonstrativos.
           </p>
         </div>
 
+        <div className={styles.filtros} role="group" aria-label="Filtrar projetos publicados">
+          {filtros.map((item) => {
+            const ativo = item === filtro
+            return (
+              <button
+                key={item}
+                type="button"
+                aria-pressed={ativo}
+                className={`${styles.filtroBtn} ${ativo ? styles.filtroAtivo : ''}`}
+                onClick={() => setFiltro(item)}
+              >
+                {item}
+              </button>
+            )
+          })}
+        </div>
+
         <div className={styles.gradePublicados}>
-          {projetosPublicados.map((projeto) => (
+          {projetosFiltrados.map((projeto) => (
             <article key={projeto.id} className={styles.card}>
               <div className={styles.cardTopo}>
                 <span className={styles.seloStatus}>
@@ -52,11 +78,10 @@ export default function Vitrine() {
 
         <div className={styles.blocoModelos}>
           <div className={styles.cabecalhoModelos}>
-            <p className={styles.tag}>Demonstrações interativas</p>
+            <p className={styles.tag}>Demonstrações</p>
             <h3 className={styles.subtitulo}>Modelos reais para navegar</h3>
             <p className={styles.descricao}>
-              Cada exemplo tem identidade visual própria do seu nicho e traz as explicações e
-              defesas dentro do próprio site.
+              Visual próprio de cada nicho, com detalhes dentro do próprio modelo.
             </p>
           </div>
 

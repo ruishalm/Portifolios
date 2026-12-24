@@ -12,7 +12,7 @@ export default function PadraoQualidade() {
             Boas práticas mínimas pro seu site ser decente
           </h2>
           <p className={styles.descricao}>
-            Nada disso é cobrado como extra. Todo projeto já sai com isso pronto.
+            Incluso em todo projeto, sem custo extra.
           </p>
         </div>
 

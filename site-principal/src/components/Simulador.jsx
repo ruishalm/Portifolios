@@ -292,8 +292,7 @@ export default function Simulador({ frenteId = 'sites' }) {
           <p className={styles.faixaTransparencia}>
             <IconeAlerta tamanho={18} />
             <span>
-              Sem chamar no privado só para descobrir preço. Monte a configuração abaixo e compare
-              entrega única com o plano de 12 meses.
+              Preços abertos. Monte abaixo e compare entrega única com plano de 12 meses.
             </span>
           </p>
         </div>
@@ -449,8 +448,7 @@ export default function Simulador({ frenteId = 'sites' }) {
               <div className={styles.bloco}>
                 <h3 className={styles.subtitulo}>Consulta de domínio .com.br</h3>
                 <p className={styles.dominioDica}>
-                  O domínio fica sempre registrado no seu CPF ou CNPJ pelo Registro.br. Eu entro
-                  como contato técnico para configurar DNS e HTTPS.
+                  Registro no seu CPF ou CNPJ. DNS e HTTPS configurados.
                 </p>
 
                 <form className={styles.dominioForm} onSubmit={executarConsultaDominio}>
@@ -645,8 +643,7 @@ export default function Simulador({ frenteId = 'sites' }) {
               )}
 
               <p className={styles.avisoNegociacao}>
-                Este valor é uma proposta inicial estimada. Tudo é negociável e ajustado ao porte
-                do seu negócio e ao escopo real, podendo ficar menor ou maior após a conversa.
+                Estimativa inicial negociável conforme porte e escopo real.
               </p>
 
               <div className={styles.acoesResumo}>

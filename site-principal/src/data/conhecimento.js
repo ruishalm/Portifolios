@@ -430,11 +430,13 @@ export const baseConhecimento = [
   },
   {
     id: 'pwa-vs-loja',
-    titulo: 'Aplicativo instalável sem taxa de loja',
+    titulo: 'Apps PWA de navegador sem taxa de loja',
     palavrasChave: [
       'pwa',
+      'pwe',
       'app',
       'aplicativo',
+      'navegador',
       'loja',
       'play store',
       'app store',
@@ -443,13 +445,14 @@ export const baseConhecimento = [
       'instalar',
       'offline',
       'diferenca',
+      'kinklink',
     ],
     proximasPerguntas: [
-      'Quanto custa um app instalável?',
-      'Qual o prazo de entrega?',
+      'Quanto custa um app PWA?',
+      'Posso ver os projetos publicados?',
     ],
     conteudo:
-      'O aplicativo instalável funciona direto pelo navegador e é adicionado à tela inicial no Android e no iPhone, abrindo em tela cheia e com suporte offline. Não exige taxa anual nem processo longo de aprovação nas lojas da Apple e do Google.',
+      'Apps PWA são aplicativos de navegador instalados direto na tela inicial do Android e iPhone, sem Play Store, sem App Store e sem taxa anual. Exemplos reais no ar: KinkLink e Guia Bula.',
   },
   {
     id: 'projetos-publicados',
@@ -464,13 +467,16 @@ export const baseConhecimento = [
       'guia bula',
       'bula',
       'anvisa',
-      'remedio',
+      'lore weavery',
+      'loreweavery',
+      'aeon',
+      'kinklink',
     ],
     proximasPerguntas: [
       'Posso ver os sites-modelo no ar?',
       'Quanto custa um site?',
     ],
-    conteudo: projetosPublicados.map((p) => `${p.nome} (${p.url}): ${p.resumo}`).join(' '),
+    conteudo: projetosPublicados.map((p) => `${p.nome} (${p.categoria}, ${p.url}): ${p.resumo}`).join(' '),
   },
   {
     id: 'processo',
