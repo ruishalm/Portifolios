@@ -1,0 +1,130 @@
+.footer {
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 2.25rem 1rem 2rem;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.topo {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.marcaBloco {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.marcaLinha {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.iconeMarca {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background-color: var(--surface-alt);
+  color: var(--accent-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nomeMarca {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.notaMarca {
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+.acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.botaoModelo,
+.linkPortfolio {
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: var(--surface-alt);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  cursor: pointer;
+}
+
+.botaoModelo:hover,
+.linkPortfolio:hover {
+  border-color: var(--accent-ink);
+  background-color: var(--bg);
+}
+
+.base {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.credito {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.avisoDemo {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+@media (min-width: 640px) {
+  .acoes {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+@media (min-width: 768px) {
+  .footer {
+    padding: 2.75rem 1.5rem 2.25rem;
+  }
+
+  .topo {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .base {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

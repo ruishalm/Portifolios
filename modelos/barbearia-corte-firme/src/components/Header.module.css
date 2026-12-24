@@ -1,0 +1,280 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.faixaModelo {
+  background-color: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+}
+
+.containerFaixa {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.25rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 44px;
+}
+
+.avisoModelo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  min-width: 0;
+}
+
+.avisoModelo span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.botaoFaixa {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background-color: var(--surface);
+  color: var(--accent-ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.botaoFaixa:hover {
+  background-color: var(--bg);
+  border-color: var(--accent-ink);
+}
+
+.barraPrincipal {
+  background-color: var(--surface);
+}
+
+.containerNav {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.625rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  min-height: 44px;
+}
+
+.emblema {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: var(--surface-alt);
+  color: var(--accent-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.marcaTexto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.marcaNome {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.marcaSub {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.navDesktop {
+  display: none;
+}
+
+.acoesMobile {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.botaoTema,
+.botaoMenu {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--surface-alt);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.botaoTema:hover,
+.botaoMenu:hover {
+  border-color: var(--accent-ink);
+  background-color: var(--bg);
+}
+
+.textoTema {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.menuMobile {
+  border-top: 1px solid var(--border);
+  background-color: var(--surface);
+  padding: 0.75rem 1rem 1.25rem;
+}
+
+.listaMobile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.linkMobile {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 0.75rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.linkMobile:hover {
+  background-color: var(--surface-alt);
+}
+
+.acoesDrawer {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 0.65rem;
+}
+
+.botaoDrawerModelo,
+.botaoDrawerZap {
+  min-height: 48px;
+  padding: 0 1rem;
+  border-radius: 8px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.botaoDrawerModelo {
+  border: 1px solid var(--border);
+  background-color: var(--surface-alt);
+  color: var(--text);
+}
+
+.botaoDrawerZap {
+  border: 1px solid transparent;
+  background-color: var(--accent);
+  color: var(--accent-text);
+}
+
+@media (min-width: 768px) {
+  .containerFaixa,
+  .containerNav {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .acoesMobile,
+  .menuMobile {
+    display: none;
+  }
+
+  .navDesktop {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .listaDesktop {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-right: 0.5rem;
+  }
+
+  .linkNav {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.85rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--text);
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .linkNav:hover {
+    background-color: var(--surface-alt);
+    color: var(--accent-ink);
+  }
+
+  .botaoSecundario {
+    min-height: 44px;
+    padding: 0 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--surface);
+    color: var(--text);
+    font-size: 0.875rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    cursor: pointer;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+  }
+
+  .botaoSecundario:hover {
+    border-color: var(--accent-ink);
+    background-color: var(--surface-alt);
+  }
+}

@@ -1,0 +1,159 @@
+import { Link } from 'react-router-dom'
+import {
+  ArrowRightIcon,
+  CheckCircleIcon,
+  ClockIcon,
+  CompassIcon,
+  LayersIcon,
+  MapPinIcon,
+} from '../components/Icons'
+import { atalhosHome, pilaresCuidado, siteConfig } from '../data/site'
+import styles from './HomePage.module.css'
+
+const PILLAR_ICONS = {
+  clock: ClockIcon,
+  layers: LayersIcon,
+  compass: CompassIcon,
+}
+
+export function HomePage() {
+  return (
+    <div className={styles.page}>
+      <section className={styles.hero} aria-labelledby="hero-title">
+        <div className={styles.heroContent}>
+          <span className={styles.eyebrow}>Saúde integrada em Sorocaba</span>
+          <h1 id="hero-title" className={styles.title}>
+            {siteConfig.slogan}
+          </h1>
+          <p className={styles.subtitle}>{siteConfig.subtitulo}</p>
+
+          <div className={styles.heroActions}>
+            <Link to="/contato" className={styles.primaryButton}>
+              <span>Solicitar pré-agendamento</span>
+              <ArrowRightIcon size={18} />
+            </Link>
+            <Link to="/especialidades" className={styles.secondaryButton}>
+              Conhecer especialidades
+            </Link>
+          </div>
+        </div>
+
+        <aside className={styles.heroAside} aria-label="Resumo do atendimento">
+          <h2 className={styles.asideTitle}>Como organizamos seu cuidado</h2>
+          <ul className={styles.statList}>
+            <li className={styles.statItem}>
+              <span className={styles.statIcon}>
+                <CheckCircleIcon size={19} />
+              </span>
+              <div>
+                <span className={styles.statLabel}>Quatro áreas integradas</span>
+                <span className={styles.statDesc}>
+                  Nutrição, Fisioterapia, Psicologia e Clínica Geral no mesmo espaço.
+                </span>
+              </div>
+            </li>
+            <li className={styles.statItem}>
+              <span className={styles.statIcon}>
+                <CheckCircleIcon size={19} />
+              </span>
+              <div>
+                <span className={styles.statLabel}>Consultas de 45 a 60 minutos</span>
+                <span className={styles.statDesc}>
+                  Tempo protegido para avaliação calma, dúvidas e plano realista.
+                </span>
+              </div>
+            </li>
+            <li className={styles.statItem}>
+              <span className={styles.statIcon}>
+                <CheckCircleIcon size={19} />
+              </span>
+              <div>
+                <span className={styles.statLabel}>Presencial ou teleconsulta</span>
+                <span className={styles.statDesc}>
+                  Flexibilidade entre atendimento na clínica e sala de vídeo segura.
+                </span>
+              </div>
+            </li>
+          </ul>
+        </aside>
+      </section>
+
+      <section className={styles.section} aria-labelledby="atalhos-title">
+        <div className={styles.sectionHeader}>
+          <h2 id="atalhos-title" className={styles.sectionTitle}>
+            Explore a clínica
+          </h2>
+          <p className={styles.sectionLead}>
+            Cada página reúne informações claras para você decidir com tranquilidade antes mesmo da primeira consulta.
+          </p>
+        </div>
+
+        <div className={styles.quickGrid}>
+          {atalhosHome.map((item) => (
+            <article key={item.to} className={styles.card}>
+              <h3 className={styles.cardTitle}>{item.titulo}</h3>
+              <p className={styles.cardBody}>{item.resumo}</p>
+              <Link to={item.to} className={styles.cardLink}>
+                <span>{item.acao}</span>
+                <ArrowRightIcon size={17} />
+              </Link>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className={styles.section} aria-labelledby="pilares-title">
+        <div className={styles.sectionHeader}>
+          <h2 id="pilares-title" className={styles.sectionTitle}>
+            Pilares do atendimento
+          </h2>
+          <p className={styles.sectionLead}>
+            Acolhimento técnico com linguagem acessível, sem promessas milagrosas e sem correria na recepção.
+          </p>
+        </div>
+
+        <div className={styles.pillarGrid}>
+          {pilaresCuidado.map((pilar) => {
+            const Icon = PILLAR_ICONS[pilar.icone] || CompassIcon
+            return (
+              <article key={pilar.id} className={styles.pillarCard}>
+                <span className={styles.pillarIconBox}>
+                  <Icon size={22} />
+                </span>
+                <h3 className={styles.cardTitle}>{pilar.titulo}</h3>
+                <p className={styles.cardBody}>{pilar.descricao}</p>
+              </article>
+            )
+          })}
+        </div>
+      </section>
+
+      <section className={styles.visitBand} aria-labelledby="visita-title">
+        <div className={styles.sectionHeader}>
+          <h2 id="visita-title" className={styles.sectionTitle}>
+            Onde e quando atendemos
+          </h2>
+          <div className={styles.visitDetails}>
+            <address className={styles.visitItem}>
+              <span className={styles.visitIcon}>
+                <MapPinIcon size={19} />
+              </span>
+              <span>{siteConfig.endereco}</span>
+            </address>
+            <p className={styles.visitItem}>
+              <span className={styles.visitIcon}>
+                <ClockIcon size={19} />
+              </span>
+              <span>{siteConfig.horario}</span>
+            </p>
+          </div>
+        </div>
+
+        <Link to="/contato" className={styles.primaryButton}>
+          <span>Agendar horário</span>
+          <ArrowRightIcon size={18} />
+        </Link>
+      </section>
+    </div>
+  )
+}

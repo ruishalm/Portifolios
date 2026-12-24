@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <title>Barbearia Corte Firme — Cortes, Barba e Acabamento</title>
+    <meta
+      name="description"
+      content="Barbearia Corte Firme: cortes masculinos, barba na navalha com toalha quente e agendamento direto pelo WhatsApp no Centro."
+    />
+    <meta property="og:title" content="Barbearia Corte Firme — Cortes, Barba e Acabamento" />
+    <meta
+      property="og:description"
+      content="Cortes de precisão, barba na navalha e horários claros direto no WhatsApp. Exemplo demonstrativo Nível I Página Única."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://rafamunhozdev.web.app/modelo-barbearia/" />
+    <meta property="og:image" content="https://rafamunhozdev.web.app/modelo-barbearia/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('cf-theme');
+          var theme = saved === 'light' || saved === 'dark'
+            ? saved
+            : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

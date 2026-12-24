@@ -1,0 +1,189 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background-color: var(--overlay);
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+}
+
+.dialogo {
+  width: 100%;
+  max-width: 580px;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.tituloGrupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.etiqueta {
+  align-self: flex-start;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background-color: var(--surface-alt);
+  color: var(--accent-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.titulo {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4.5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.12;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.botaoFechar {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: var(--surface-alt);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.botaoFechar:hover {
+  border-color: var(--accent-ink);
+  background-color: var(--bg);
+}
+
+.resumo {
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+
+.listaGarantias {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.itemGarantia {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--surface-alt);
+}
+
+.iconeGarantia {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--accent-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.textoGarantia {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.tituloGarantia {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.descricaoGarantia {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.rodape {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.botaoQuero,
+.linkPortfolio {
+  min-height: 48px;
+  padding: 0.75rem 1.15rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.botaoQuero {
+  background-color: var(--accent);
+  color: var(--accent-text);
+  border: 1px solid transparent;
+}
+
+.botaoQuero:hover {
+  background-color: var(--accent-hover);
+}
+
+.linkPortfolio {
+  background-color: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.linkPortfolio:hover {
+  border-color: var(--accent-ink);
+  background-color: var(--bg);
+}
+
+@media (min-width: 540px) {
+  .dialogo {
+    padding: 1.5rem;
+  }
+
+  .rodape {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .botaoQuero,
+  .linkPortfolio {
+    flex: 1 1 200px;
+  }
+}

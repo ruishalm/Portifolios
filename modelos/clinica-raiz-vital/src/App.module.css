@@ -1,0 +1,36 @@
+.appShell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.skipLink {
+  position: absolute;
+  left: 0.75rem;
+  top: -100px;
+  z-index: 100;
+  padding: 0.75rem 1.1rem;
+  border-radius: 10px;
+  background-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skipLink:focus {
+  top: 0.75rem;
+}
+
+.main {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  flex-grow: 1;
+}
+
+@media (min-width: 700px) {
+  .main {
+    padding: 2.25rem 1.5rem 4rem;
+  }
+}
