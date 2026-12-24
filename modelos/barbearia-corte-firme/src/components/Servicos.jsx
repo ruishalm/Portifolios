@@ -1,21 +1,14 @@
 import { useMemo, useState } from 'react'
-import { categoriasServico, servicos, zapBarbearia } from '../data/site'
+import { categoriasServico, servicos } from '../data/site'
 import {
   IconeAlerta,
-  IconeNavalha,
   IconeRecarregar,
   IconeRelogio,
-  IconeTesoura,
   IconeWhatsapp,
 } from './Icones'
 import styles from './Servicos.module.css'
 
-function iconeCategoria(categoria) {
-  if (categoria === 'barba') return <IconeNavalha size={15} />
-  return <IconeTesoura size={15} />
-}
-
-export default function Servicos() {
+export default function Servicos({ onAbrirWhatsappDemo }) {
   const [categoriaAtiva, setCategoriaAtiva] = useState('todos')
   const [estadoLista, setEstadoLista] = useState('sucesso')
 
@@ -37,13 +30,10 @@ export default function Servicos() {
       <div className={styles.container}>
         <div className={styles.cabecalho}>
           <div className={styles.tituloGrupo}>
-            <p className={styles.eyebrow}>Menu da cadeira</p>
+            <p className={styles.eyebrow}>Tabela da cadeira</p>
             <h2 id="servicos-titulo" className={styles.titulo}>
               Serviços e valores
             </h2>
-            <p className={styles.subtitulo}>
-              Valores demonstrativos para apresentação. Escolha um serviço para enviar mensagem já preenchida.
-            </p>
           </div>
 
           <div className={styles.filtros} role="group" aria-label="Filtrar serviços por categoria">
@@ -65,13 +55,11 @@ export default function Servicos() {
         </div>
 
         {estadoLista === 'carregando' && (
-          <div className={styles.grade} aria-busy="true" aria-label="Carregando serviços">
+          <div className={styles.menuLista} aria-busy="true" aria-label="Carregando serviços">
             {[1, 2, 3, 4].map((indice) => (
-              <div key={indice} className={styles.esqueletoCard}>
-                <div className={`skeleton ${styles.esqueletoTag}`} />
+              <div key={indice} className={styles.esqueletoLinhaItem}>
                 <div className={`skeleton ${styles.esqueletoTitulo}`} />
                 <div className={`skeleton ${styles.esqueletoLinha}`} />
-                <div className={`skeleton ${styles.esqueletoRodape}`} />
               </div>
             ))}
           </div>
@@ -107,37 +95,34 @@ export default function Servicos() {
         )}
 
         {estadoLista === 'sucesso' && listaFiltrada.length > 0 && (
-          <ul className={styles.grade}>
+          <ul className={styles.menuLista}>
             {listaFiltrada.map((servico) => (
-              <li key={servico.id} className={styles.card}>
-                <div className={styles.cardTopo}>
-                  <span className={styles.etiquetaCategoria}>
-                    {iconeCategoria(servico.categoria)}
-                    <span>{servico.categoriaRotulo}</span>
-                  </span>
+              <li key={servico.id} className={styles.menuItem}>
+                <div className={styles.menuTopo}>
+                  <h3 className={styles.nomeServico}>{servico.nome}</h3>
+                  <span className={styles.linhaPontilhada} aria-hidden="true" />
                   <span className={styles.preco}>{servico.preco}</span>
                 </div>
 
-                <h3 className={styles.nomeServico}>{servico.nome}</h3>
-                <p className={styles.descricaoServico}>{servico.descricao}</p>
+                <div className={styles.menuBase}>
+                  <div className={styles.menuMeta}>
+                    <p className={styles.descricaoServico}>{servico.descricao}</p>
+                    <span className={styles.duracao}>
+                      <IconeRelogio size={14} />
+                      <span>{servico.duracao}</span>
+                    </span>
+                  </div>
 
-                <div className={styles.cardRodape}>
-                  <span className={styles.duracao}>
-                    <IconeRelogio size={16} />
-                    <span>{servico.duracao}</span>
-                  </span>
-
-                  <a
-                    href={zapBarbearia(
-                      `Olá! Gostaria de agendar o serviço ${servico.nome} da Barbearia Corte Firme.`
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.linkAgendar}
+                  <button
+                    type="button"
+                    className={styles.btnAgendar}
+                    onClick={(event) =>
+                      onAbrirWhatsappDemo(`Serviço selecionado: ${servico.nome}`, event.currentTarget)
+                    }
                   >
-                    <IconeWhatsapp size={17} />
+                    <IconeWhatsapp size={15} />
                     <span>Agendar</span>
-                  </a>
+                  </button>
                 </div>
               </li>
             ))}
