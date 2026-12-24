@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { perguntasRapidas } from '../data/site.js'
 import { iaExternaConfigurada, responderAssistente } from '../lib/assistente.js'
 import { montarLinkWhatsApp } from '../lib/whatsapp.js'
 import {
@@ -18,6 +17,10 @@ const mensagemInicial = {
     'Olá, eu sou o Rui, o assistente exemplo deste portfólio. Posso tirar dúvidas sobre sites, agentes de IA, apps instaláveis, automações e valores. Você também pode ter um assistente igual treinado no seu negócio.',
   origem: 'local',
   fontes: [],
+  sugestoes: [
+    'Quero ajuda para escolher o formato',
+    'Quais serviços você oferece?',
+  ],
 }
 
 export default function AssistenteChat({ aberto: abertoControlado, onAlterarAberto }) {
@@ -87,6 +90,7 @@ export default function AssistenteChat({ aberto: abertoControlado, onAlterarAber
           texto: resposta.texto,
           origem: resposta.origem,
           fontes: resposta.fontes,
+          sugestoes: Array.isArray(resposta.sugestoes) ? resposta.sugestoes : [],
         },
       ])
       setEstado('success')
@@ -105,6 +109,15 @@ export default function AssistenteChat({ aberto: abertoControlado, onAlterarAber
   }
 
   const usaIaExterna = iaExternaConfigurada()
+  const ultimaMensagem = mensagens[mensagens.length - 1]
+  const sugestoesAtuais =
+    estado !== 'loading' &&
+    estado !== 'error' &&
+    ultimaMensagem &&
+    ultimaMensagem.papel === 'assistente' &&
+    Array.isArray(ultimaMensagem.sugestoes)
+      ? ultimaMensagem.sugestoes
+      : []
   const urlWhatsapp = montarLinkWhatsApp(
     'Olá, Rafa. Usei o assistente do site e quero conversar melhor sobre o meu projeto.',
   )
@@ -189,19 +202,20 @@ export default function AssistenteChat({ aberto: abertoControlado, onAlterarAber
               <div ref={fimRef} />
             </div>
 
-            <div className={styles.sugestoes} aria-label="Perguntas frequentes">
-              {perguntasRapidas.slice(0, 4).map((pergunta) => (
-                <button
-                  key={pergunta}
-                  type="button"
-                  className={styles.sugestaoBtn}
-                  onClick={() => enviarPergunta(pergunta, false)}
-                  disabled={estado === 'loading'}
-                >
-                  {pergunta}
-                </button>
-              ))}
-            </div>
+            {sugestoesAtuais.length > 0 && (
+              <div className={styles.sugestoes} aria-label="Continuação sugerida">
+                {sugestoesAtuais.map((pergunta) => (
+                  <button
+                    key={pergunta}
+                    type="button"
+                    className={styles.sugestaoBtn}
+                    onClick={() => enviarPergunta(pergunta, false)}
+                  >
+                    {pergunta}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className={styles.rodape}>
