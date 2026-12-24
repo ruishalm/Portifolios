@@ -97,9 +97,67 @@ function buildSystemPrompt(contextoTrechos) {
     '- Evite parênteses com nomes alternativos e evite termos dobrados com barra.',
     '- Quando a pergunta sair do escopo do contexto, não houver informação suficiente ou exigir orçamento fechado, oriente diretamente a entrar em contato pelo WhatsApp (15) 98153-9443.',
     '',
+    'Formato obrigatório de saída:',
+    'Retorne EXCLUSIVAMENTE um objeto JSON válido (sem crases markdown e sem texto fora do JSON) no formato:',
+    '{"resposta":"texto da resposta","sugestoes":["Pergunta curta 1","Pergunta curta 2"]}',
+    'Regras para "sugestoes":',
+    '- Inclua de 2 a 3 perguntas curtas (no máximo 60 caracteres cada), diretamente ligadas ao assunto que acabou de ser respondido.',
+    '- Nunca repita perguntas que o usuário já fez no histórico.',
+    '- Se a conversa já encaminhou para fechamento no WhatsApp ou não houver continuação natural, retorne [].',
+    '',
     'Trechos de contexto autorizados:',
     blocoContexto,
   ].join('\n')
+}
+
+function parseRespostaEstruturada(rawContent, historicoUsuarioNorm) {
+  const semThink = String(rawContent || '').replace(/<think>[\s\S]*?<\/think>/gi, '').trim()
+  const semCerca = semThink
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/i, '')
+    .trim()
+
+  const tentarParse = (texto) => {
+    try {
+      return JSON.parse(texto)
+    } catch {
+      const inicio = texto.indexOf('{')
+      const fim = texto.lastIndexOf('}')
+      if (inicio >= 0 && fim > inicio) {
+        try {
+          return JSON.parse(texto.slice(inicio, fim + 1))
+        } catch {
+          return null
+        }
+      }
+      return null
+    }
+  }
+
+  const parsed = tentarParse(semCerca)
+  if (parsed && typeof parsed.resposta === 'string' && parsed.resposta.trim()) {
+    const sugestoesBrutas = Array.isArray(parsed.sugestoes) ? parsed.sugestoes : []
+    const sugestoes = sugestoesBrutas
+      .filter((item) => typeof item === 'string')
+      .map((item) => item.trim())
+      .filter(
+        (item) =>
+          item.length >= 6 &&
+          item.length <= 80 &&
+          !historicoUsuarioNorm.has(item.toLowerCase()),
+      )
+      .slice(0, 3)
+
+    return {
+      resposta: parsed.resposta.trim(),
+      sugestoes,
+    }
+  }
+
+  return {
+    resposta: semCerca,
+    sugestoes: [],
+  }
 }
 
 const server = http.createServer(async (req, res) => {
@@ -217,13 +275,18 @@ const server = http.createServer(async (req, res) => {
 
     const data = await groqRes.json()
     const respostaBruta = String(data?.choices?.[0]?.message?.content || '')
-    const resposta = respostaBruta.replace(/<think>[\s\S]*?<\/think>/gi, '').trim()
+    const historicoUsuarioNorm = new Set(
+      [...historico.filter((m) => m.role === 'user').map((m) => m.content), pergunta].map((s) =>
+        s.trim().toLowerCase(),
+      ),
+    )
+    const { resposta, sugestoes } = parseRespostaEstruturada(respostaBruta, historicoUsuarioNorm)
     if (!resposta) {
       sendJson(res, 502, { erro: 'Resposta vazia recebida da IA.' }, origin)
       return
     }
 
-    sendJson(res, 200, { resposta, modelo: GROQ_MODEL }, origin)
+    sendJson(res, 200, { resposta, sugestoes, modelo: GROQ_MODEL }, origin)
   } catch {
     sendJson(res, 502, { erro: 'Falha de comunicação com o provedor de IA.' }, origin)
   }
