@@ -116,6 +116,204 @@
   font-weight: 700;
 }
 
+.modelosGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+.modeloCard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--bg);
+  border: 2px solid var(--border);
+}
+
+.modeloCardAtivo {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-accent);
+  background: var(--surface-alt);
+}
+
+.modeloCapaWrap {
+  width: 100%;
+  aspect-ratio: 1200 / 630;
+  overflow: hidden;
+  border-bottom: 2px solid var(--border-strong);
+  background: var(--surface-alt);
+}
+
+.modeloCapa {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modeloCorpo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.45rem;
+  padding: 0.85rem;
+}
+
+.modeloMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.5rem;
+}
+
+.modeloNivel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.45rem;
+  border: 1.5px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+
+.modeloCardAtivo .modeloNivel {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.modeloPreco {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.modeloTitulo {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.modeloResumo {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.modeloAcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.btnSelecionarModelo,
+.btnAbrirModelo {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border: 2px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btnSelecionarModelo {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.btnSelecionarModelo:hover {
+  background: var(--surface-alt);
+}
+
+.btnSelecionarAtivo {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.btnSelecionarAtivo:hover {
+  background: var(--accent-hover);
+}
+
+.btnAbrirModelo {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.btnAbrirModelo:hover {
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
+}
+
+.customBar {
+  margin-top: 0.9rem;
+  width: 100%;
+  min-height: 52px;
+  padding: 0.85rem 0.95rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  text-align: left;
+  background: var(--bg);
+  color: var(--text);
+  border: 2px dashed var(--border-strong);
+  cursor: pointer;
+}
+
+.customBar:hover {
+  background: var(--surface-alt);
+}
+
+.customBarAtivo {
+  border-style: solid;
+  box-shadow: var(--shadow-accent);
+  background: var(--surface-alt);
+}
+
+.customBarEsq {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+  flex: 1 1 200px;
+}
+
+.customBarTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.customBarAcao {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.25rem 0.55rem;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+}
+
 .presets {
   display: grid;
   grid-template-columns: 1fr;
@@ -159,6 +357,13 @@
   font-size: 1.15rem;
   font-weight: 700;
   color: var(--accent-ink);
+}
+
+.presetPreco {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text);
 }
 
 .badgeAtivo {
@@ -254,17 +459,76 @@
   color: var(--text-muted);
 }
 
-.listaModulos {
+.blocoExtras {
+  margin-bottom: 1.75rem;
+  background: var(--surface);
+  border: 2px solid var(--border-strong);
+}
+
+.extrasToggleBtn {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.85rem 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.extrasToggleBtn:hover {
+  background: var(--surface-alt);
+}
+
+.extrasToggleAberto {
+  border-bottom: 2px solid var(--border-strong);
+  background: var(--surface-alt);
+}
+
+.extrasToggleTitulo {
+  min-width: 0;
+}
+
+.extrasToggleBadge {
+  flex-shrink: 0;
+  padding: 0.2rem 0.5rem;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg);
+  font-size: 0.72rem;
+  color: var(--accent-ink);
+}
+
+.extrasPainel {
+  padding: 1.1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
+  gap: 1.4rem;
+}
+
+.grupoModulos {
+  min-width: 0;
+}
+
+.listaModulos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
 }
 
 .modulo {
   display: flex;
   align-items: flex-start;
-  gap: 0.75rem;
-  padding: 0.85rem;
+  gap: 0.65rem;
+  padding: 0.75rem;
+  min-width: 0;
   background: var(--bg);
   border: 1.5px solid var(--border);
   cursor: pointer;
@@ -743,11 +1007,19 @@
     grid-template-columns: repeat(4, 1fr);
   }
 
+  .modelosGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .presets {
     grid-template-columns: repeat(2, 1fr);
   }
 
   .subPresetsGrade {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .listaModulos {
     grid-template-columns: repeat(2, 1fr);
   }
 
