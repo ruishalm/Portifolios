@@ -8,7 +8,6 @@ const links = [
   { href: '#padrao', label: 'Padrão' },
   { href: '#simulador', label: 'Simulador' },
   { href: '#vitrine', label: 'Projetos' },
-  { href: '#processo', label: 'Processo' },
   { href: '#contato', label: 'Contato' },
 ]
 
@@ -38,7 +37,7 @@ export default function Header({ tema, onAlternarTema }) {
           <span className={styles.monograma} aria-hidden="true">RM</span>
           <span className={styles.nomeWrap}>
             <span className={styles.nome}>{perfil.nome}</span>
-            <span className={styles.sub}>{perfil.cidade}</span>
+            <span className={styles.sub}>Sites e Sistemas</span>
           </span>
         </a>
 

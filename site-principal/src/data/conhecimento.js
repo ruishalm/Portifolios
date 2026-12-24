@@ -1,4 +1,4 @@
-import { frentes, padraoQualidade, perfil, processo, projetosPublicados } from './site.js'
+import { frentes, padraoQualidade, perfil, projetosPublicados } from './site.js'
 
 function resumirFrente(frente) {
   const linhasPresets = frente.presets
@@ -100,14 +100,15 @@ export const baseConhecimento = [
   },
   {
     id: 'processo',
-    titulo: 'Etapas de entrega',
+    titulo: 'Como funciona o atendimento',
     palavrasChave: ['prazo', 'processo', 'etapa', 'como funciona', 'prototipo', 'entrega', 'pagamento'],
-    conteudo: processo.map((p) => `${p.numeral} ${p.titulo}: ${p.descricao}`).join(' '),
+    conteudo:
+      'O trabalho começa com uma conversa direta no WhatsApp para fechar escopo e valor. Você recebe um link navegável para testar no celular antes da entrega final.',
   },
   {
     id: 'contato',
     titulo: 'Contatos diretos de Rafa Munhoz',
-    palavrasChave: ['contato', 'whatsapp', 'telefone', 'numero', 'email', 'e-mail', 'linkedin', 'github', 'cidade', 'onde', 'aluminio', 'falar'],
-    conteudo: `Rafa Munhoz atua em ${perfil.cidade} com ${perfil.cargo}. WhatsApp direto: ${perfil.whatsappExibicao}. E-mail: ${perfil.email}. GitHub: ${perfil.github}. LinkedIn: ${perfil.linkedin}.`,
+    palavrasChave: ['contato', 'whatsapp', 'telefone', 'numero', 'email', 'e-mail', 'linkedin', 'github', 'falar'],
+    conteudo: `Rafa Munhoz atua com ${perfil.cargo}. WhatsApp direto: ${perfil.whatsappExibicao}. E-mail: ${perfil.email}. GitHub: ${perfil.github}. LinkedIn: ${perfil.linkedin}.`,
   },
 ]

@@ -2,7 +2,6 @@ export const perfil = {
   nome: 'Rafa Munhoz',
   nomeCompleto: 'Rafael Munhoz',
   cargo: 'Engenharia Web e Sistemas de IA',
-  cidade: 'Alumínio, SP',
   whatsappNumero: '5515981539443',
   whatsappExibicao: '(15) 98153-9443',
   email: 'rafa.cmunhoz@hotmail.com',
@@ -461,7 +460,7 @@ export const projetosPublicados = [
     status: 'Publicado',
     url: 'https://associacaogenebra.web.app',
     resumo:
-      'Portal oficial das Associações de Moradores do Bairro Genebra em Alumínio e Sorocaba, reunindo notícias, serviços locais, galeria de ações e canais de contato.',
+      'Portal oficial das Associações de Moradores do Bairro Genebra, reunindo notícias, serviços locais, galeria de ações e canais de contato.',
     destaques: ['Portal institucional', 'Notícias e serviços', 'Acesso público em produção'],
   },
   {
@@ -530,33 +529,6 @@ export const modelosCatalogo = [
     categoria: 'Apps Instaláveis',
     nivel: 'Nível I',
     resumo: 'Acesso direto na tela inicial do celular com leitura rápida, catálogo leve e pedido formatado.',
-  },
-]
-
-export const processo = [
-  {
-    numeral: 'I',
-    titulo: 'Conversa direta',
-    descricao:
-      'Você manda o que precisa pelo WhatsApp ou já traz a estimativa do simulador. Definimos escopo e valor real sem rodeio.',
-  },
-  {
-    numeral: 'II',
-    titulo: 'Protótipo navegável',
-    descricao:
-      'Antes de encerrar o projeto, você recebe um link real para testar no seu celular o visual, a velocidade e o fluxo.',
-  },
-  {
-    numeral: 'III',
-    titulo: 'Ajustes finos',
-    descricao:
-      'Validamos textos, contraste, estados de erro, acessibilidade e regras de uso junto com você antes de abrir para clientes.',
-  },
-  {
-    numeral: 'IV',
-    titulo: 'Publicação e entrega',
-    descricao:
-      'O projeto vai ao ar no seu domínio ou subdomínio gratuito, com orientação clara para você e sua equipe operarem com segurança.',
   },
 ]
 

@@ -22,9 +22,7 @@ export default function SobreContato() {
           <h2 id="contato-titulo" className={styles.titulo}>
             {perfil.nomeCompleto}
           </h2>
-          <p className={styles.cargo}>
-            {perfil.cargo} — {perfil.cidade}
-          </p>
+          <p className={styles.cargo}>{perfil.cargo}</p>
           <p className={styles.bio}>
             Mais de cinco anos desenvolvendo sites comerciais rápidos, sistemas sob medida,
             aplicativos instaláveis e agentes de IA ancorados em base real de conhecimento. Tudo
