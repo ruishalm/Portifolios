@@ -1,0 +1,61 @@
+/* Peças comuns das abas do Painel do funcionário.
+   Cores vêm das variáveis definidas em Admin.module.css (tema claro/escuro),
+   sempre no preto, branco e dourado da loja. */
+.form { display: grid; gap: 1rem; }
+.form label { display: grid; gap: .4rem; font-weight: 600; }
+.form input, .form select, .form textarea {
+  padding: .8rem; border-radius: .6rem; border: 1px solid var(--borda);
+  background: var(--campo); color: var(--texto); font: inherit; min-height: 44px;
+  width: 100%;
+}
+.form textarea { min-height: 5.5rem; resize: vertical; }
+.dica { font-weight: 400; color: var(--suave); font-size: .9rem; }
+.botao {
+  background: var(--dourado); color: #0a0a0a; font-weight: 700; border: 0;
+  border-radius: 999px; padding: .85rem 1.6rem; cursor: pointer; font: inherit;
+  min-height: 44px;
+}
+.botao:disabled { opacity: .55; cursor: wait; }
+.botaoSecundario {
+  background: transparent; color: var(--texto); font-weight: 600;
+  border: 1px solid var(--borda); border-radius: 999px;
+  padding: .6rem 1.2rem; cursor: pointer; font: inherit; min-height: 44px;
+}
+.botaoPerigo {
+  background: transparent; color: var(--perigo); font-weight: 600;
+  border: 1px solid var(--perigo); border-radius: 999px;
+  padding: .6rem 1.2rem; cursor: pointer; font: inherit; min-height: 44px;
+}
+.erro { color: var(--perigo); font-weight: 700; }
+.ok { color: var(--sucesso); font-weight: 700; }
+.vazio {
+  border: 1px dashed var(--borda); border-radius: 1rem; padding: 1.4rem;
+  text-align: center; color: var(--suave);
+}
+.cartao {
+  border: 1px solid var(--borda); border-radius: 1rem; padding: 1.1rem;
+  background: var(--cartao);
+}
+.tituloSecao {
+  font-family: 'Playfair Display', Georgia, serif; font-style: italic;
+  font-size: 1.5rem; margin: 0 0 .4rem;
+}
+.skeleton {
+  border-radius: 1rem; min-height: 7rem;
+  background: linear-gradient(100deg, var(--cartao) 40%, var(--campo) 50%, var(--cartao) 60%);
+  background-size: 200% 100%; animation: brilho 1.4s infinite;
+}
+@keyframes brilho { to { background-position: -200% 0; } }
+.lista { display: grid; gap: .9rem; list-style: none; margin: 0; padding: 0; }
+.acoes { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .8rem; }
+.selo {
+  display: inline-block; border: 1px solid var(--dourado); color: var(--dourado);
+  border-radius: 999px; padding: .1rem .7rem; font-size: .82rem; font-weight: 700;
+}
+.selos { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+.checks { display: grid; gap: .6rem; border: 1px solid var(--borda);
+  border-radius: 1rem; padding: 1rem; }
+.checks legend { font-weight: 700; padding: 0 .4rem; }
+.check { display: flex; gap: .7rem; align-items: flex-start; font-weight: 600;
+  min-height: 44px; cursor: pointer; }
+.check input { width: 1.3rem; height: 1.3rem; margin-top: .15rem; accent-color: var(--dourado); }
