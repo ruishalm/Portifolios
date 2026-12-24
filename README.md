@@ -17,30 +17,37 @@ instâncias além do projeto:
 | Camada | Caminho |
 |---|---|
 | Repo | `<categoria>/<nome> - Proposta/` (ex.: `sites comerciais/nosso lar - Proposta/`) |
-| URL | `rafamunhozdev.web.app/<siteId>/` e admin em `/<siteId>/admin` |
-| Firestore | `sites/{siteId}/projetos/...`, `sites/{siteId}/config/admins` |
+| URL | `rafamunhozdev.web.app/<siteId>/` e Painel do funcionário em `/<siteId>/admin` (ou `/painel`) |
+| Firestore | `sites/{siteId}/projetos`, `funcionarios`, `cargos`, `fornecedores`, `config/admins` |
 | Storage | `sites/{siteId}/projetos/...` |
-| Auth | claim `sites: ["<siteId>"]`, ou e-mail na allowlist `sites/{siteId}/config/admins`; claim `admin: true` = dono, edita tudo |
+| Auth | e-mail/senha por funcionário; permissões no documento `funcionarios/{uid}`; claim `admin: true` = dono, plenos poderes |
 | Hosting | rewrite `/<siteId>/**` → `/<siteId>/index.html` no `firebase.json` da raiz |
 
 As rules canônicas são `firestore.rules` e `storage.rules` **da raiz**
 (as cópias dentro de cada site são só pra deploy avulso; manter iguais).
-Leitura da galeria/fotos é pública; escrita só de quem edita aquele site.
-Fora de `sites/` o cliente não acessa nada.
+Leitura da galeria/fotos é pública. Escrita vale pela permissão do
+funcionário naquele site (contatar clientes, criar/apagar postagens, editar
+fornecedores, gerenciar equipe, plenos poderes), lida pelas rules do
+documento `sites/{siteId}/funcionarios/{uid}`. Fora de `sites/` o cliente
+não acessa nada.
+
+## Painel do funcionário
+
+Em `/<siteId>/admin`: abas Postagens, Equipe e Fornecedores. Login só por
+e-mail e senha, sem botão Google. A conta `gerencia@gerencia.com` tem
+plenos poderes sempre; ela cria as outras contas no próprio painel, com
+cargo reutilizável (nome + níveis de acesso) e senha provisória — a pessoa
+troca a senha no primeiro acesso. Criar conta não usa Cloud Function: um
+app Firebase secundário e descartável cria o usuário sem derrubar a sessão
+de quem gerencia, e o documento do funcionário nasce junto com as
+permissões do cargo. Nada de allowlist manual por conta nova: a allowlist
+`config/admins` virou só bootstrap do primeiro acesso de contas semeadas
+no console. Remover acesso apaga o documento do funcionário; a conta no
+Auth fica órfã e sem acesso a nada (apagar usuário do Auth exigiria
+backend).
 
 Registro dos protótipos: `sites.json` (slug, nome, categoria, pasta).
 É ele que o build de apresentação lê.
-
-## Padrão dos protótipos (`AGENTS.md`)
-
-As regras de código e UI para todos os protótipos estão formalizadas em
-[`AGENTS.md`](AGENTS.md). Resumo:
-
-- **React + Vite + CSS Modules** em todos os componentes e páginas.
-- **Mobile-first obrigatório** (`@media (min-width: ...)` apenas para expandir).
-- **Acessibilidade** (HTML semântico, skip link, `:focus-visible`, `prefers-reduced-motion`).
-- **Crédito no rodapé**: `criado por Rafa Munhoz` em todos os protótipos (exceto no site principal da raiz).
-- **URLs de apresentação**: sempre `rafamunhozdev.web.app/<slug>/` com `slug` limpo em `kebab-case`.
 
 ## Build e deploy de apresentação
 
@@ -65,8 +72,10 @@ Projeto: https://console.firebase.google.com/project/rafamunhozdev
   recuperam no console em Configurações do projeto → Seus apps.
   `authDomain`/`projectId`: `rafamunhozdev.firebaseapp.com` /
   `rafamunhozdev`; `storageBucket`: `rafamunhozdev.firebasestorage.app`.
-- **Authentication**: Google e E-mail/senha ativos. Usuário da loja só
-  na entrega.
+- **Authentication**: Google e E-mail/senha ativos. Contas da loja:
+  `gerencia@gerencia.com` (plenos poderes) e `atendente@gerencia.com`,
+  criadas em 23/dez/2026; no primeiro acesso ao painel cada uma troca a
+  senha e o documento de funcionário é criado automaticamente.
 - **Firestore**: região `southamerica-east1`, com allowlist semeada em
   `sites/nosso-lar-moveis/config/admins` (`emails` com o e-mail do Rafa).
   Alternativa/complemento: custom claim via `scripts/set-claims.mjs`
@@ -90,8 +99,9 @@ Projeto: https://console.firebase.google.com/project/rafamunhozdev
 3. Adicionar o rewrite no `firebase.json` da raiz:
    `{ "source": "/<slug>/**", "destination": "/<slug>/index.html" }`
    **antes** do rewrite `**` final.
-4. No console: semear `sites/<slug>/config/admins` (ou claim) com quem
-   edita o site novo. Nenhuma rule nova é necessária — elas já são por siteId.
+4. No console: criar a conta `gerencia@gerencia.com` se ainda não existir
+   e semear `sites/<slug>/config/admins` com quem faz o primeiro acesso.
+   Nenhuma rule nova é necessária — elas já são por siteId.
 5. `npm run build` e conferir `dist/<slug>/`; deploy quando for apresentar.
 
 ## Site principal
@@ -99,3 +109,7 @@ Projeto: https://console.firebase.google.com/project/rafamunhozdev
 Quando o site do Rafa existir, ele toma a raiz (`dist/index.html` deixa de
 ser o índice gerado pelo `scripts/build-all.mjs`) e os protótipos seguem
 nos caminhos deles, sem mudar URL de apresentação.
+
+## Regra geral
+
+Mobile first em todos os sites.

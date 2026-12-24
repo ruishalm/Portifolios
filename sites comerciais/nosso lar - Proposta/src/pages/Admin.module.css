@@ -1,13 +1,46 @@
-/* Formulários do /admin: campos grandes, rótulo sempre visível. */
-.pagina { max-width: 34rem; margin: 0 auto; padding: 2rem 1rem 4rem; }
-.voltar { color: #c9a45c; }
-.titulo { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 2.4rem; }
-.aviso { border: 1px solid #c9a45c; border-radius: .75rem; padding: 1rem; }
-.erro { color: #ff9d8a; font-weight: 700; }
-.ok { color: #7ee2a0; font-weight: 700; }
-.form { display: grid; gap: 1.1rem; margin-top: 1.5rem; }
-.form label { display: grid; gap: .4rem; font-weight: 600; }
-.form input, .form select { padding: .8rem; border-radius: .5rem; border: 1px solid #555;
-  background: #161616; color: #f5f0e6; font: inherit; }
-.form button { background: #c9a45c; color: #0a0a0a; font-weight: 700; border: 0;
-  border-radius: 999px; padding: .9rem 1.6rem; cursor: pointer; font: inherit; }
+/* Painel do funcionário: preto, branco e dourado da loja, script no nome.
+   Variáveis de cor alimentam as abas (components/painel/comum.module.css)
+   e trocam no tema claro. Mobile first: base é tela pequena. */
+.pagina {
+  --fundo: #0a0a0a; --texto: #f5f0e6; --suave: #c9c2b4; --borda: #4a4438;
+  --campo: #161616; --cartao: #121212; --dourado: #c9a45c;
+  --perigo: #ff9d8a; --sucesso: #7ee2a0;
+  background: var(--fundo); color: var(--texto);
+  min-height: 100vh; padding: 1.4rem 1rem 4rem;
+}
+.claro {
+  --fundo: #faf7f0; --texto: #1a1712; --suave: #5c5546; --borda: #d8cfba;
+  --campo: #ffffff; --cartao: #ffffff; --dourado: #8a6d2f;
+  --perigo: #b3261e; --sucesso: #146c2e;
+}
+.miolo { max-width: 44rem; margin: 0 auto; }
+.topo { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center;
+  justify-content: space-between; }
+.voltar { color: var(--dourado); font-weight: 600; }
+.tema { background: transparent; color: var(--texto); border: 1px solid var(--borda);
+  border-radius: 999px; padding: .5rem 1.1rem; cursor: pointer; font: inherit;
+  min-height: 44px; }
+.marca { font-family: 'Great Vibes', 'Playfair Display', cursive;
+  font-size: 2rem; color: var(--dourado); margin: 1.2rem 0 0; line-height: 1.1; }
+.titulo { font-family: 'Playfair Display', Georgia, serif; font-style: italic;
+  font-size: clamp(2rem, 8vw, 2.7rem); margin: .1rem 0 .4rem; line-height: 1.15; }
+.linha { border: 0; border-top: 2px solid var(--dourado); width: 4.5rem;
+  margin: .8rem 0 1.2rem; }
+.aviso { border: 1px solid var(--dourado); border-radius: .9rem; padding: 1rem; }
+.quem { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center;
+  justify-content: space-between; border: 1px solid var(--borda);
+  border-radius: 1rem; padding: .9rem 1.1rem; background: var(--cartao); }
+.quem strong { display: block; }
+.quem span { color: var(--suave); font-size: .92rem; }
+.sair { background: var(--dourado); color: #0a0a0a; font-weight: 700; border: 0;
+  border-radius: 999px; padding: .65rem 1.4rem; cursor: pointer; font: inherit;
+  min-height: 44px; }
+.abas { display: flex; gap: .5rem; margin: 1.3rem 0 1.6rem; flex-wrap: wrap; }
+.aba { flex: 1 1 6.5rem; background: transparent; color: var(--texto);
+  border: 1px solid var(--borda); border-radius: 999px; padding: .75rem .6rem;
+  cursor: pointer; font: inherit; font-weight: 700; min-height: 48px; }
+.abaAtiva { background: var(--dourado); color: #0a0a0a; border-color: var(--dourado); }
+.erro { color: var(--perigo); font-weight: 700; }
+.ok { color: var(--sucesso); font-weight: 700; }
+.esqueci { background: none; border: 0; color: var(--dourado); cursor: pointer;
+  font: inherit; font-weight: 600; padding: .4rem 0; min-height: 44px; }

@@ -1,0 +1,5 @@
+.fornecedor h3 { margin: 0; font-size: 1.05rem; }
+.fornecedor p { margin: .15rem 0; }
+.meta { color: var(--suave); font-size: .92rem; }
+.telefone { font-size: 1.15rem; font-weight: 700; letter-spacing: .02em; }
+.busca { margin-bottom: 1rem; }
