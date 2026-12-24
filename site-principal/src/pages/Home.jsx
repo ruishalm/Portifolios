@@ -4,7 +4,6 @@ import Hero from '../components/Hero.jsx'
 import PadraoQualidade from '../components/PadraoQualidade.jsx'
 import Simulador from '../components/Simulador.jsx'
 import Vitrine from '../components/Vitrine.jsx'
-import Processo from '../components/Processo.jsx'
 import SobreContato from '../components/SobreContato.jsx'
 import AssistenteChat from '../components/AssistenteChat.jsx'
 import Footer from '../components/Footer.jsx'
@@ -25,7 +24,6 @@ export default function Home({ tema, onAlternarTema }) {
         <PadraoQualidade />
         <Simulador selecaoExterna={selecaoExterna} />
         <Vitrine onSimularModelo={handleSimularModelo} />
-        <Processo />
         <SobreContato />
       </main>
       <Footer />

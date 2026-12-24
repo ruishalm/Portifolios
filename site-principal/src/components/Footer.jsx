@@ -7,7 +7,7 @@ export default function Footer() {
       <div className={styles.container}>
         <p className={styles.marca}>{perfil.nome}</p>
         <address className={styles.endereco}>
-          {perfil.cidade} · {perfil.whatsappExibicao} · {perfil.email}
+          {perfil.whatsappExibicao} · {perfil.email}
         </address>
         <p className={styles.links}>
           <a href={perfil.linkedin} target="_blank" rel="noreferrer">
