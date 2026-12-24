@@ -21,7 +21,7 @@ export function HomePage() {
     <div className={styles.page}>
       <section className={styles.hero} aria-labelledby="hero-title">
         <div className={styles.heroContent}>
-          <span className={styles.eyebrow}>Saúde integrada em Sorocaba</span>
+          <span className={styles.eyebrow}>Saúde integrada e acolhimento</span>
           <h1 id="hero-title" className={styles.title}>
             {siteConfig.slogan}
           </h1>
@@ -38,44 +38,41 @@ export function HomePage() {
           </div>
         </div>
 
-        <aside className={styles.heroAside} aria-label="Resumo do atendimento">
-          <h2 className={styles.asideTitle}>Como organizamos seu cuidado</h2>
-          <ul className={styles.statList}>
-            <li className={styles.statItem}>
-              <span className={styles.statIcon}>
-                <CheckCircleIcon size={19} />
+        <ul className={styles.statList} aria-label="Resumo do atendimento">
+          <li className={styles.statItem}>
+            <span className={styles.statIcon}>
+              <CheckCircleIcon size={20} />
+            </span>
+            <div>
+              <span className={styles.statLabel}>Quatro áreas integradas</span>
+              <span className={styles.statDesc}>
+                Nutrição, Fisioterapia, Psicologia e Clínica Geral no mesmo espaço.
               </span>
-              <div>
-                <span className={styles.statLabel}>Quatro áreas integradas</span>
-                <span className={styles.statDesc}>
-                  Nutrição, Fisioterapia, Psicologia e Clínica Geral no mesmo espaço.
-                </span>
-              </div>
-            </li>
-            <li className={styles.statItem}>
-              <span className={styles.statIcon}>
-                <CheckCircleIcon size={19} />
+            </div>
+          </li>
+          <li className={styles.statItem}>
+            <span className={styles.statIcon}>
+              <CheckCircleIcon size={20} />
+            </span>
+            <div>
+              <span className={styles.statLabel}>Consultas de 45 a 60 minutos</span>
+              <span className={styles.statDesc}>
+                Tempo protegido para avaliação calma, dúvidas e plano realista.
               </span>
-              <div>
-                <span className={styles.statLabel}>Consultas de 45 a 60 minutos</span>
-                <span className={styles.statDesc}>
-                  Tempo protegido para avaliação calma, dúvidas e plano realista.
-                </span>
-              </div>
-            </li>
-            <li className={styles.statItem}>
-              <span className={styles.statIcon}>
-                <CheckCircleIcon size={19} />
+            </div>
+          </li>
+          <li className={styles.statItem}>
+            <span className={styles.statIcon}>
+              <CheckCircleIcon size={20} />
+            </span>
+            <div>
+              <span className={styles.statLabel}>Presencial ou teleconsulta</span>
+              <span className={styles.statDesc}>
+                Flexibilidade entre atendimento na clínica e sala de vídeo segura.
               </span>
-              <div>
-                <span className={styles.statLabel}>Presencial ou teleconsulta</span>
-                <span className={styles.statDesc}>
-                  Flexibilidade entre atendimento na clínica e sala de vídeo segura.
-                </span>
-              </div>
-            </li>
-          </ul>
-        </aside>
+            </div>
+          </li>
+        </ul>
       </section>
 
       <section className={styles.section} aria-labelledby="atalhos-title">
