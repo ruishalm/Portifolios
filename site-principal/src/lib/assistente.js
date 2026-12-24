@@ -165,13 +165,48 @@ export function buscarContextoLocal(pergunta, limite = 4) {
   return pontuados.slice(0, limite).map((item) => item.chunk)
 }
 
-function montarRespostaLocal(pergunta, trechos) {
+function filtrarSugestoesContextuais(candidatas, historico, perguntaAtual) {
+  const jaFeitas = new Set(
+    [
+      ...historico.filter((m) => m.papel === 'usuario').map((m) => m.texto),
+      perguntaAtual,
+    ].map((s) => normalizarTexto(s)),
+  )
+
+  const vistas = new Set()
+  const resultado = []
+
+  for (const item of candidatas) {
+    if (typeof item !== 'string') continue
+    const texto = item.trim()
+    const norm = normalizarTexto(texto)
+    if (!texto || !norm || jaFeitas.has(norm) || vistas.has(norm)) continue
+    vistas.add(norm)
+    resultado.push(texto)
+    if (resultado.length >= 3) break
+  }
+
+  return resultado
+}
+
+function extrairSugestoesDosTrechos(trechos, historico, perguntaAtual) {
+  const principal = trechos[0]
+  if (!principal || !Array.isArray(principal.proximasPerguntas)) return []
+  return filtrarSugestoesContextuais(principal.proximasPerguntas, historico, perguntaAtual)
+}
+
+function montarRespostaLocal(pergunta, trechos, historico = []) {
   if (ehSaudacaoSimples(pergunta)) {
     return {
       texto:
         'Olá. Pode perguntar sobre valores estimados, prazos, plano de 12 meses, cancelamento, domínio .com.br ou contar qual é o seu negócio para eu indicar o melhor formato.',
       origem: 'local',
       fontes: [],
+      sugestoes: filtrarSugestoesContextuais(
+        ['Quero ajuda para escolher o formato', 'Quais serviços você oferece?'],
+        historico,
+        pergunta,
+      ),
     }
   }
 
@@ -183,6 +218,7 @@ function montarRespostaLocal(pergunta, trechos) {
         '.',
       origem: 'local',
       fontes: [],
+      sugestoes: [],
     }
   }
 
@@ -191,6 +227,7 @@ function montarRespostaLocal(pergunta, trechos) {
       texto: `Não encontrei uma resposta exata na base oficial para essa dúvida. Você pode reformular a pergunta ou falar direto com Rafa Munhoz no WhatsApp ${perfil.whatsappExibicao} para alinhar o escopo.`,
       origem: 'local',
       fontes: [],
+      sugestoes: [],
     }
   }
 
@@ -203,6 +240,7 @@ function montarRespostaLocal(pergunta, trechos) {
     texto: partes.join('\n\n'),
     origem: 'local',
     fontes: trechos.map((item) => item.titulo),
+    sugestoes: extrairSugestoesDosTrechos(trechos, historico, pergunta),
   }
 }
 
@@ -213,7 +251,7 @@ export async function responderAssistente(pergunta, historico = [], usarApenasLo
   }
 
   if (detectarInjection(textoLimpo)) {
-    return montarRespostaLocal(textoLimpo, [])
+    return montarRespostaLocal(textoLimpo, [], historico)
   }
 
   const trechos = buscarContextoLocal(textoLimpo, 4)
@@ -255,10 +293,17 @@ export async function responderAssistente(pergunta, historico = [], usarApenasLo
         throw new Error('O assistente retornou uma resposta vazia.')
       }
 
+      const sugestoesServidor = Array.isArray(dados.sugestoes) ? dados.sugestoes : []
+      const sugestoes =
+        sugestoesServidor.length > 0
+          ? filtrarSugestoesContextuais(sugestoesServidor, historico, textoLimpo)
+          : extrairSugestoesDosTrechos(trechos, historico, textoLimpo).slice(0, 2)
+
       return {
         texto: dados.resposta.trim(),
         origem: 'ia',
         fontes: trechos.map((item) => item.titulo),
+        sugestoes,
       }
     } catch (erro) {
       if (erro?.name === 'AbortError') {
@@ -271,5 +316,5 @@ export async function responderAssistente(pergunta, historico = [], usarApenasLo
   }
 
   await new Promise((resolve) => setTimeout(resolve, 420))
-  return montarRespostaLocal(textoLimpo, trechos)
+  return montarRespostaLocal(textoLimpo, trechos, historico)
 }
