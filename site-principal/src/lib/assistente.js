@@ -1,7 +1,9 @@
 import { baseConhecimento } from '../data/conhecimento.js'
 import { perfil } from '../data/site.js'
 
-const CHAT_API_URL = String(import.meta.env.VITE_CHAT_API_URL || '').trim()
+const CHAT_API_URL =
+  String(import.meta.env.VITE_CHAT_API_URL || '').trim() ||
+  (import.meta.env.PROD ? '/api/rui' : '')
 const TIMEOUT_MS = 12000
 
 const STOPWORDS = new Set([

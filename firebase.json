@@ -8,6 +8,13 @@
     ],
     "rewrites": [
       {
+        "source": "/api/rui",
+        "run": {
+          "serviceId": "rui-chat-proxy",
+          "region": "us-central1"
+        }
+      },
+      {
         "source": "/nosso-lar-moveis/**",
         "destination": "/nosso-lar-moveis/index.html"
       },
