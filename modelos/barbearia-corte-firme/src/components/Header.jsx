@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { barbearia, zapBarbearia } from '../data/site'
+import { barbearia } from '../data/site'
 import {
   IconeFechar,
   IconeInfo,
@@ -18,7 +18,7 @@ const linksSecao = [
   { href: '#horarios', rotulo: 'Horários' },
 ]
 
-export default function Header({ tema, onAlternarTema, onAbrirModal }) {
+export default function Header({ tema, onAlternarTema, onAbrirModal, onAbrirWhatsappDemo }) {
   const [menuAberto, setMenuAberto] = useState(false)
   const botaoMenuRef = useRef(null)
   const primeiroLinkRef = useRef(null)
@@ -174,16 +174,17 @@ export default function Header({ tema, onAlternarTema, onAbrirModal }) {
               <span>Sobre este modelo</span>
             </button>
 
-            <a
-              href={zapBarbearia()}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
               className={styles.botaoDrawerZap}
-              onClick={fecharMenu}
+              onClick={(event) => {
+                fecharMenu()
+                onAbrirWhatsappDemo('', event.currentTarget)
+              }}
             >
               <IconeWhatsapp size={18} />
               <span>Agendar no WhatsApp</span>
-            </a>
+            </button>
           </div>
         </nav>
       )}

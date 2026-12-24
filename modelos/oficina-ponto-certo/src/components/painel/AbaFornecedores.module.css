@@ -47,6 +47,51 @@
   gap: 0.9rem;
 }
 
+.wppOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(10, 18, 30, 0.72);
+}
+
+.wppDialog {
+  width: 100%;
+  max-width: 440px;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--accent);
+  border-top: 4px solid var(--amber);
+  border-radius: 4px;
+  box-shadow: var(--shadow-md);
+}
+
+.wppSelo {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.wppTitulo {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.wppAcoes {
+  display: flex;
+  justify-content: flex-end;
+}
+
 @media (min-width: 720px) {
   .grade,
   .gradeCampos {

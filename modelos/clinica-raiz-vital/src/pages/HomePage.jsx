@@ -86,28 +86,24 @@ export function HomePage() {
         </div>
 
         <div className={styles.spaceGrid}>
-          <figure className={styles.spaceCard}>
-            <div className={styles.spaceFrame}>
-              <img
-                src={`${import.meta.env.BASE_URL}img/recepcao.jpg`}
-                alt="Recepção clara com madeira natural, plantas e tons suaves"
-                loading="lazy"
-                className={styles.spacePhoto}
-              />
-            </div>
-            <figcaption className={styles.spaceCaption}>Recepção acolhedora e tranquila</figcaption>
+          <figure className={styles.spaceFigure}>
+            <img
+              src={`${import.meta.env.BASE_URL}img/recepcao.jpg`}
+              alt="Recepção clara com madeira natural, plantas e tons suaves"
+              loading="lazy"
+              className={styles.spacePhoto}
+            />
+            <figcaption className={styles.spacePill}>Recepção acolhedora</figcaption>
           </figure>
 
-          <figure className={styles.spaceCard}>
-            <div className={styles.spaceFrame}>
-              <img
-                src={`${import.meta.env.BASE_URL}img/consultorio.jpg`}
-                alt="Consultório minimalista com janelas amplas e mobiliário de madeira clara"
-                loading="lazy"
-                className={styles.spacePhoto}
-              />
-            </div>
-            <figcaption className={styles.spaceCaption}>Salas amplas com luz natural</figcaption>
+          <figure className={`${styles.spaceFigure} ${styles.spaceFigureOffset}`}>
+            <img
+              src={`${import.meta.env.BASE_URL}img/consultorio.jpg`}
+              alt="Consultório minimalista com janelas amplas e mobiliário de madeira clara"
+              loading="lazy"
+              className={styles.spacePhoto}
+            />
+            <figcaption className={styles.spacePill}>Salas com luz natural</figcaption>
           </figure>
         </div>
       </section>
@@ -122,18 +118,23 @@ export function HomePage() {
           </p>
         </div>
 
-        <div className={styles.quickGrid}>
-          {atalhosHome.map((item) => (
-            <article key={item.to} className={styles.card}>
-              <h3 className={styles.cardTitle}>{item.titulo}</h3>
-              <p className={styles.cardBody}>{item.resumo}</p>
-              <Link to={item.to} className={styles.cardLink}>
-                <span>{item.acao}</span>
-                <ArrowRightIcon size={17} />
+        <ol className={styles.editorialList}>
+          {atalhosHome.map((item, index) => (
+            <li key={item.to} className={styles.editorialRow}>
+              <Link to={item.to} className={styles.editorialLink}>
+                <span className={styles.editorialNum}>0{index + 1}</span>
+                <div className={styles.editorialCopy}>
+                  <h3 className={styles.editorialTitle}>{item.titulo}</h3>
+                  <p className={styles.editorialBody}>{item.resumo}</p>
+                </div>
+                <span className={styles.editorialAction}>
+                  <span>{item.acao}</span>
+                  <ArrowRightIcon size={18} />
+                </span>
               </Link>
-            </article>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
       <section className={styles.section} aria-labelledby="pilares-title">
@@ -150,12 +151,12 @@ export function HomePage() {
           {pilaresCuidado.map((pilar) => {
             const Icon = PILLAR_ICONS[pilar.icone] || CompassIcon
             return (
-              <article key={pilar.id} className={styles.pillarCard}>
+              <article key={pilar.id} className={styles.pillarPanel}>
                 <span className={styles.pillarIconBox}>
                   <Icon size={22} />
                 </span>
-                <h3 className={styles.cardTitle}>{pilar.titulo}</h3>
-                <p className={styles.cardBody}>{pilar.descricao}</p>
+                <h3 className={styles.pillarTitle}>{pilar.titulo}</h3>
+                <p className={styles.pillarBody}>{pilar.descricao}</p>
               </article>
             )
           })}

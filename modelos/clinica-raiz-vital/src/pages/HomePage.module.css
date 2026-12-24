@@ -1,7 +1,7 @@
 .page {
   display: flex;
   flex-direction: column;
-  gap: 2.5rem;
+  gap: 3rem;
 }
 
 .hero {
@@ -137,7 +137,7 @@
 .section {
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
+  gap: 1.5rem;
 }
 
 .sectionHeader {
@@ -147,8 +147,8 @@
 }
 
 .sectionTitle {
-  font-size: clamp(1.375rem, 3vw, 1.85rem);
-  font-weight: 700;
+  font-size: clamp(1.45rem, 3.2vw, 2rem);
+  font-weight: 600;
 }
 
 .sectionLead {
@@ -159,21 +159,15 @@
 .spaceGrid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem;
+  gap: 1.25rem;
 }
 
-.spaceCard {
+.spaceFigure {
+  position: relative;
   margin: 0;
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: var(--shadow-soft);
-}
-
-.spaceFrame {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
+  border-radius: 28px;
   overflow: hidden;
   background-color: var(--surface-alt);
 }
@@ -185,78 +179,130 @@
   object-fit: cover;
 }
 
-.spaceCaption {
-  padding: 0.9rem 1.1rem;
-  font-size: 0.92rem;
+.spacePill {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.92);
+  color: #12201e;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+:global([data-theme='dark']) .spacePill {
+  background-color: rgba(13, 22, 21, 0.88);
+  color: #edf5f3;
+}
+
+.editorialList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.editorialRow {
+  border-bottom: 1px solid var(--border);
+}
+
+.editorialLink {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.65rem 1rem;
+  align-items: baseline;
+  padding: 1.35rem 0.25rem;
+  text-decoration: none;
+  color: var(--text);
+  transition: padding-left 0.15s ease, background-color 0.15s ease;
+}
+
+.editorialLink:hover {
+  background-color: var(--surface-alt);
+  padding-left: 0.75rem;
+}
+
+.editorialNum {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+
+.editorialCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.editorialTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2.5vw, 1.55rem);
   font-weight: 600;
   color: var(--text);
 }
 
-.quickGrid,
+.editorialBody {
+  font-size: 0.95rem;
+  color: var(--muted);
+  max-width: 52ch;
+}
+
+.editorialAction {
+  grid-column: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--accent-ink);
+}
+
 .pillarGrid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem;
+  gap: 1.15rem;
 }
 
-.card,
-.pillarCard {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 1.25rem;
+.pillarPanel {
+  background-color: var(--surface-alt);
+  border-radius: 28px;
+  padding: 1.75rem 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
 }
 
-.cardTitle {
-  font-size: 1.15rem;
-  font-weight: 600;
-}
-
-.cardBody {
-  font-size: 0.9375rem;
-  color: var(--muted);
-  flex-grow: 1;
-}
-
-.cardLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  align-self: flex-start;
-  min-height: 44px;
-  font-weight: 600;
-  color: var(--accent-ink);
-  text-decoration: none;
-}
-
-.cardLink:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 .pillarIconBox {
   width: 44px;
   height: 44px;
-  border-radius: 10px;
-  background-color: var(--surface-alt);
-  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--surface);
   color: var(--accent-ink);
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
+.pillarTitle {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.pillarBody {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
 .visitBand {
   background-color: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 1.35rem 1.25rem;
+  border-radius: 28px;
+  padding: 1.65rem 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
+  gap: 1.25rem;
 }
 
 .visitDetails {
@@ -271,7 +317,7 @@
   gap: 0.6rem;
   font-style: normal;
   color: var(--text);
-  font-size: 0.9375rem;
+  font-size: 0.95rem;
 }
 
 .visitIcon {
@@ -288,15 +334,12 @@
     width: auto;
     max-width: none;
   }
-
-  .quickGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 @media (min-width: 640px) {
   .spaceGrid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
   }
 }
 
@@ -318,11 +361,26 @@
   .statItem + .statItem {
     border-left: 1px solid var(--border);
   }
+
+  .spaceFigureOffset {
+    margin-top: 2.5rem;
+  }
+
+  .editorialLink {
+    grid-template-columns: 3rem 1fr auto;
+    align-items: center;
+    padding: 1.6rem 0.75rem;
+  }
+
+  .editorialAction {
+    grid-column: auto;
+    white-space: nowrap;
+  }
 }
 
 @media (min-width: 820px) {
   .page {
-    gap: 3.25rem;
+    gap: 3.75rem;
   }
 
   .pillarGrid {
@@ -330,7 +388,7 @@
   }
 
   .visitBand {
-    padding: 2rem;
+    padding: 2.25rem;
     flex-direction: row;
     align-items: center;
     justify-content: space-between;

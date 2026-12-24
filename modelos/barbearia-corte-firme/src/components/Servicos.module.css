@@ -15,206 +15,194 @@
 .cabecalho {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.15rem;
 }
 
 .tituloGrupo {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.35rem;
 }
 
 .eyebrow {
-  font-size: 0.8125rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent-ink);
 }
 
 .titulo {
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-size: clamp(1.75rem, 5vw, 2.55rem);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.08;
   text-transform: uppercase;
   color: var(--text);
-}
-
-.subtitulo {
-  max-width: 60ch;
-  color: var(--text-muted);
 }
 
 .filtros {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.4rem;
 }
 
 .filtroBotao,
 .filtroAtivo {
   min-height: 44px;
   padding: 0 1rem;
-  border-radius: 8px;
-  font-size: 0.9375rem;
+  border-radius: 2px;
+  font-size: 0.86rem;
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   cursor: pointer;
-  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
 .filtroBotao {
   border: 1px solid var(--border);
-  background-color: var(--surface);
+  background-color: transparent;
   color: var(--text);
 }
 
 .filtroBotao:hover {
   border-color: var(--accent-ink);
-  background-color: var(--surface-alt);
+  color: var(--accent-ink);
 }
 
 .filtroAtivo {
-  border: 1px solid transparent;
+  border: 1px solid var(--accent-ink);
   background-color: var(--accent);
   color: var(--accent-text);
 }
 
-.grade {
+.menuLista {
   display: grid;
-  gap: 1rem;
+  grid-template-columns: 1fr;
+  border-top: 3px double var(--accent-ink);
+  border-bottom: 3px double var(--accent-ink);
 }
 
-.card {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.25rem;
+.menuItem {
+  padding: 1.1rem 0.25rem;
+  border-bottom: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.55rem;
 }
 
-.cardTopo {
+.menuItem:last-child {
+  border-bottom: 0;
+}
+
+.menuTopo {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.etiquetaCategoria {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.25rem 0.65rem;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background-color: var(--surface-alt);
-  color: var(--accent-ink);
-  font-size: 0.8125rem;
-  font-weight: 700;
-}
-
-.preco {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--text);
+  align-items: baseline;
+  gap: 0.6rem;
 }
 
 .nomeServico {
   font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   font-weight: 600;
   line-height: 1.2;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   color: var(--text);
+  flex-shrink: 1;
+}
+
+.linhaPontilhada {
+  flex: 1 1 20px;
+  min-width: 16px;
+  border-bottom: 1px dashed var(--accent-ink);
+  opacity: 0.55;
+  transform: translateY(-4px);
+}
+
+.preco {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent-ink);
+  white-space: nowrap;
+}
+
+.menuBase {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.menuMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
 }
 
 .descricaoServico {
   color: var(--text-muted);
-  font-size: 0.9375rem;
-  flex-grow: 1;
-}
-
-.cardRodape {
-  margin-top: 0.35rem;
-  padding-top: 0.85rem;
-  border-top: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
+  font-size: 0.92rem;
 }
 
 .duracao {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--text-muted);
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-ink);
 }
 
-.linkAgendar {
+.btnAgendar {
   min-height: 44px;
-  padding: 0 0.95rem;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background-color: var(--surface-alt);
+  padding: 0 1rem;
+  border-radius: 2px;
+  border: 1px solid var(--accent-ink);
+  background-color: transparent;
   color: var(--text);
-  font-size: 0.875rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
-.linkAgendar:hover {
-  border-color: var(--accent-ink);
+.btnAgendar:hover {
   background-color: var(--accent);
   color: var(--accent-text);
 }
 
-.esqueletoCard {
-  min-height: 204px;
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.25rem;
+.esqueletoLinhaItem {
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-}
-
-.esqueletoTag {
-  width: 96px;
-  height: 26px;
+  gap: 0.65rem;
 }
 
 .esqueletoTitulo {
-  width: 72%;
-  height: 26px;
+  width: 65%;
+  height: 24px;
 }
 
 .esqueletoLinha {
-  width: 100%;
-  height: 40px;
-}
-
-.esqueletoRodape {
-  width: 55%;
-  height: 24px;
-  margin-top: auto;
+  width: 92%;
+  height: 18px;
 }
 
 .estadoAlerta,
 .estadoVazio {
   padding: 1.25rem;
-  border-radius: 12px;
+  border-radius: 2px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -246,7 +234,7 @@
 .botaoTentar {
   min-height: 44px;
   padding: 0 1rem;
-  border-radius: 8px;
+  border-radius: 2px;
   border: 1px solid var(--border);
   background-color: var(--surface);
   color: var(--text);
@@ -258,8 +246,10 @@
 }
 
 @media (min-width: 640px) {
-  .grade {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .menuBase {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
   }
 }
 
@@ -275,8 +265,17 @@
   }
 }
 
-@media (min-width: 1024px) {
-  .grade {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+@media (min-width: 900px) {
+  .menuLista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.5rem;
+  }
+
+  .menuItem {
+    padding: 1.25rem 0;
+  }
+
+  .menuItem:last-child {
+    border-bottom: 1px solid var(--border);
   }
 }

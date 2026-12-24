@@ -7,8 +7,7 @@ export const barbearia = {
   subtitulo: 'Cortes urbanos e barbearia clássica',
   endereco: 'Rua Quinze de Novembro, 240 — Centro',
   cidadeReferencia: 'Atendimento local com hora marcada',
-  telefoneExibicao: '(15) 98153-9443',
-  whatsapp: '5515981539443',
+  telefoneExibicao: '(11) 99999-0000',
   mensagemPadrao: 'Olá! Vi o site da Barbearia Corte Firme e gostaria de agendar um horário.',
 }
 
@@ -18,9 +17,6 @@ export const rafaMunhoz = {
   portfolioUrl: 'https://rafamunhozdev.web.app/',
   mensagemOrcamento: 'Olá, Rafa! Vi o modelo Nível I Página Única da Barbearia Corte Firme e quero um site assim para o meu negócio.',
 }
-
-export const zapBarbearia = (texto = barbearia.mensagemPadrao) =>
-  `https://wa.me/${barbearia.whatsapp}?text=${encodeURIComponent(texto)}`
 
 export const zapRafa = (texto = rafaMunhoz.mensagemOrcamento) =>
   `https://wa.me/${rafaMunhoz.whatsapp}?text=${encodeURIComponent(texto)}`

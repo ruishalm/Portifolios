@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   apagarFornecedor,
   listarFornecedores,
@@ -28,6 +28,29 @@ export default function AbaFornecedores({ funcionario }) {
   const [confirmando, setConfirmando] = useState('')
   const [msg, setMsg] = useState('')
   const [erro, setErro] = useState('')
+  const [wppDemo, setWppDemo] = useState({ aberto: false, nome: '' })
+  const origemWppRef = useRef(null)
+  const fecharWppRef = useRef(null)
+
+  useEffect(() => {
+    if (!wppDemo.aberto) return undefined
+    window.requestAnimationFrame(() => {
+      fecharWppRef.current?.focus()
+    })
+    const aoTeclar = (e) => {
+      if (e.key === 'Escape') {
+        setWppDemo({ aberto: false, nome: '' })
+        window.requestAnimationFrame(() => origemWppRef.current?.focus())
+      }
+    }
+    window.addEventListener('keydown', aoTeclar)
+    return () => window.removeEventListener('keydown', aoTeclar)
+  }, [wppDemo.aberto])
+
+  function fecharModalWpp() {
+    setWppDemo({ aberto: false, nome: '' })
+    window.requestAnimationFrame(() => origemWppRef.current?.focus())
+  }
 
   async function carregar() {
     setErroCarga('')
@@ -168,14 +191,16 @@ export default function AbaFornecedores({ funcionario }) {
                     >
                       Ligar
                     </a>
-                    <a
+                    <button
+                      type="button"
                       className={comum.botaoSecundario}
-                      href={`https://wa.me/55${soDigitos(f.telefone)}`}
-                      target="_blank"
-                      rel="noreferrer"
+                      onClick={(e) => {
+                        origemWppRef.current = e.currentTarget
+                        setWppDemo({ aberto: true, nome: f.nome })
+                      }}
                     >
                       WhatsApp
-                    </a>
+                    </button>
                   </>
                 )}
 
@@ -308,6 +333,41 @@ export default function AbaFornecedores({ funcionario }) {
             Seu cargo visualiza os telefones úteis. Alterações cadastrais exigem permissão
             para editar fornecedores.
           </span>
+        </div>
+      )}
+
+      {wppDemo.aberto && (
+        <div
+          className={styles.wppOverlay}
+          role="presentation"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) fecharModalWpp()
+          }}
+        >
+          <div
+            className={styles.wppDialog}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="wpp-demo-oficina-titulo"
+          >
+            <p className={styles.wppSelo}>Botão de demonstração</p>
+            <h3 id="wpp-demo-oficina-titulo" className={styles.wppTitulo}>
+              Esse botão conecta o seu cliente direto ao seu WhatsApp.
+            </h3>
+            {wppDemo.nome && (
+              <p className={comum.dica}>Fornecedor selecionado: {wppDemo.nome}</p>
+            )}
+            <div className={styles.wppAcoes}>
+              <button
+                ref={fecharWppRef}
+                type="button"
+                className={comum.botao}
+                onClick={fecharModalWpp}
+              >
+                Fechar
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>
