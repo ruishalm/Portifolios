@@ -2,13 +2,6 @@ import { montarLinkWhatsApp } from '../lib/whatsapp.js'
 import { IconeLosango, IconeSetaDireita, IconeWhatsApp } from './Icones.jsx'
 import styles from './Hero.module.css'
 
-const selos = [
-  { numeral: 'I', texto: 'Preços abertos no simulador' },
-  { numeral: 'II', texto: 'Painel do funcionário padrão' },
-  { numeral: 'III', texto: 'Consulta de domínio .com.br' },
-  { numeral: 'IV', texto: 'Assistente com base própria' },
-]
-
 export default function Hero() {
   const urlWhatsapp = montarLinkWhatsApp(
     'Olá, Rafa. Quero tirar uma ideia do papel e receber uma proposta.',
@@ -24,17 +17,17 @@ export default function Hero() {
         </p>
 
         <h1 id="hero-titulo" className={styles.titulo}>
-          Sites, sistemas e agentes de IA feitos para vender e durar.
+          Sites, sistemas e agentes de IA com preço aberto.
         </h1>
 
         <p className={styles.subtitulo}>
-          Sem esconder preço no privado. Escolha os recursos no simulador, consulte o seu domínio
-          .com.br na hora e leve uma estimativa realista direto para o WhatsApp.
+          Escolha abaixo o que você busca, simule a estimativa na hora e compare entrega única com
+          o plano de 12 meses com manutenção.
         </p>
 
         <div className={styles.acoes}>
-          <a href="#simulador" className={styles.btnPrimario}>
-            <span>Simular orçamento</span>
+          <a href="#buscar" className={styles.btnPrimario}>
+            <span>O que você busca</span>
             <IconeSetaDireita tamanho={18} />
           </a>
           <a
@@ -47,15 +40,6 @@ export default function Hero() {
             <span>Falar no WhatsApp</span>
           </a>
         </div>
-
-        <ul className={styles.faixa}>
-          {selos.map((item) => (
-            <li key={item.numeral} className={styles.selo}>
-              <span className={styles.numeral}>{item.numeral}</span>
-              <span>{item.texto}</span>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   )

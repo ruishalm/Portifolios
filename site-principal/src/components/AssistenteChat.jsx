@@ -15,13 +15,15 @@ const mensagemInicial = {
   id: 'boas-vindas',
   papel: 'assistente',
   texto:
-    'Olá. Tire dúvidas sobre valores estimados, painel do funcionário, domínio .com.br, agentes de IA, apps instaláveis ou manutenção mensal.',
+    'Olá, eu sou o Rui, o assistente exemplo deste portfólio. Posso tirar dúvidas sobre sites, agentes de IA, apps instaláveis, automações e valores. Você também pode ter um assistente igual treinado no seu negócio.',
   origem: 'local',
   fontes: [],
 }
 
-export default function AssistenteChat() {
-  const [aberto, setAberto] = useState(false)
+export default function AssistenteChat({ aberto: abertoControlado, onAlterarAberto }) {
+  const [abertoInterno, setAbertoInterno] = useState(false)
+  const aberto = typeof abertoControlado === 'boolean' ? abertoControlado : abertoInterno
+  const setAberto = onAlterarAberto || setAbertoInterno
   const [entrada, setEntrada] = useState('')
   const [mensagens, setMensagens] = useState([mensagemInicial])
   const [estado, setEstado] = useState('idle')
@@ -113,21 +115,21 @@ export default function AssistenteChat() {
         <section
           role="dialog"
           aria-modal="false"
-          aria-label="Assistente de dúvidas sobre serviços"
+          aria-label="Rui, assistente exemplo do portfólio"
           className={styles.painel}
         >
           <header className={styles.topo}>
             <div className={styles.topoInfo}>
-              <h2 className={styles.topoTitulo}>Assistente do portfólio</h2>
+              <h2 className={styles.topoTitulo}>Rui — Assistente exemplo</h2>
               <span className={styles.badgeOrigem}>
-                {usaIaExterna ? 'IA conectada' : 'Base oficial'}
+                {usaIaExterna ? 'IA conectada · Também à venda' : 'Base oficial · Também à venda'}
               </span>
             </div>
             <button
               type="button"
               className={styles.btnFechar}
               onClick={() => setAberto(false)}
-              aria-label="Fechar assistente"
+              aria-label="Fechar conversa com o Rui"
             >
               <IconeFechar tamanho={18} />
             </button>
@@ -146,8 +148,8 @@ export default function AssistenteChat() {
                     {msg.papel === 'usuario'
                       ? 'Você'
                       : msg.origem === 'ia'
-                        ? 'Assistente IA'
-                        : 'Base oficial'}
+                        ? 'Rui · IA'
+                        : 'Rui · Base oficial'}
                   </p>
                   <p className={styles.bolhaTexto}>{msg.texto}</p>
                 </article>
@@ -243,11 +245,11 @@ export default function AssistenteChat() {
       <button
         type="button"
         className={styles.fab}
-        onClick={() => setAberto((atual) => !atual)}
+        onClick={() => setAberto(!aberto)}
         aria-expanded={aberto}
       >
         {aberto ? <IconeFechar tamanho={18} /> : <IconeChat tamanho={18} />}
-        <span>{aberto ? 'Fechar ajuda' : 'Dúvidas sobre serviços'}</span>
+        <span>{aberto ? 'Fechar Rui' : 'Falar com o Rui'}</span>
       </button>
     </div>
   )

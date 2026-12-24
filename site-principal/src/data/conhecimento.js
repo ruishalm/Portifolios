@@ -51,10 +51,17 @@ export const baseConhecimento = [
   },
   {
     id: 'manutencao',
-    titulo: 'Manutenção mensal proporcional',
-    palavrasChave: ['manutencao', 'mensal', 'mensalidade', 'hospedagem', 'suporte', 'backup', 'percentual', '10%', 'custo fixo'],
+    titulo: 'Entrega única ou Plano 12 meses com manutenção',
+    palavrasChave: ['manutencao', 'mensal', 'mensalidade', 'hospedagem', 'suporte', 'backup', 'plano', '12 meses', 'anual', 'entrada', 'permanencia'],
     conteudo:
-      'A manutenção mensal é opcional e proporcional à complexidade do projeto: 10% do valor estimado por mês, com piso mínimo de R$ 100 mensais. Ela aparece separada do valor único de desenvolvimento e cobre hospedagem gerenciada, atualizações e acompanhamento técnico.',
+      'Todo projeto oferece duas modalidades lado a lado no simulador. Na Entrega única, você paga o valor cheio estimado uma vez, sem mensalidade. No Plano 12 meses com manutenção, a entrada é reduzida para cerca de 40% e você paga 4% ao mês durante 12 meses, com piso mínimo de R$ 60 mensais. No primeiro ano o total soma cerca de 88% do valor único, ficando mais barato que o pagamento avulso e com opção de estender a manutenção após o primeiro ano.',
+  },
+  {
+    id: 'rui',
+    titulo: 'Sobre o Rui, assistente exemplo à venda',
+    palavrasChave: ['rui', 'chatbot', 'assistente', 'exemplo', 'demo', 'bot', 'venda', 'contratar', 'igual'],
+    conteudo:
+      'Rui é o assistente exemplo deste portfólio, ancorado na base oficial de serviços e valores para não inventar informações. Ele também está à venda: qualquer negócio pode contratar um assistente no mesmo formato treinado com seus próprios produtos, preços, horários e regras de atendimento.',
   },
   {
     id: 'dominio',

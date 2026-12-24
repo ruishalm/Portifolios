@@ -20,3 +20,19 @@ export function calcularFaixa(valor) {
     maximo: arredondarDezena(valor * 1.15),
   }
 }
+
+export function calcularPlanoAnual(valorUnico) {
+  const arredondarDezena = (n) => Math.round(n / 10) * 10
+  const totalAnualAlvo = arredondarDezena(valorUnico * 0.88)
+  const mensal = Math.max(60, arredondarDezena(valorUnico * 0.04))
+  const entrada = Math.max(100, arredondarDezena(totalAnualAlvo - mensal * 12))
+  const totalAnual = entrada + mensal * 12
+  const economia = Math.max(0, valorUnico - totalAnual)
+  return {
+    entrada,
+    mensal,
+    meses: 12,
+    totalAnual,
+    economia,
+  }
+}
