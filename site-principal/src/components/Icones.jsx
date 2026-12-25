@@ -161,3 +161,11 @@ export function IconeLosango({ tamanho = 12 }) {
     </svg>
   )
 }
+
+export function IconeChevron({ tamanho = 18 }) {
+  return (
+    <svg width={tamanho} height={tamanho} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="square" aria-hidden="true">
+      <polyline points="5 9 12 16 19 9" />
+    </svg>
+  )
+}

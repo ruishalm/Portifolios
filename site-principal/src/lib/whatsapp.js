@@ -5,6 +5,12 @@ export function montarLinkWhatsApp(mensagem) {
   return `https://wa.me/${perfil.whatsappNumero}?text=${texto}`
 }
 
+export function montarLinkEmail(mensagem) {
+  const assunto = encodeURIComponent('Contato pelo site')
+  const corpo = encodeURIComponent(String(mensagem || '').trim())
+  return `mailto:${perfil.email}?subject=${assunto}&body=${corpo}`
+}
+
 export function formatarMoeda(valor) {
   return Number(valor || 0).toLocaleString('pt-BR', {
     style: 'currency',
