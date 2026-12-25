@@ -279,7 +279,7 @@ function montarRespostaLocal(pergunta, trechos, historico = []) {
   if (ehSaudacaoSimples(pergunta)) {
     return {
       texto:
-        'Olá. Pode perguntar sobre valores estimados, prazos, plano de 12 meses, cancelamento, domínio .com.br ou contar qual é o seu negócio para eu indicar o melhor formato.',
+        'Oi. Me conta qual é o seu negócio que eu te indico o formato certo, ou pergunta de valor, prazo e manutenção que eu respondo sem inventar.',
       origem: 'local',
       fontes: [],
       sugestoes: filtrarSugestoesContextuais(
@@ -304,7 +304,8 @@ function montarRespostaLocal(pergunta, trechos, historico = []) {
 
   if (trechos.length === 0) {
     return {
-      texto: `Não encontrei uma resposta exata na base oficial para essa dúvida. Você pode reformular a pergunta ou falar direto com Rafa Munhoz no WhatsApp ${perfil.whatsappExibicao} para alinhar o escopo.`,
+      texto:
+        'Isso vou ter que confirmar com o Rafa antes de te informar. Se quiser, te levo pro WhatsApp dele com isso já escrito, é só tocar no botão aqui embaixo.',
       origem: 'local',
       fontes: [],
       sugestoes: [],

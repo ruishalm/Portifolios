@@ -140,7 +140,7 @@ export const baseConhecimento = [
       'Posso ver os sites-modelo no ar?',
     ],
     conteudo:
-      'Para autônomos e prestadores locais que só precisam aparecer bem e levar clientes ao WhatsApp, a Página Única a partir de R$ 1.000 resolve rápido. Para clínicas, consultórios e escritórios com várias especialidades, o Site Completo de R$ 1.800 organiza tudo em páginas separadas. Para comércios que trocam fotos, produtos ou equipe com frequência, o Site Gerenciável de R$ 2.800 traz o Painel do Funcionário. Operações com clientes logados usam o Sistema com Login de R$ 4.500. Para vender pelo celular sem taxa de plataforma, o Catálogo para WhatsApp funciona muito bem. Para responder dúvidas o dia inteiro sem inventar preços, o ideal é um Agente de IA com base própria.',
+      'Para autônomos e prestadores locais que só precisam aparecer bem e levar clientes ao WhatsApp, a Página Única a partir de R$ 1.000 resolve rápido. Para clínicas, consultórios e escritórios com várias especialidades, o Site Completo a partir de R$ 1.800 organiza tudo em páginas separadas. Para comércios que trocam fotos, produtos ou equipe com frequência, o Site Gerenciável a partir de R$ 2.800 traz o Painel do Funcionário. Operações com clientes logados usam o Sistema com Login a partir de R$ 4.500. Todo valor é referência e o final depende do escopo: manicure e mercado não pagam igual pelo mesmo produto. Para vender pelo celular sem taxa de plataforma, o Catálogo para WhatsApp funciona muito bem. Para responder dúvidas o dia inteiro sem inventar preços, o ideal é um Agente de IA com base própria.',
   },
   {
     id: 'prazos',
@@ -161,7 +161,7 @@ export const baseConhecimento = [
       'Como registro um domínio .com.br?',
     ],
     conteudo:
-      'Os prazos de referência são de cerca de 5 a 7 dias úteis para Página Única, 10 a 15 dias úteis para Site Completo e 15 a 30 dias úteis para Site Gerenciável, Sistema com Login ou Agente de IA operacional. O prazo exato é combinado na conversa inicial conforme o tamanho do projeto e o envio dos materiais do cliente.',
+      'Os prazos são sempre faixa com condição, nunca data fechada: em geral 5 a 7 dias úteis para Página Única, 10 a 15 dias úteis para Site Completo e 15 a 30 dias úteis para Site Gerenciável, Sistema com Login ou Agente de IA operacional, contando do envio dos materiais e conforme o tamanho do projeto. O prazo do seu caso é combinado na conversa inicial.',
   },
   {
     id: 'negociacao',
@@ -184,7 +184,7 @@ export const baseConhecimento = [
       'Qual o prazo de entrega?',
     ],
     conteudo:
-      'Todos os valores ficam abertos na tabela de preços da página inicial para você saber o ponto de partida sem precisar chamar no privado só para perguntar preço. O valor mostrado é uma estimativa negociável ajustada ao porte do negócio e ao escopo real, podendo ficar menor ou maior após a conversa direta.',
+      'Todos os valores ficam abertos na tabela de preços da página inicial, sempre como a partir de: é valor de referência, não preço tabelado, e o final depende do escopo do negócio. Manicure e mercado não pagam igual pelo mesmo produto. Desconto e valor fechado só o Rafa confirma na conversa direta.',
   },
   {
     id: 'manutencao',
