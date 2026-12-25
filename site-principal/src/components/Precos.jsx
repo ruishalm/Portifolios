@@ -106,7 +106,7 @@ export default function Precos() {
                     className={styles.tabelaWrap}
                     tabIndex={0}
                     role="region"
-                    aria-label={`Tabela de preços de ${frente.titulo}. No celular, role para o lado para ver tudo.`}
+                    aria-label={`Tabela de preços de ${frente.titulo}`}
                   >
                     <table className={styles.tabela}>
                       <thead>
@@ -131,16 +131,16 @@ export default function Precos() {
                                   <span className={styles.formatoNome}>{preset.nome}</span>
                                   <span className={styles.formatoResumo}>{preset.resumo}</span>
                                 </th>
-                                <td className={styles.valor}>
+                                <td className={styles.valor} data-rotulo="Entrega única">
                                   <span className={styles.aPartirDe}>a partir de</span>
                                   {formatarMoeda(valor)}
                                 </td>
-                                <td>
+                                <td data-rotulo="Manutenção inclusa">
                                   <span className={styles.formatoResumo}>
                                     {preset.manutencaoInclusa}
                                   </span>
                                 </td>
-                                <td>
+                                <td className={styles.acao}>
                                   <button
                                     type="button"
                                     className={styles.btn}
