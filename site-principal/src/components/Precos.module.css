@@ -34,19 +34,67 @@
 }
 
 .bloco {
-  margin-bottom: 1.75rem;
+  margin-bottom: 1rem;
 }
 
 .frenteTitulo {
-  margin: 0 0 0.6rem;
+  margin: 0;
+}
+
+.acordeaoBtn {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.8rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--border-strong);
+  box-shadow: var(--shadow-brutal);
+  cursor: pointer;
   font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
+  text-align: left;
+}
+
+.acordeaoBtn:hover {
+  background: var(--bg);
+}
+
+.chevron,
+.chevronAberto {
+  display: inline-flex;
+  flex: none;
+  transition: transform 0.25s ease;
+}
+
+.chevronAberto {
+  transform: rotate(180deg);
+}
+
+.painel,
+.painelAberto {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+
+.painelAberto {
+  grid-template-rows: 1fr;
+}
+
+.painelInterno {
+  overflow: hidden;
+  min-height: 0;
 }
 
 .tabelaWrap {
+  margin-top: 0.75rem;
   overflow-x: auto;
   border: 2px solid var(--border-strong);
   background: var(--surface);
@@ -104,16 +152,26 @@
   white-space: nowrap;
 }
 
+.aPartirDe {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
 .btn {
   min-height: 44px;
   padding: 0.5rem 0.9rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.45rem;
   background: var(--bg);
   color: var(--text);
   border: 2px solid var(--border-strong);
-  text-decoration: none;
+  cursor: pointer;
   font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 600;
@@ -127,7 +185,7 @@
 }
 
 .nota {
-  margin: 0;
+  margin: 1.25rem 0 0;
   max-width: 62ch;
   color: var(--text-muted);
 }
