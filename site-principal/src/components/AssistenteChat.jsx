@@ -14,7 +14,7 @@ const mensagemInicial = {
   id: 'boas-vindas',
   papel: 'assistente',
   texto:
-    'Sou o Rui, assistente virtual deste site. Não sou o Rafael Munhoz: respondo dúvidas sobre soluções, valores e prazos com a base oficial dele. Você pode contratar um igual para o seu negócio.',
+    'Sou o Rui, assistente virtual deste site. Não sou o Rafael Munhoz: respondo com a base oficial dele, sem inventar preço nem prazo. Me conta: qual é o seu negócio e onde ele trava hoje?',
   origem: 'local',
   fontes: [],
 }
@@ -30,6 +30,13 @@ export default function AssistenteChat({ aberto: abertoControlado, onAlterarAber
 
   const inputRef = useRef(null)
   const fimRef = useRef(null)
+  const fabRef = useRef(null)
+
+  // Fechar devolve o foco pro botao que abriu, nao cai no body.
+  function fechar() {
+    setAberto(false)
+    requestAnimationFrame(() => fabRef.current?.focus())
+  }
 
   useEffect(() => {
     if (aberto && inputRef.current) {
@@ -41,7 +48,7 @@ export default function AssistenteChat({ aberto: abertoControlado, onAlterarAber
     if (!aberto) return
     function aoTeclar(evento) {
       if (evento.key === 'Escape') {
-        setAberto(false)
+        fechar()
       }
     }
     window.addEventListener('keydown', aoTeclar)
@@ -50,7 +57,8 @@ export default function AssistenteChat({ aberto: abertoControlado, onAlterarAber
 
   useEffect(() => {
     if (aberto && fimRef.current) {
-      fimRef.current.scrollIntoView({ behavior: 'smooth', block: 'end' })
+      const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      fimRef.current.scrollIntoView({ behavior: menosMovimento ? 'auto' : 'smooth', block: 'end' })
     }
   }, [aberto, estado, mensagens.length])
 
@@ -104,14 +112,20 @@ export default function AssistenteChat({ aberto: abertoControlado, onAlterarAber
   }
 
   const usaIaExterna = iaExternaConfigurada()
-  const urlWhatsapp = montarLinkWhatsApp(
-    'Olá, Rafa. Usei o assistente do site e quero conversar melhor sobre o meu projeto.',
-  )
+  // WhatsApp com o contexto da conversa, nao mensagem generica.
+  const perguntasFeitas = mensagens.filter((m) => m.papel === 'usuario').slice(-3)
+  const mensagemZap = perguntasFeitas.length
+    ? `Olá, Rafa. Conversei com o Rui no seu site. Perguntei: ${perguntasFeitas
+        .map((m) => `"${m.texto}"`)
+        .join('; ')}. Quero continuar daí.`
+    : 'Olá, Rafa. Usei o assistente do site e quero conversar melhor sobre o meu projeto.'
+  const urlWhatsapp = montarLinkWhatsApp(mensagemZap)
 
   return (
     <div className={styles.wrap}>
       {aberto && (
         <section
+          id="painel-rui"
           role="dialog"
           aria-modal="false"
           aria-label="Rui, assistente virtual do site"
@@ -127,7 +141,7 @@ export default function AssistenteChat({ aberto: abertoControlado, onAlterarAber
             <button
               type="button"
               className={styles.btnFechar}
-              onClick={() => setAberto(false)}
+              onClick={fechar}
               aria-label="Fechar conversa com o Rui"
             >
               <IconeFechar tamanho={18} />
@@ -135,7 +149,7 @@ export default function AssistenteChat({ aberto: abertoControlado, onAlterarAber
           </header>
 
           <div className={styles.corpo}>
-            <div className={styles.mensagens}>
+            <div className={styles.mensagens} role="log" aria-live="polite" aria-label="Conversa com o Rui">
               {mensagens.map((msg) => (
                 <article
                   key={msg.id}
@@ -155,7 +169,8 @@ export default function AssistenteChat({ aberto: abertoControlado, onAlterarAber
               ))}
 
               {estado === 'loading' && (
-                <div className={styles.skeletonWrap} role="status" aria-label="Carregando resposta">
+                <div className={styles.skeletonWrap} role="status">
+                  <span className={styles.srOnly}>Rui está respondendo</span>
                   <span className={styles.skeletonLinha} />
                   <span className={styles.skeletonLinhaCurta} />
                 </div>
@@ -223,6 +238,7 @@ export default function AssistenteChat({ aberto: abertoControlado, onAlterarAber
             >
               <IconeWhatsApp tamanho={15} />
               <span>Levar dúvida para o WhatsApp</span>
+              <span className={styles.srOnly}>(abre em nova aba)</span>
             </a>
           </div>
         </section>
@@ -230,9 +246,11 @@ export default function AssistenteChat({ aberto: abertoControlado, onAlterarAber
 
       <button
         type="button"
+        ref={fabRef}
         className={styles.fab}
-        onClick={() => setAberto(!aberto)}
+        onClick={() => (aberto ? fechar() : setAberto(true))}
         aria-expanded={aberto}
+        aria-controls="painel-rui"
       >
         {aberto ? <IconeFechar tamanho={18} /> : <IconeChat tamanho={18} />}
         <span>{aberto ? 'Fechar Rui' : 'Falar com o Rui'}</span>

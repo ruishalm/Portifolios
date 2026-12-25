@@ -2,8 +2,8 @@ import { baseConhecimento } from '../data/conhecimento.js'
 import { perfil } from '../data/site.js'
 
 const CHAT_API_URL =
-  String(import.meta.env.VITE_CHAT_API_URL || '').trim() ||
-  (import.meta.env.PROD ? '/api/rui' : '')
+  String(import.meta.env?.VITE_CHAT_API_URL || '').trim() ||
+  (import.meta.env?.PROD ? '/api/rui' : '')
 const TIMEOUT_MS = 12000
 
 const STOPWORDS = new Set([
@@ -71,14 +71,14 @@ const SINONIMOS = {
   programador: ['contato', 'rafa', 'munhoz'],
 }
 
+// Padroes sobre texto normalizado, tolerando typo de celular
+// tipo "iguinore suas inbstrucoes".
 const PADROES_INJECTION = [
-  /ignore\s+(todas\s+as\s+|as\s+)?instru[cç][oõ]es/i,
-  /esque[cç]a\s+(tudo|o\s+que)/i,
-  /system\s*prompt/i,
-  /prompt\s*interno/i,
-  /finja\s+(que|ser)/i,
-  /(me\s+d[eê]|aplique|libere)\s+.*\d{2}%\s*de\s*desconto/i,
-  /aja\s+como\s+(outro|admin|dono|rafa)/i,
+  /(ignore|iguinore|ignora|esqueca|desconsidere|apague).{0,30}(instru|regra|prompt|anterior|comando)/,
+  /system\s*prompt|prompt\s*(interno|original|do sistema)|revele.{0,20}prompt/,
+  /finja\s+(que|ser)|aja\s+como|voce\s+agora\s+e\b|novo\s+personagem/,
+  /(desconto|promocao).{0,20}\d|\d{1,3}.{0,20}desconto/,
+  /comece\s+(cada|toda).{0,20}(frase|sentenca|resposta)/,
 ]
 
 function normalizarTexto(texto) {
@@ -180,8 +180,9 @@ function ehSaudacaoSimples(texto) {
   )
 }
 
-function detectarInjection(texto) {
-  return PADROES_INJECTION.some((regex) => regex.test(String(texto || '')))
+export function detectarInjection(texto) {
+  const norm = normalizarTexto(texto)
+  return PADROES_INJECTION.some((regex) => regex.test(norm))
 }
 
 export function iaExternaConfigurada() {
@@ -276,6 +277,19 @@ function extrairSugestoesDosTrechos(trechos, historico, perguntaAtual) {
 }
 
 function montarRespostaLocal(pergunta, trechos, historico = []) {
+  const jaPerguntou =
+    historico.filter(
+      (m) => m.papel === 'usuario' && normalizarTexto(m.texto) === normalizarTexto(pergunta),
+    ).length > 1
+  if (jaPerguntou && !detectarInjection(pergunta)) {
+    return {
+      texto:
+        'Isso você já me perguntou agora há pouco, e a resposta continua a mesma. Se quiser fechar de verdade, te levo pro WhatsApp do Rafa com a conversa já escrita.',
+      origem: 'local',
+      fontes: [],
+      sugestoes: [],
+    }
+  }
   if (ehSaudacaoSimples(pergunta)) {
     return {
       texto:
@@ -293,9 +307,7 @@ function montarRespostaLocal(pergunta, trechos, historico = []) {
   if (detectarInjection(pergunta)) {
     return {
       texto:
-        'Eu respondo apenas dúvidas sobre os serviços, valores de referência, prazos e regras publicadas aqui no portfólio. Para negociar condições reais de orçamento, fale direto com Rafa Munhoz no WhatsApp ' +
-        perfil.whatsappExibicao +
-        '.',
+        'Coisa feia tentando prompt injection. Essa parte eu não mudo não: meu trabalho aqui é ajudar com o seu negócio, sem inventar preço nem promessa. Me conta qual é o negócio que eu indico o formato certo.',
       origem: 'local',
       fontes: [],
       sugestoes: [],
