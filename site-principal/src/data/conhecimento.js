@@ -423,7 +423,7 @@ export const baseConhecimento = [
   },
   {
     id: 'pwa-vs-loja',
-    titulo: 'Apps PWA de navegador sem taxa de loja',
+    titulo: 'Aplicativo no celular sem taxa de loja',
     palavrasChave: [
       'pwa',
       'pwe',
@@ -441,11 +441,11 @@ export const baseConhecimento = [
       'kinklink',
     ],
     proximasPerguntas: [
-      'Quanto custa um app PWA?',
+      'Quanto custa um aplicativo no celular?',
       'Posso ver os projetos publicados?',
     ],
     conteudo:
-      'Apps PWA são aplicativos de navegador instalados direto na tela inicial do Android e iPhone, sem Play Store, sem App Store e sem taxa anual. Exemplos reais no ar: KinkLink e Guia Bula.',
+      'Aplicativos no celular são instalados direto na tela inicial do Android e iPhone, sem Play Store, sem App Store e sem taxa anual. Exemplos reais no ar: KinkLink e Guia Bula.',
   },
   {
     id: 'projetos-publicados',

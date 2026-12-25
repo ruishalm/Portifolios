@@ -289,8 +289,8 @@ export const frentes = [
   },
   {
     id: 'pwa',
-    titulo: 'Apps PWA',
-    resumo: 'App de navegador instalável no celular, sem loja.',
+    titulo: 'Aplicativo no celular',
+    resumo: 'Instalável direto na tela inicial, sem loja de aplicativos.',
     baseValor: 2200,
     presets: [
       {
@@ -487,8 +487,8 @@ export const projetosPublicados = [
     categoria: 'Agentes de IA',
     status: 'Publicado',
     url: 'https://guiabula.web.app',
-    resumo: 'Assistente e PWA com busca híbrida em mais de 72 mil apresentações da ANVISA.',
-    destaques: ['Base ANVISA', 'Busca híbrida', 'PWA offline'],
+    resumo: 'Assistente instalável no celular, com busca híbrida em mais de 72 mil apresentações da ANVISA.',
+    destaques: ['Base ANVISA', 'Busca híbrida', 'Funciona offline'],
   },
   {
     id: 'lore-weavery',
@@ -511,10 +511,10 @@ export const projetosPublicados = [
   {
     id: 'kinklink',
     nome: 'KinkLink',
-    categoria: 'Apps PWA',
+    categoria: 'Aplicativo no celular',
     status: 'Publicado',
     url: 'https://kinklink-a4607.web.app',
-    resumo: 'App PWA de cartas com match mútuo privado em tempo real.',
+    resumo: 'Aplicativo de celular de cartas com match mútuo privado em tempo real.',
     destaques: ['App de navegador', 'Tempo real'],
   },
 ]

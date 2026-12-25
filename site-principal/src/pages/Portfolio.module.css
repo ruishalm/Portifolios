@@ -12,7 +12,7 @@
 .secao {
   padding: 2rem 1rem 2.5rem;
   border-bottom: 4px double var(--border-strong);
-  background: var(--bg);
+  background: var(--surface-alt);
 }
 
 .container {
@@ -131,6 +131,53 @@
   font-size: 0.78rem;
   color: var(--text-muted);
   text-transform: uppercase;
+}
+
+.cardNumero {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent-ink);
+}
+
+.tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tagBalao {
+  padding: 0.18rem 0.65rem;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.tagAdulto {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.fechamento {
+  padding: 2rem 1rem 2.5rem;
+  background: var(--bg);
+}
+
+.fechamentoTexto {
+  margin: 0 0 0.75rem;
+  max-width: 60ch;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
 }
 
 .cardTitulo {
