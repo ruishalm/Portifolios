@@ -17,10 +17,6 @@ const mensagemInicial = {
     'Sou o Rui, assistente virtual deste site. Não sou o Rafael Munhoz: respondo dúvidas sobre soluções, valores e prazos com a base oficial dele. Você pode contratar um igual para o seu negócio.',
   origem: 'local',
   fontes: [],
-  sugestoes: [
-    'Quero ajuda para escolher o formato',
-    'Quais serviços você oferece?',
-  ],
 }
 
 export default function AssistenteChat({ aberto: abertoControlado, onAlterarAberto }) {
@@ -90,7 +86,6 @@ export default function AssistenteChat({ aberto: abertoControlado, onAlterarAber
           texto: resposta.texto,
           origem: resposta.origem,
           fontes: resposta.fontes,
-          sugestoes: Array.isArray(resposta.sugestoes) ? resposta.sugestoes : [],
         },
       ])
       setEstado('success')
@@ -109,15 +104,6 @@ export default function AssistenteChat({ aberto: abertoControlado, onAlterarAber
   }
 
   const usaIaExterna = iaExternaConfigurada()
-  const ultimaMensagem = mensagens[mensagens.length - 1]
-  const sugestoesAtuais =
-    estado !== 'loading' &&
-    estado !== 'error' &&
-    ultimaMensagem &&
-    ultimaMensagem.papel === 'assistente' &&
-    Array.isArray(ultimaMensagem.sugestoes)
-      ? ultimaMensagem.sugestoes
-      : []
   const urlWhatsapp = montarLinkWhatsApp(
     'Olá, Rafa. Usei o assistente do site e quero conversar melhor sobre o meu projeto.',
   )
@@ -202,20 +188,6 @@ export default function AssistenteChat({ aberto: abertoControlado, onAlterarAber
               <div ref={fimRef} />
             </div>
 
-            {sugestoesAtuais.length > 0 && (
-              <div className={styles.sugestoes} aria-label="Continuação sugerida">
-                {sugestoesAtuais.map((pergunta) => (
-                  <button
-                    key={pergunta}
-                    type="button"
-                    className={styles.sugestaoBtn}
-                    onClick={() => enviarPergunta(pergunta, false)}
-                  >
-                    {pergunta}
-                  </button>
-                ))}
-              </div>
-            )}
           </div>
 
           <div className={styles.rodape}>
