@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -28,10 +28,15 @@
     />
     <script>
       (function () {
+        // Claro e o padrao da primeira visita. So a escolha explicita no
+        // toggle (rm-theme-escolha) muda isso. A chave antiga rm-theme era
+        // gravada automaticamente a partir do sistema, sem escolha do
+        // visitante, entao ela e descartada em vez de forcar o escuro.
         try {
-          var saved = localStorage.getItem('rm-theme');
-          var theme = saved === 'light' || saved === 'dark' ? saved : 'light';
-          document.documentElement.dataset.theme = theme;
+          var escolha = localStorage.getItem('rm-theme-escolha');
+          localStorage.removeItem('rm-theme');
+          document.documentElement.dataset.theme =
+            escolha === 'light' || escolha === 'dark' ? escolha : 'light';
         } catch (e) {
           document.documentElement.dataset.theme = 'light';
         }

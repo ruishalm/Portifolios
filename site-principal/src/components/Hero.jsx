@@ -1,5 +1,5 @@
 import { montarLinkWhatsApp } from '../lib/whatsapp.js'
-import { IconeLosango, IconeSetaDireita, IconeWhatsApp } from './Icones.jsx'
+import { IconeLosango, IconeWhatsApp } from './Icones.jsx'
 import styles from './Hero.module.css'
 
 export default function Hero() {
@@ -26,15 +26,11 @@ export default function Hero() {
         </p>
 
         <div className={styles.acoes}>
-          <a href="#problemas" className={styles.btnPrimario}>
-            <span>Ver os problemas</span>
-            <IconeSetaDireita tamanho={18} />
-          </a>
           <a
             href={urlWhatsapp}
             target="_blank"
             rel="noreferrer"
-            className={styles.btnSecundario}
+            className={styles.btnPrimario}
           >
             <IconeWhatsApp tamanho={18} />
             <span>Falar no WhatsApp</span>
