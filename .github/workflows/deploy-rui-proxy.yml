@@ -1,0 +1,42 @@
+name: Deploy Rui Chat Proxy
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'services/rui-chat-proxy/**'
+      - '.github/workflows/deploy-rui-proxy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy_cloud_run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud via OIDC
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: 'projects/922087188883/locations/global/workloadIdentityPools/github-pool/providers/github-provider'
+          service_account: 'firebase-adminsdk-fbsvc@rafamunhozdev.iam.gserviceaccount.com'
+
+      - name: Setup gcloud CLI
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Deploy rui-chat-proxy to Cloud Run
+        run: |
+          gcloud run deploy rui-chat-proxy \
+            --source services/rui-chat-proxy \
+            --project rafamunhozdev \
+            --region us-central1 \
+            --allow-unauthenticated \
+            --service-account firebase-adminsdk-fbsvc@rafamunhozdev.iam.gserviceaccount.com \
+            --set-secrets GROQ_API_KEY=groq-api-key:latest \
+            --memory 256Mi \
+            --quiet
