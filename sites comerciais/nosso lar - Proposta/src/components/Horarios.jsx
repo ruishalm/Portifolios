@@ -11,7 +11,11 @@ export default function Horarios() {
     <section id="horarios" className={styles.secao} aria-labelledby="horarios-titulo">
       <div className={styles.caixa}>
         <p className={styles.script}>Nosso lar móveis e modulados</p>
-        <h2 id="horarios-titulo" className={styles.titulo}>funciona <span>horário de</span> mento</h2>
+        <h2 id="horarios-titulo" className={styles.titulo} aria-label="Horário de funcionamento">
+          <span aria-hidden="true">funciona</span>
+          <span aria-hidden="true" className={styles.faixa}>horário de</span>
+          <span aria-hidden="true">mento</span>
+        </h2>
         <p className={aberto ? styles.aberto : styles.fechado} role="status">
           {aberto ? 'Aberto agora' : 'Fechado agora'}</p>
         <dl>
