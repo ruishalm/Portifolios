@@ -6,14 +6,14 @@ export const SITE_INFO = {
   descricao:
     'Pães de fermentação natural, folhados de manteiga e quitandas assadas em pequenas levas com farinha de moinho.',
   endereco: {
-    logradouro: 'Rua das Amoreiras, 418',
-    bairro: 'Vila Madalena',
+    logradouro: 'Rua Fictícia, 000',
+    bairro: 'Vila Inventada',
     cidade: 'São Paulo',
     estado: 'SP',
-    cep: '05442-000',
+    cep: '00000-000',
   },
-  telefone: '(11) 3042-7718',
-  telefoneHref: 'tel:+551130427718',
+  telefone: '(00) 1234-5678',
+  telefoneHref: 'tel:+550012345678',
   horarios: [
     { dias: 'Terça a sexta', horario: '07h00 às 19h30' },
     { dias: 'Sábado', horario: '07h30 às 18h00' },
