@@ -21,8 +21,7 @@ export default function Hero() {
         </h1>
 
         <p className={styles.subtitulo}>
-          Analiso o negócio, indico o produto certo e mostro o preço aberto antes da conversa.
-          Site, sistema, atendente virtual ou automação: o formato vem depois do problema.
+          Analiso seu negócio e indico o formato certo. Preço aberto antes da conversa.
         </p>
 
         <div className={styles.acoes}>

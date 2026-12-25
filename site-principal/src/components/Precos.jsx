@@ -73,8 +73,8 @@ export default function Precos() {
           Quanto custa, sem chamar no privado
         </h2>
         <p className={styles.descricao}>
-          Valor de referência, o final depende do escopo do seu negócio. Manutenção específica de
-          cada formato já inclusa no valor único pelo prazo indicado. Mensal só opcional depois.
+          Valor de referência. O final depende do escopo. Manutenção inclusa pelo prazo
+          indicado.
         </p>
 
         {frentes.map((frente) => {
@@ -163,8 +163,7 @@ export default function Precos() {
         })}
 
         <p className={styles.nota}>
-          Não achou seu caso? Sob medida existe em todas as frentes. Chama e eu indico o formato
-          pelo problema, não pelo catálogo.
+          Não achou seu caso? Chama que eu indico pelo problema.
         </p>
       </div>
 

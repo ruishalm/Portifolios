@@ -19,8 +19,7 @@ export default function Problemas({ onAbrirChat }) {
             Qual problema é o seu?
           </h2>
           <p className={styles.descricao}>
-            Eu analiso o negócio antes de indicar formato. Produto certo é consequência, não ponto
-            de partida.
+            Produto certo é consequência do problema.
           </p>
         </Revelar>
 
