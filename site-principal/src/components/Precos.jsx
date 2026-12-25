@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { frentes } from '../data/site.js'
-import { calcularPlanoAnual, formatarMoeda } from '../lib/whatsapp.js'
+import { formatarMoeda } from '../lib/whatsapp.js'
 import { IconeChevron, IconeWhatsApp } from './Icones.jsx'
 import ModalContato from './ModalContato.jsx'
 import styles from './Precos.module.css'
@@ -58,8 +58,8 @@ export default function Precos() {
           Quanto custa, sem chamar no privado
         </h2>
         <p className={styles.descricao}>
-          Valor de referência, o final depende do escopo do seu negócio. Entrega única paga uma
-          vez. Plano de 12 meses tem entrada menor e manutenção inclusa.
+          Valor de referência, o final depende do escopo do seu negócio. Manutenção específica de
+          cada formato já inclusa no valor único pelo prazo indicado. Mensal só opcional depois.
         </p>
 
         {frentes.map((frente) => {
@@ -95,7 +95,7 @@ export default function Precos() {
                         <tr>
                           <th scope="col">Formato</th>
                           <th scope="col">Entrega única</th>
-                          <th scope="col">Plano 12 meses</th>
+                          <th scope="col">Manutenção inclusa</th>
                           <th scope="col">
                             <span className={styles.srOnly}>Conversar</span>
                           </th>
@@ -106,7 +106,6 @@ export default function Precos() {
                           .filter((preset) => Array.isArray(preset.modulos))
                           .map((preset) => {
                             const valor = valorDoPreset(frente, preset)
-                            const plano = calcularPlanoAnual(valor)
                             const mensagem = `Olá, Rafa. Vi o formato ${preset.nome} (${frente.titulo}) a partir de ${formatarMoeda(valor)} e quero conversar sobre o escopo do meu negócio.`
                             return (
                               <tr key={preset.id}>
@@ -118,10 +117,10 @@ export default function Precos() {
                                   <span className={styles.aPartirDe}>a partir de</span>
                                   {formatarMoeda(valor)}
                                 </td>
-                                <td className={styles.valor}>
-                                  <span className={styles.aPartirDe}>a partir de</span>
-                                  {formatarMoeda(plano.entrada)} + 12x{' '}
-                                  {formatarMoeda(plano.mensal)}
+                                <td>
+                                  <span className={styles.formatoResumo}>
+                                    {preset.manutencaoInclusa}
+                                  </span>
                                 </td>
                                 <td>
                                   <button

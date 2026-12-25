@@ -293,7 +293,7 @@ export default function AbaFornecedores({ funcionario }) {
                 required
                 value={form.telefone}
                 onChange={(e) => setForm({ ...form, telefone: e.target.value })}
-                placeholder="(11) 90000-0000"
+                placeholder="(00) 91234-5678"
               />
             </label>
 

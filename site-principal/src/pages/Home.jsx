@@ -20,7 +20,7 @@ export default function Home({ tema, onAlternarTema }) {
 
       <main id="conteudo" className={styles.main}>
         <Hero />
-        <Problemas />
+        <Problemas onAbrirChat={() => setChatAberto(true)} />
         <ExemploModelo />
         <Precos />
         <SobreContato />

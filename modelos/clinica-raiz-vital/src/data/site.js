@@ -201,7 +201,7 @@ export const equipeClinica = [
     iniciais: 'CF',
     nome: 'Dra. Camila Ferraz',
     area: 'Clínica Geral',
-    registro: 'CRM-SP 184320',
+    registro: 'CRM-UF 000000',
     formacao: 'Medicina Preventiva e Saúde da Família',
     bio: 'Atua na coordenação do cuidado contínuo, unindo prevenção baseada em evidências com explicações claras sobre cada exame e conduta.',
     destaques: ['Check-up personalizado', 'Revisão clínica integrada', 'Envelhecimento ativo'],

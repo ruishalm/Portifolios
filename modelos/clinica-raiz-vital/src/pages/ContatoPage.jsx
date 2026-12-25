@@ -272,7 +272,7 @@ export function ContatoPage() {
                       onChange={(event) => atualizarCampo('telefone', event.target.value)}
                       aria-invalid={Boolean(errosCampos.telefone)}
                       aria-describedby={errosCampos.telefone ? telErroId : undefined}
-                      placeholder="Ex.: 15 99123-4567"
+                      placeholder="Ex.: 00 91234-5678"
                       className={`${styles.input} ${errosCampos.telefone ? styles.inputInvalid : ''}`.trim()}
                     />
                     {errosCampos.telefone ? (

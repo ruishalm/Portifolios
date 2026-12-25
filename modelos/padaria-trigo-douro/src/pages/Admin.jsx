@@ -1186,7 +1186,7 @@ export function Admin({ theme, onToggleTheme, onOpenAbout }) {
                               className={styles.input}
                               value={fornTelefone}
                               onChange={(e) => setFornTelefone(e.target.value)}
-                              placeholder="(11) 3000-0000"
+                              placeholder="(00) 1234-5678"
                               required
                             />
                           </div>
