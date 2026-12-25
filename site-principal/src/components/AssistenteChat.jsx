@@ -14,7 +14,7 @@ const mensagemInicial = {
   id: 'boas-vindas',
   papel: 'assistente',
   texto:
-    'Sou o Rui, assistente exemplo deste portfólio. Tire dúvidas sobre serviços, valores e prazos. Você pode contratar um igual para o seu negócio.',
+    'Sou o Rui, assistente virtual deste site. Não sou o Rafael Munhoz: respondo dúvidas sobre soluções, valores e prazos com a base oficial dele. Você pode contratar um igual para o seu negócio.',
   origem: 'local',
   fontes: [],
   sugestoes: [
@@ -128,14 +128,14 @@ export default function AssistenteChat({ aberto: abertoControlado, onAlterarAber
         <section
           role="dialog"
           aria-modal="false"
-          aria-label="Rui, assistente exemplo do portfólio"
+          aria-label="Rui, assistente virtual do site"
           className={styles.painel}
         >
           <header className={styles.topo}>
             <div className={styles.topoInfo}>
-              <h2 className={styles.topoTitulo}>Rui — Assistente exemplo</h2>
+              <h2 className={styles.topoTitulo}>Rui — Assistente virtual</h2>
               <span className={styles.badgeOrigem}>
-                {usaIaExterna ? 'IA conectada · Também à venda' : 'Base oficial · Também à venda'}
+                {usaIaExterna ? 'Assistente virtual · IA conectada' : 'Assistente virtual · Base oficial'}
               </span>
             </div>
             <button

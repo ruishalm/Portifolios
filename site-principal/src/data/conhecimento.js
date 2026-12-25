@@ -184,7 +184,7 @@ export const baseConhecimento = [
       'Qual o prazo de entrega?',
     ],
     conteudo:
-      'Todos os valores ficam abertos no simulador para você saber o ponto de partida sem precisar chamar no privado só para perguntar preço. O valor mostrado é uma estimativa negociável ajustada ao porte do negócio e ao escopo real, podendo ficar menor ou maior após a conversa direta.',
+      'Todos os valores ficam abertos na tabela de preços da página inicial para você saber o ponto de partida sem precisar chamar no privado só para perguntar preço. O valor mostrado é uma estimativa negociável ajustada ao porte do negócio e ao escopo real, podendo ficar menor ou maior após a conversa direta.',
   },
   {
     id: 'manutencao',
@@ -208,7 +208,7 @@ export const baseConhecimento = [
       'Como funciona o domínio .com.br?',
     ],
     conteudo:
-      'Todo projeto oferece duas modalidades no simulador. Na Entrega única, você paga o valor cheio estimado uma vez, sem mensalidade. No Plano 12 meses com manutenção, a entrada cai para cerca de 40% e você paga 4% ao mês durante 12 meses, com piso mínimo de R$ 60 mensais. Na Página Única de R$ 1.000, fica R$ 160 de entrada mais 12x de R$ 60, somando R$ 880 no primeiro ano. O total anual é menor que o valor à vista pela permanência de 12 meses. Regra de saída: antes de completar 12 meses é necessário pagar a diferença até o valor à vista para encerrar e levar todos os dados; somente após os 12 meses o cancelamento da mensalidade é livre sem diferença adicional, levando todos os dados e arquivos.',
+      'Todo projeto oferece duas modalidades na tabela de preços. Na Entrega única, você paga o valor cheio estimado uma vez, sem mensalidade. No Plano 12 meses com manutenção, a entrada cai para cerca de 40% e você paga 4% ao mês durante 12 meses, com piso mínimo de R$ 60 mensais. Na Página Única de R$ 1.000, fica R$ 160 de entrada mais 12x de R$ 60, somando R$ 880 no primeiro ano. O total anual é menor que o valor à vista pela permanência de 12 meses. Regra de saída: antes de completar 12 meses é necessário pagar a diferença até o valor à vista para encerrar e levar todos os dados; somente após os 12 meses o cancelamento da mensalidade é livre sem diferença adicional, levando todos os dados e arquivos.',
   },
   {
     id: 'cancelamento',
@@ -311,7 +311,7 @@ export const baseConhecimento = [
       'Como funciona o plano de 12 meses?',
     ],
     conteudo:
-      'Existem 4 sites-modelo reais e navegáveis com identidades visuais próprias na vitrine do portfólio: Barbearia Corte Firme no Nível I Página Única em /modelo-barbearia/, Clínica Raiz Vital no Nível II Site Completo em /modelo-clinica/, Padaria Trigo DOuro no Nível III Site Gerenciável com Painel do Funcionário em /modelo-padaria-admin/, e Oficina Ponto Certo no Nível IV Sistema com Área do Cliente em /modelo-oficina-sistema/. Cada modelo traz explicações e defesas de segurança dentro da própria página.',
+      'Existem 4 sites-modelo reais e navegáveis com identidades visuais próprias na página de portfólio e nos exemplos: Barbearia Corte Firme no Nível I Página Única em /modelo-barbearia/, Clínica Raiz Vital no Nível II Site Completo em /modelo-clinica/, Padaria Trigo DOuro no Nível III Site Gerenciável com Painel do Funcionário em /modelo-padaria-admin/, e Oficina Ponto Certo no Nível IV Sistema com Área do Cliente em /modelo-oficina-sistema/. Cada modelo traz explicações e defesas de segurança dentro da própria página.',
   },
   {
     id: 'dominio',
@@ -333,7 +333,7 @@ export const baseConhecimento = [
       'Como funciona o cancelamento?',
     ],
     conteudo:
-      'Você pode começar com subdomínio gratuito sem custo extra. Para domínio próprio .com.br, o registro é sempre feito no CPF ou CNPJ do próprio cliente no Registro.br, cerca de R$ 40 por ano. Rafa Munhoz entra como contato técnico para cuidar da compra assistida, DNS e certificado HTTPS, mantendo a titularidade 100% com o cliente. A consulta de disponibilidade funciona ao vivo no simulador de Sites.',
+      'Você pode começar com subdomínio gratuito sem custo extra. Para domínio próprio .com.br, o registro é sempre feito no CPF ou CNPJ do próprio cliente no Registro.br, cerca de R$ 40 por ano. Rafa Munhoz entra como contato técnico para cuidar da compra assistida, DNS e certificado HTTPS, mantendo a titularidade 100% com o cliente. A disponibilidade do domínio a gente confere junto na conversa, antes de fechar.',
   },
   {
     id: 'painel-funcionario',
@@ -409,7 +409,7 @@ export const baseConhecimento = [
   },
   {
     id: 'rui',
-    titulo: 'Sobre o Rui, assistente exemplo à venda',
+    titulo: 'Sobre o Rui, assistente virtual à venda',
     palavrasChave: [
       'rui',
       'chatbot',
@@ -426,7 +426,7 @@ export const baseConhecimento = [
       'Quanto custa adicionar IA no meu site?',
     ],
     conteudo:
-      'Rui é o assistente exemplo deste portfólio, ancorado na base oficial de serviços, valores, prazos e regras de atendimento para não inventar informações. Ele também está à venda: qualquer negócio pode contratar um assistente no mesmo formato treinado com seus próprios produtos, preços, horários e regras.',
+      'Rui é o assistente virtual deste site, não é o Rafael Munhoz, ancorado na base oficial de serviços, valores, prazos e regras de atendimento para não inventar informações. Ele também está à venda: qualquer negócio pode contratar um assistente no mesmo formato treinado com seus próprios produtos, preços, horários e regras.',
   },
   {
     id: 'pwa-vs-loja',
