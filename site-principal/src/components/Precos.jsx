@@ -17,27 +17,42 @@ export default function Precos() {
   const [mensagemModal, setMensagemModal] = useState(null)
   const secaoRef = useRef(null)
   const jaAbriuNaRolagem = useRef(false)
+  const jaInteragiu = useRef(false)
 
-  // Primeiro acordeão abre ao entrar na tela, pra pessoa ver que abre.
+  // Primeiro acordeão abre um pouco depois de entrar na tela,
+  // com tempo da pessoa ver a abertura e entender que abre.
   useEffect(() => {
     const secao = secaoRef.current
     if (!secao || typeof IntersectionObserver === 'undefined') return undefined
+    let temporizador
     const observador = new IntersectionObserver(
       (entradas) => {
         if (entradas.some((entrada) => entrada.isIntersecting) && !jaAbriuNaRolagem.current) {
           jaAbriuNaRolagem.current = true
-          setAbertas((atuais) => (atuais.length ? atuais : [frentes[0].id]))
           observador.disconnect()
+          const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          temporizador = setTimeout(
+            () => {
+              if (!jaInteragiu.current) {
+                setAbertas((atuais) => (atuais.length ? atuais : [frentes[0].id]))
+              }
+            },
+            menosMovimento ? 0 : 900,
+          )
         }
       },
       { threshold: 0.15 },
     )
     observador.observe(secao)
-    return () => observador.disconnect()
+    return () => {
+      observador.disconnect()
+      clearTimeout(temporizador)
+    }
   }, [])
 
   function alternar(frenteId) {
     jaAbriuNaRolagem.current = true
+    jaInteragiu.current = true
     setAbertas((atuais) =>
       atuais.includes(frenteId)
         ? atuais.filter((id) => id !== frenteId)
