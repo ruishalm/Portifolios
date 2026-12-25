@@ -5,9 +5,9 @@ export const siteConfig = {
   slogan: 'Cuidado integrado no seu ritmo',
   subtitulo:
     'Atendimento humanizado em Nutrição, Fisioterapia, Psicologia e Clínica Geral, com escuta atenta e planos de cuidado realistas.',
-  endereco: 'Rua das Acácias, 412 — Jardim Botânico',
+  endereco: 'Rua Fictícia, 000 — Vila Inventada',
   horario: 'Segunda a sexta, das 8h às 19h. Sábados, das 8h às 13h.',
-  telefoneExibicao: '15 3012-4890',
+  telefoneExibicao: '(00) 1234-5678',
   whatsappModelo: '5515981539443',
   portfolioUrl: 'https://rafamunhozdev.web.app/',
   credito: 'criado por Rafa Munhoz',

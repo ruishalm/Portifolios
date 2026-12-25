@@ -5,9 +5,9 @@ export const barbearia = {
   nome: 'Barbearia Corte Firme',
   nomeCurto: 'Corte Firme',
   subtitulo: 'Cortes urbanos e barbearia clássica',
-  endereco: 'Rua Quinze de Novembro, 240 — Centro',
+  endereco: 'Rua Fictícia, 000 — Vila Inventada',
   cidadeReferencia: 'Atendimento local com hora marcada',
-  telefoneExibicao: '(11) 99999-0000',
+  telefoneExibicao: '(00) 1234-5678',
   mensagemPadrao: 'Olá! Vi o site da Barbearia Corte Firme e gostaria de agendar um horário.',
 }
 
