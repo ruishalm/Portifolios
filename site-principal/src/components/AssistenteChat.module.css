@@ -1,5 +1,6 @@
 .wrap {
   position: fixed;
+  left: 0.75rem;
   right: 0.75rem;
   bottom: 0.75rem;
   z-index: 90;
@@ -7,7 +8,6 @@
   flex-direction: column;
   align-items: flex-end;
   gap: 0.65rem;
-  max-width: calc(100vw - 1.5rem);
 }
 
 .fab {
@@ -32,8 +32,8 @@
 }
 
 .painel {
-  width: min(390px, calc(100vw - 1.5rem));
-  max-height: min(76vh, 580px);
+  width: 100%;
+  max-height: min(580px, calc(100dvh - 6.5rem));
   display: flex;
   flex-direction: column;
   background: var(--surface);
@@ -104,6 +104,8 @@
 }
 
 .bolha {
+  max-width: 100%;
+  overflow-wrap: anywhere;
   padding: 0.65rem 0.8rem;
   border: 1.5px solid var(--border-strong);
 }
@@ -198,28 +200,6 @@
   font-weight: 600;
 }
 
-.sugestoes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.sugestaoBtn {
-  min-height: 40px;
-  padding: 0.35rem 0.6rem;
-  background: var(--surface-alt);
-  color: var(--text);
-  border: 1px solid var(--border-strong);
-  cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: 0.73rem;
-  text-align: left;
-}
-
-.sugestaoBtn:hover {
-  border-color: var(--accent-ink);
-}
-
 .rodape {
   padding: 0.75rem 0.85rem;
   border-top: 2px solid var(--border-strong);
@@ -254,7 +234,7 @@
   background: var(--surface);
   color: var(--text);
   border: 2px solid var(--border-strong);
-  font-size: 0.9rem;
+  font-size: 1rem;
 }
 
 .btnEnviar {
@@ -288,7 +268,9 @@
 
 @media (min-width: 640px) {
   .wrap {
+    left: auto;
     right: 1.25rem;
     bottom: 1.25rem;
+    width: min(390px, calc(100vw - 2.5rem));
   }
 }
