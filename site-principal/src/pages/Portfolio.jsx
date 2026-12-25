@@ -3,6 +3,7 @@ import Header from '../components/Header.jsx'
 import SobreContato from '../components/SobreContato.jsx'
 import AssistenteChat from '../components/AssistenteChat.jsx'
 import Footer from '../components/Footer.jsx'
+import Revelar from '../components/Revelar.jsx'
 import { projetosPortfolio } from '../data/portfolio.js'
 import { IconeCheck, IconeExterno, IconeSetaDireita } from '../components/Icones.jsx'
 import styles from './Portfolio.module.css'
@@ -42,6 +43,7 @@ export default function Portfolio({ tema, onAlternarTema }) {
           </div>
         </section>
 
+        <Revelar>
         <section id="projetos" className={styles.secao} aria-label="Projetos publicados">
           <div className={styles.container}>
             <div className={styles.filtros} role="group" aria-label="Filtrar projetos">
@@ -110,8 +112,11 @@ export default function Portfolio({ tema, onAlternarTema }) {
             )}
           </div>
         </section>
+        </Revelar>
 
-        <SobreContato />
+        <Revelar>
+          <SobreContato />
+        </Revelar>
       </main>
 
       <Footer />

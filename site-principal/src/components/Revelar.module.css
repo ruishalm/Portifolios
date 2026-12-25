@@ -1,0 +1,24 @@
+.oculto {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s ease;
+}
+
+.visivel {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oculto,
+  .visivel {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
