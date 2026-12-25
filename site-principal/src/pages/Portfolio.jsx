@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react'
 import Header from '../components/Header.jsx'
-import SobreContato from '../components/SobreContato.jsx'
 import AssistenteChat from '../components/AssistenteChat.jsx'
 import Footer from '../components/Footer.jsx'
 import Revelar from '../components/Revelar.jsx'
@@ -33,8 +32,8 @@ export default function Portfolio({ tema, onAlternarTema }) {
               O que já está no ar
             </h1>
             <p className={styles.descricao}>
-              Cada projeto com o problema que resolveu e o que foi construído. Cliente só aparece
-              aqui com aprovação.
+              {projetosPortfolio.length} projetos no ar. Cada um com o problema que resolveu, o que
+              foi construído e a etiqueta do que ele é. Cliente só aparece aqui com aprovação.
             </p>
             <a href="/" className={styles.linkVenda}>
               <span>Quer resolver um problema do seu negócio?</span>
@@ -67,7 +66,7 @@ export default function Portfolio({ tema, onAlternarTema }) {
               <p className={styles.vazio}>Nenhum projeto nesta categoria ainda.</p>
             ) : (
               <div className={styles.grade}>
-                {projetosFiltrados.map((projeto) => (
+                {projetosFiltrados.map((projeto, indice) => (
                   <article key={projeto.id} className={styles.card}>
                     <div className={styles.cardTopo}>
                       <span className={styles.seloStatus}>
@@ -77,7 +76,22 @@ export default function Portfolio({ tema, onAlternarTema }) {
                       <span className={styles.categoria}>{projeto.categoria}</span>
                     </div>
 
+                    <p className={styles.cardNumero} aria-hidden="true">
+                      {String(indice + 1).padStart(2, '0')}
+                    </p>
                     <h2 className={styles.cardTitulo}>{projeto.nome}</h2>
+                    {projeto.tags && (
+                      <ul className={styles.tags} aria-label="Tipo de projeto">
+                        {projeto.tags.map((tag) => (
+                          <li
+                            key={tag}
+                            className={`${styles.tagBalao} ${tag === '+18' ? styles.tagAdulto : ''}`}
+                          >
+                            {tag}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                     <p className={styles.cardTexto}>{projeto.resumo}</p>
 
                     {projeto.problema && (
@@ -114,9 +128,17 @@ export default function Portfolio({ tema, onAlternarTema }) {
         </section>
         </Revelar>
 
-        <Revelar>
-          <SobreContato />
-        </Revelar>
+        <section className={styles.fechamento} aria-label="Voltar para as soluções">
+          <div className={styles.container}>
+            <p className={styles.fechamentoTexto}>
+              Isso é o que já foi feito. O que dá para fazer pelo seu negócio fica na outra página.
+            </p>
+            <a href="/" className={styles.linkVenda}>
+              <span>Ver as soluções</span>
+              <IconeSetaDireita tamanho={16} />
+            </a>
+          </div>
+        </section>
       </main>
 
       <Footer />
