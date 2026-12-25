@@ -230,14 +230,16 @@ export function Home({ theme, onToggleTheme, onOpenAbout }) {
               </figure>
             </div>
 
-            <div className={styles.pillarsGrid}>
-              {SITE_INFO.pilares.map((pilar) => (
-                <article key={pilar.id} className={styles.pillarCard}>
-                  <span className={styles.pillarIcon}>
-                    <IconWheat size={20} />
-                  </span>
-                  <h3 className={styles.pillarTitle}>{pilar.titulo}</h3>
-                  <p className={styles.pillarText}>{pilar.descricao}</p>
+            <div className={styles.pillarsList}>
+              {SITE_INFO.pilares.map((pilar, indice) => (
+                <article key={pilar.id} className={styles.pillarRow}>
+                  <p className={styles.pillarNumero} aria-hidden="true">
+                    {String(indice + 1).padStart(2, '0')}
+                  </p>
+                  <div>
+                    <h3 className={styles.pillarTitle}>{pilar.titulo}</h3>
+                    <p className={styles.pillarText}>{pilar.descricao}</p>
+                  </div>
                 </article>
               ))}
             </div>
@@ -251,7 +253,7 @@ export function Home({ theme, onToggleTheme, onOpenAbout }) {
                 Horários e endereço
               </h2>
               <p className={styles.sectionLead}>
-                Visite a padaria no bairro da Vila Madalena ou ligue para reservar fornadas inteiras.
+                Visite a padaria na Vila Inventada ou ligue para reservar fornadas inteiras.
               </p>
             </div>
 

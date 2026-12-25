@@ -8,8 +8,8 @@ export const SITE_INFO = {
   endereco: {
     logradouro: 'Rua Fictícia, 000',
     bairro: 'Vila Inventada',
-    cidade: 'São Paulo',
-    estado: 'SP',
+    cidade: 'Cidade Inventada',
+    estado: 'UF',
     cep: '00000-000',
   },
   telefone: '(00) 1234-5678',
