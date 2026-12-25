@@ -24,7 +24,7 @@ export default function SobreContato() {
           </h2>
           <p className={styles.cargo}>{perfil.cargo}</p>
           <p className={styles.bio}>
-            Mais de 5 anos desenvolvendo sites, sistemas sob medida, apps PWA e agentes de IA
+            Mais de 5 anos desenvolvendo sites, sistemas sob medida, aplicativos de celular e agentes de IA
             ancorados em base real. Código leve para celular, acessível e com preço aberto.
           </p>
         </div>

@@ -21,7 +21,7 @@ const detalhes = {
   },
   kinklink: {
     problema: 'Casal quer descobrir desejo em comum sem expor o que o outro não topou.',
-    feito: 'App PWA de cartas em tempo real que só revela o match mútuo.',
+    feito: 'Aplicativo de celular de cartas em tempo real que só revela o match mútuo.',
   },
 }
 
