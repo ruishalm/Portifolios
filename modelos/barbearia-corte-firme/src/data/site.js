@@ -101,7 +101,7 @@ export const quadrosAmbiente = [
     titulo: 'Aço escovado e latão',
     descricao: 'Bancadas amplas, iluminação direta e ferramentas higienizadas a cada atendimento.',
     estilo: 'bancada',
-    imagem: 'img/bancada.jpg',
+    imagem: 'img/bancada.webp',
     alt: 'Interior de barbearia clássica com cadeiras de couro escuro, espelhos e detalhes em latão',
   },
   {
@@ -110,7 +110,7 @@ export const quadrosAmbiente = [
     titulo: 'Degradê de precisão',
     descricao: 'Transições limpas e linhas simétricas respeitando o formato do rosto e do fio.',
     estilo: 'degrade',
-    imagem: 'img/degrade.jpg',
+    imagem: 'img/degrade.webp',
     alt: 'Barbeiro fazendo corte degradê preciso com máquina de acabamento',
   },
   {
@@ -119,7 +119,7 @@ export const quadrosAmbiente = [
     titulo: 'Toalha quente e navalha',
     descricao: 'Preparação calma da pele antes da lâmina para um barbear confortável e sem irritação.',
     estilo: 'navalha',
-    imagem: 'img/navalha.jpg',
+    imagem: 'img/navalha.webp',
     alt: 'Ritual clássico de barba com toalha quente e navalha metálica',
   },
   {
@@ -128,7 +128,7 @@ export const quadrosAmbiente = [
     titulo: 'Café passado e som ambiente',
     descricao: 'Chegue no horário combinado, tome um café e sente direto na cadeira sem fila longa.',
     estilo: 'cafe',
-    imagem: 'img/cafe.jpg',
+    imagem: 'img/cafe.webp',
     alt: 'Xícara de café espresso sobre balcão de madeira escura na recepção da barbearia',
   },
 ]

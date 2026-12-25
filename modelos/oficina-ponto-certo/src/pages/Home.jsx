@@ -126,7 +126,7 @@ export default function Home() {
               </div>
               <div className={styles.frameEstrutura}>
                 <img
-                  src={`${import.meta.env.BASE_URL}img/bancada-diagnostico.jpg`}
+                  src={`${import.meta.env.BASE_URL}img/bancada-diagnostico.webp`}
                   alt="Bancada de oficina moderna com tablet de diagnóstico eletrônico junto ao motor"
                   loading="lazy"
                   className={styles.fotoEstrutura}
@@ -141,7 +141,7 @@ export default function Home() {
               </div>
               <div className={styles.frameEstrutura}>
                 <img
-                  src={`${import.meta.env.BASE_URL}img/revisao-mecanica.jpg`}
+                  src={`${import.meta.env.BASE_URL}img/revisao-mecanica.webp`}
                   alt="Mecânico inspecionando freios a disco e suspensão em elevador hidráulico"
                   loading="lazy"
                   className={styles.fotoEstrutura}
