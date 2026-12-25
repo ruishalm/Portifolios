@@ -35,6 +35,7 @@ export default function SobreContato() {
             target="_blank"
             rel="noreferrer"
             className={`${styles.cardContato} ${styles.cardDestaque}`}
+            aria-label="WhatsApp direto (abre em nova aba)"
           >
             <IconeWhatsApp tamanho={20} />
             <span className={styles.cardCorpo}>
@@ -57,6 +58,7 @@ export default function SobreContato() {
             target="_blank"
             rel="noreferrer"
             className={styles.cardContato}
+            aria-label="LinkedIn (abre em nova aba)"
           >
             <IconeLinkedIn tamanho={20} />
             <span className={styles.cardCorpo}>
@@ -71,6 +73,7 @@ export default function SobreContato() {
             target="_blank"
             rel="noreferrer"
             className={styles.cardContato}
+            aria-label="GitHub (abre em nova aba)"
           >
             <IconeGitHub tamanho={20} />
             <span className={styles.cardCorpo}>

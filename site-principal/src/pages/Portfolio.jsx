@@ -118,6 +118,7 @@ export default function Portfolio({ tema, onAlternarTema }) {
                       className={styles.btnLink}
                     >
                       <span>Abrir projeto</span>
+                      <span className={styles.srOnly}>(abre em nova aba)</span>
                       <IconeExterno tamanho={16} />
                     </a>
                   </article>
