@@ -4,7 +4,7 @@ import styles from './Hero.module.css'
 
 export default function Hero() {
   const urlWhatsapp = montarLinkWhatsApp(
-    'Olá, Rafa. Quero tirar uma ideia do papel e receber uma proposta.',
+    'Olá, Rafa. Tenho um problema no meu negócio e quero saber o que você indica.',
   )
 
   return (
@@ -12,22 +12,22 @@ export default function Hero() {
       <div className={styles.container}>
         <p className={styles.eyebrow}>
           <IconeLosango tamanho={10} />
-          <span>Catálogo Técnico e Comercial</span>
+          <span>Soluções para negócios</span>
           <IconeLosango tamanho={10} />
         </p>
 
         <h1 id="hero-titulo" className={styles.titulo}>
-          Sites, sistemas e agentes de IA com preço aberto.
+          Seu negócio tem um problema. Eu construo a solução.
         </h1>
 
         <p className={styles.subtitulo}>
-          Escolha o serviço abaixo, simule o valor na hora e compare entrega única com plano de 12
-          meses.
+          Analiso o negócio, indico o produto certo e mostro o preço aberto antes da conversa.
+          Site, sistema, atendente virtual ou automação: o formato vem depois do problema.
         </p>
 
         <div className={styles.acoes}>
-          <a href="#buscar" className={styles.btnPrimario}>
-            <span>O que você busca</span>
+          <a href="#problemas" className={styles.btnPrimario}>
+            <span>Ver os problemas</span>
             <IconeSetaDireita tamanho={18} />
           </a>
           <a
@@ -40,6 +40,13 @@ export default function Hero() {
             <span>Falar no WhatsApp</span>
           </a>
         </div>
+
+        <p className={styles.notaPortfolio}>
+          Quer ver o que já fiz antes de decidir?{' '}
+          <a href="/portfolio" className={styles.linkPortfolio}>
+            Portfólio
+          </a>
+        </p>
       </div>
     </section>
   )

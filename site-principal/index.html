@@ -4,15 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Rafa Munhoz — Sites, Sistemas e Agentes de IA</title>
+    <title>Rafa Munhoz — Soluções para negócios com preço aberto</title>
     <meta
       name="description"
-      content="Engenharia web e sistemas de IA. Sites rápidos, painel do funcionário, agentes com base própria, apps instaláveis e automações com valores abertos."
+      content="Analiso o problema do seu negócio e construo a solução: site, sistema, atendente virtual ou automação, com preço aberto."
     />
-    <meta property="og:title" content="Rafa Munhoz — Sites, Sistemas e Agentes de IA" />
+    <meta property="og:title" content="Rafa Munhoz — Soluções para negócios com preço aberto" />
     <meta
       property="og:description"
-      content="Monte uma estimativa transparente para sites, agentes de IA, apps instaláveis e automações. Mobile primeiro, acessível e direto ao WhatsApp."
+      content="Seu negócio tem um problema. Eu construo a solução, com preço aberto e direto ao WhatsApp."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://rafamunhozdev.web.app/" />
@@ -30,12 +30,10 @@
       (function () {
         try {
           var saved = localStorage.getItem('rm-theme');
-          var theme = saved === 'light' || saved === 'dark'
-            ? saved
-            : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'light';
           document.documentElement.dataset.theme = theme;
         } catch (e) {
-          document.documentElement.dataset.theme = 'dark';
+          document.documentElement.dataset.theme = 'light';
         }
       })();
     </script>
