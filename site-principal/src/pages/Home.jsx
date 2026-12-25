@@ -21,9 +21,8 @@ export default function Home({ tema, onAlternarTema }) {
 
       <main id="conteudo" className={styles.main}>
         <Hero />
-        <Revelar>
-          <Problemas onAbrirChat={() => setChatAberto(true)} />
-        </Revelar>
+        {/* Problemas revela item a item por dentro, sem fade da seção inteira. */}
+        <Problemas onAbrirChat={() => setChatAberto(true)} />
         <Revelar>
           <ExemploModelo />
         </Revelar>
