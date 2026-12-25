@@ -1,12 +1,14 @@
-/* Recriação do story "funciona HORÁRIO DE mento" da loja. */
+/* Recriação do story da loja: funciona / HORÁRIO DE / mento, empilhado
+   em três linhas como no story — numa linha só, embaralha a leitura. */
 .secao { padding: clamp(2.5rem,7vw,5rem) 1rem; display: grid; place-items: center; background: #111; }
 .caixa { border: 1px solid #f5f0e6; border-radius: 2rem; max-width: 42rem; width: 100%;
   padding: clamp(1.5rem,5vw,3rem); text-align: center; }
 .script { font-family: 'Great Vibes', cursive; font-size: 2rem; margin: 0; }
 .titulo { font-family: 'Playfair Display', Georgia, serif; font-style: italic;
-  font-size: clamp(2.2rem,6vw,3.6rem); margin: .25rem 0 1rem; }
-.titulo span { background: #f5f0e6; color: #0a0a0a; padding: 0 .4em; font-style: normal;
-  letter-spacing: .15em; text-transform: uppercase; font-size: .55em; vertical-align: middle; }
+  font-size: clamp(2.2rem,6vw,3.6rem); margin: .25rem 0 1rem;
+  display: grid; justify-items: center; gap: .18em; line-height: 1.05; }
+.titulo .faixa { background: #f5f0e6; color: #0a0a0a; padding: .08em .4em; font-style: normal;
+  letter-spacing: .15em; text-transform: uppercase; font-size: .55em; }
 .aberto { color: #7ee2a0; font-weight: 700; }
 .fechado { color: #e2a07e; font-weight: 700; }
 .caixa dl div { margin: 1rem 0; }
