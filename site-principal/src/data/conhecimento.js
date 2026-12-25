@@ -12,7 +12,7 @@ function resumirFrente(frente) {
           const item = frente.modulos.find((m) => m.id === modId)
           return acc + (item ? item.valor : 0)
         }, 0)
-      return `${p.numeral} ${p.nome}: referência de R$ ${soma.toLocaleString('pt-BR')}. ${p.resumo}`
+      return `${p.numeral} ${p.nome}: a partir de R$ ${soma.toLocaleString('pt-BR')}, valor de referência que depende do escopo. ${p.resumo} Manutenção inclusa: ${p.manutencaoInclusa || 'combinada pelo escopo.'}`
     })
 
   const linhasModulos = frente.modulos.map((m) => {
@@ -32,7 +32,7 @@ function resumirFrente(frente) {
 
 const SUGESTOES_POR_FRENTE = {
   sites: [
-    'Como funciona o plano de 12 meses?',
+    'Como funciona a manutenção inclusa?',
     'Como registro um domínio .com.br?',
     'Posso ver os sites-modelo no ar?',
   ],
@@ -43,11 +43,11 @@ const SUGESTOES_POR_FRENTE = {
   ],
   pwa: [
     'Qual a diferença entre app instalável e loja?',
-    'Como funciona o plano de 12 meses?',
+    'Como funciona a manutenção inclusa?',
     'Qual o prazo de entrega?',
   ],
   automacoes: [
-    'Como funciona o plano de 12 meses?',
+    'Como funciona a manutenção inclusa?',
     'Qual o prazo de entrega?',
     'O que não faz parte do serviço?',
   ],
@@ -104,7 +104,7 @@ export const baseConhecimento = [
       'banco',
     ],
     proximasPerguntas: [
-      'Como funciona o plano de 12 meses?',
+      'Como funciona a manutenção inclusa?',
       'Qual o prazo de entrega?',
     ],
     conteudo:
@@ -135,7 +135,7 @@ export const baseConhecimento = [
       'prestador',
     ],
     proximasPerguntas: [
-      'Como funciona o plano de 12 meses?',
+      'Como funciona a manutenção inclusa?',
       'Qual o prazo de entrega?',
       'Posso ver os sites-modelo no ar?',
     ],
@@ -157,7 +157,7 @@ export const baseConhecimento = [
       'urgente',
     ],
     proximasPerguntas: [
-      'Como funciona o plano de 12 meses?',
+      'Como funciona a manutenção inclusa?',
       'Como registro um domínio .com.br?',
     ],
     conteudo:
@@ -180,7 +180,7 @@ export const baseConhecimento = [
       'barato',
     ],
     proximasPerguntas: [
-      'Como funciona o plano de 12 meses?',
+      'Como funciona a manutenção inclusa?',
       'Qual o prazo de entrega?',
     ],
     conteudo:
@@ -188,31 +188,28 @@ export const baseConhecimento = [
   },
   {
     id: 'manutencao',
-    titulo: 'Entrega única ou Plano 12 meses com manutenção',
+    titulo: 'Manutenção inclusa no valor único',
     palavrasChave: [
       'manutencao',
       'mensal',
       'mensalidade',
       'hospedagem',
       'suporte',
-      'backup',
-      'plano',
-      '12 meses',
-      'anual',
-      'entrada',
-      'permanencia',
-      'parar',
+      'garantia',
+      'alteracao',
+      'inclusa',
+      'depois',
     ],
     proximasPerguntas: [
       'Qual o prazo de entrega?',
       'Como funciona o domínio .com.br?',
     ],
     conteudo:
-      'Todo projeto oferece duas modalidades na tabela de preços. Na Entrega única, você paga o valor cheio estimado uma vez, sem mensalidade. No Plano 12 meses com manutenção, a entrada cai para cerca de 40% e você paga 4% ao mês durante 12 meses, com piso mínimo de R$ 60 mensais. Na Página Única de R$ 1.000, fica R$ 160 de entrada mais 12x de R$ 60, somando R$ 880 no primeiro ano. O total anual é menor que o valor à vista pela permanência de 12 meses. Regra de saída: antes de completar 12 meses é necessário pagar a diferença até o valor à vista para encerrar e levar todos os dados; somente após os 12 meses o cancelamento da mensalidade é livre sem diferença adicional, levando todos os dados e arquivos.',
+      'Não existe mensalidade genérica obrigatória. Cada formato tem manutenção específica inclusa no valor único por um prazo: site fixo tem até 1 ou 2 alterações por mês durante 6 meses conforme o formato; bot e automação têm garantia de funcionamento por 6 meses, ou 12 meses no Agente Operacional, com a base atualizada quando preço ou horário mudar; sistema com painel, login ou app operacional tem suporte e correção durante 6 ou 12 meses conforme o formato. Depois do prazo incluso, mensal é só opcional, com valor combinado pelo escopo, nunca cobrado sem combinar.',
   },
   {
     id: 'cancelamento',
-    titulo: 'Cancelamento e saída do Plano 12 meses',
+    titulo: 'Depois do prazo de manutenção inclusa',
     palavrasChave: [
       'cancelar',
       'cancelamento',
@@ -222,10 +219,6 @@ export const baseConhecimento = [
       'desistir',
       'parar',
       'mensalidade',
-      'qualquer momento',
-      'lucrar',
-      'depois',
-      'apos 12 meses',
       'encerrar',
       'dados',
       'arquivos',
@@ -234,10 +227,10 @@ export const baseConhecimento = [
     ],
     proximasPerguntas: [
       'Como funciona o domínio .com.br?',
-      'Como funciona a entrega única?',
+      'Como funciona a manutenção inclusa?',
     ],
     conteudo:
-      'Existem duas regras sempre aplicadas juntas no Plano 12 meses: antes de completar 12 meses, se quiser parar de pagar ou encerrar, é necessário pagar a diferença que falta para completar o valor à vista do projeto, sem vantagem financeira por desistência antecipada, e todos os dados e arquivos são entregues. Somente depois de completar 12 meses o cancelamento da mensalidade é livre a qualquer momento, sem custo adicional, recebendo todos os dados e arquivos para seguir com o projeto.',
+      'Como não há mensalidade genérica obrigatória, não há fidelidade para cancelar. Terminado o prazo de manutenção inclusa de cada formato, você pode seguir sem pagar nada, ou contratar mensal opcional com valor combinado pelo escopo. Os dados e arquivos do projeto são seus.',
   },
   {
     id: 'etica-e-limites',
@@ -308,7 +301,7 @@ export const baseConhecimento = [
     ],
     proximasPerguntas: [
       'Como funciona o painel do funcionário?',
-      'Como funciona o plano de 12 meses?',
+      'Como funciona a manutenção inclusa?',
     ],
     conteudo:
       'Existem 4 sites-modelo reais e navegáveis com identidades visuais próprias na página de portfólio e nos exemplos: Barbearia Corte Firme no Nível I Página Única em /modelo-barbearia/, Clínica Raiz Vital no Nível II Site Completo em /modelo-clinica/, Padaria Trigo DOuro no Nível III Site Gerenciável com Painel do Funcionário em /modelo-padaria-admin/, e Oficina Ponto Certo no Nível IV Sistema com Área do Cliente em /modelo-oficina-sistema/. Cada modelo traz explicações e defesas de segurança dentro da própria página.',
@@ -484,7 +477,7 @@ export const baseConhecimento = [
     palavrasChave: ['como funciona', 'etapa', 'prototipo', 'pagamento', 'comecar'],
     proximasPerguntas: [
       'Qual o prazo de entrega?',
-      'Como funciona o plano de 12 meses?',
+      'Como funciona a manutenção inclusa?',
     ],
     conteudo:
       'O trabalho começa com uma conversa direta no WhatsApp para fechar escopo, prazo e valor. Você recebe um link navegável para testar no celular antes da entrega final.',
