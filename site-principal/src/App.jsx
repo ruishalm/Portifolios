@@ -3,6 +3,11 @@ import Home from './pages/Home.jsx'
 import Portfolio from './pages/Portfolio.jsx'
 import styles from './App.module.css'
 
+// Claro e o padrao. So a escolha explicita no toggle fica salva, na chave
+// rm-theme-escolha. Nada e gravado automaticamente na visita: antes, o tema
+// vindo do sistema era salvo como se fosse escolha e forcava o escuro depois.
+const CHAVE_ESCOLHA_TEMA = 'rm-theme-escolha'
+
 function lerTemaInicial() {
   if (typeof document !== 'undefined') {
     const atual = document.documentElement.dataset.theme
@@ -10,12 +15,11 @@ function lerTemaInicial() {
   }
   if (typeof window !== 'undefined') {
     try {
-      const salvo = window.localStorage.getItem('rm-theme')
-      if (salvo === 'light' || salvo === 'dark') return salvo
+      const escolha = window.localStorage.getItem(CHAVE_ESCOLHA_TEMA)
+      if (escolha === 'light' || escolha === 'dark') return escolha
     } catch {
-      // Sem acesso ao armazenamento local, segue preferencia do sistema.
+      // Sem acesso ao armazenamento local, fica o claro padrao.
     }
-    return 'light'
   }
   return 'light'
 }
@@ -25,15 +29,18 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = tema
-    try {
-      window.localStorage.setItem('rm-theme', tema)
-    } catch {
-      // Ignora restricao de armazenamento privado.
-    }
   }, [tema])
 
   function alternarTema() {
-    setTema((atual) => (atual === 'dark' ? 'light' : 'dark'))
+    setTema((atual) => {
+      const proximo = atual === 'dark' ? 'light' : 'dark'
+      try {
+        window.localStorage.setItem(CHAVE_ESCOLHA_TEMA, proximo)
+      } catch {
+        // Ignora restricao de armazenamento privado.
+      }
+      return proximo
+    })
   }
 
   return (
