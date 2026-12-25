@@ -5,13 +5,21 @@ import { IconeFechar, IconeMenu, IconeWhatsApp } from './Icones.jsx'
 import ThemeToggle from './ThemeToggle.jsx'
 import styles from './Header.module.css'
 
-const links = [
-  { href: '#buscar', label: 'Serviços', acao: 'servicos' },
-  { href: '#buscar', label: 'Projetos', acao: 'projetos' },
-  { href: '#contato', label: 'Contato', acao: null },
-]
+const linksPorPagina = {
+  inicio: [
+    { href: '#problemas', label: 'Soluções' },
+    { href: '#precos', label: 'Preços' },
+    { href: '/portfolio', label: 'Portfólio' },
+    { href: '#contato', label: 'Contato' },
+  ],
+  portfolio: [
+    { href: '/', label: 'Soluções' },
+    { href: '#projetos', label: 'Projetos' },
+    { href: '#contato', label: 'Contato' },
+  ],
+}
 
-export default function Header({ tema, onAlternarTema, onSelecionarAba }) {
+export default function Header({ tema, onAlternarTema, pagina = 'inicio' }) {
   const [menuAberto, setMenuAberto] = useState(false)
 
   useEffect(() => {
@@ -27,24 +35,18 @@ export default function Header({ tema, onAlternarTema, onSelecionarAba }) {
   }, [menuAberto])
 
   const urlWhatsapp = montarLinkWhatsApp(
-    'Olá, Rafa. Vim pelo seu portfólio e quero conversar sobre um projeto.',
+    'Olá, Rafa. Vim pelo seu site e quero conversar sobre um problema do meu negócio.',
   )
 
-  function handleLink(item) {
-    setMenuAberto(false)
-    if (item.acao === 'projetos' && onSelecionarAba) {
-      onSelecionarAba('projetos')
-    }
-  }
 
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
-        <a href="#topo" className={styles.marca}>
+        <a href="/" className={styles.marca}>
           <span className={styles.monograma} aria-hidden="true">RM</span>
           <span className={styles.nomeWrap}>
             <span className={styles.nome}>{perfil.nome}</span>
-            <span className={styles.sub}>Sites e Sistemas</span>
+            <span className={styles.sub}>Soluções para negócios</span>
           </span>
         </a>
 
@@ -69,12 +71,12 @@ export default function Header({ tema, onAlternarTema, onSelecionarAba }) {
           className={`${styles.nav} ${menuAberto ? styles.navAberta : ''}`}
         >
           <ul className={styles.lista}>
-            {links.map((item) => (
+            {(linksPorPagina[pagina] || linksPorPagina.inicio).map((item) => (
               <li key={item.label}>
                 <a
                   href={item.href}
                   className={styles.link}
-                  onClick={() => handleLink(item)}
+                  onClick={() => setMenuAberto(false)}
                 >
                   {item.label}
                 </a>
