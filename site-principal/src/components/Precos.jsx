@@ -98,13 +98,16 @@ export default function Precos() {
               </h3>
               <div
                 id={painelId}
-                role="region"
-                aria-label={frente.titulo}
                 className={aberta ? styles.painelAberto : styles.painel}
                 inert={!aberta}
               >
                 <div className={styles.painelInterno}>
-                  <div className={styles.tabelaWrap}>
+                  <div
+                    className={styles.tabelaWrap}
+                    tabIndex={0}
+                    role="region"
+                    aria-label={`Tabela de preços de ${frente.titulo}. No celular, role para o lado para ver tudo.`}
+                  >
                     <table className={styles.tabela}>
                       <thead>
                         <tr>

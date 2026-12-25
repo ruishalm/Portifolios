@@ -10,11 +10,11 @@ export default function Footer() {
           {perfil.whatsappExibicao} · {perfil.email}
         </address>
         <p className={styles.links}>
-          <a href={perfil.linkedin} target="_blank" rel="noreferrer">
+          <a href={perfil.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn (abre em nova aba)">
             LinkedIn
           </a>
           <span aria-hidden="true">·</span>
-          <a href={perfil.github} target="_blank" rel="noreferrer">
+          <a href={perfil.github} target="_blank" rel="noreferrer" aria-label="GitHub (abre em nova aba)">
             GitHub
           </a>
         </p>

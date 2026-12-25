@@ -31,6 +31,8 @@ export default function Revelar({ children, atraso = 0 }) {
   return (
     <div
       ref={ref}
+      inert={!visivel}
+      onFocus={() => setVisivel(true)}
       className={visivel ? styles.visivel : styles.oculto}
       style={atraso ? { transitionDelay: `${atraso}ms` } : undefined}
     >
