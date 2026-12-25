@@ -1,0 +1,99 @@
+.secao {
+  padding: 2rem 1rem 2.5rem;
+  border-bottom: 4px double var(--border-strong);
+  background: var(--bg);
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.tag {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent-ink);
+}
+
+.titulo {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 4.5vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.descricao {
+  margin: 0 0 1.25rem;
+  max-width: 55ch;
+  color: var(--text-muted);
+}
+
+.btn {
+  min-height: 48px;
+  padding: 0.7rem 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background: var(--accent);
+  color: var(--accent-text);
+  border: 2px solid var(--border-strong);
+  box-shadow: var(--shadow-brutal);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.btn:hover {
+  background: var(--accent-hover);
+}
+
+.nota {
+  margin: 1rem 0 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.linkPortfolio {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+  color: var(--accent-ink);
+  text-underline-offset: 3px;
+}
+
+.capaLink {
+  display: block;
+  border: 2px solid var(--border-strong);
+  box-shadow: var(--shadow-accent);
+}
+
+.capa {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  object-fit: cover;
+}
+
+@media (min-width: 960px) {
+  .secao {
+    padding: 2.75rem 1.5rem 3.5rem;
+  }
+
+  .container {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+}

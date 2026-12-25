@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import Home from './pages/Home.jsx'
+import Portfolio from './pages/Portfolio.jsx'
 import styles from './App.module.css'
 
 function lerTemaInicial() {
@@ -14,9 +15,9 @@ function lerTemaInicial() {
     } catch {
       // Sem acesso ao armazenamento local, segue preferencia do sistema.
     }
-    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+    return 'light'
   }
-  return 'dark'
+  return 'light'
 }
 
 export default function App() {
@@ -40,7 +41,11 @@ export default function App() {
       <a className={styles.skip} href="#conteudo">
         Pular para o conteúdo
       </a>
-      <Home tema={tema} onAlternarTema={alternarTema} />
+      {window.location.pathname.replace(/\/+$/, '') === '/portfolio' ? (
+        <Portfolio tema={tema} onAlternarTema={alternarTema} />
+      ) : (
+        <Home tema={tema} onAlternarTema={alternarTema} />
+      )}
     </div>
   )
 }
