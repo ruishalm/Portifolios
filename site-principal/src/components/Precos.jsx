@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { frentes } from '../data/site.js'
 import { formatarMoeda } from '../lib/whatsapp.js'
 import { IconeChevron, IconeWhatsApp } from './Icones.jsx'
@@ -13,46 +13,10 @@ function valorDoPreset(frente, preset) {
 }
 
 export default function Precos() {
-  const [abertas, setAbertas] = useState([])
+  const [abertas, setAbertas] = useState([frentes[0].id])
   const [mensagemModal, setMensagemModal] = useState(null)
-  const secaoRef = useRef(null)
-  const jaAbriuNaRolagem = useRef(false)
-  const jaInteragiu = useRef(false)
-
-  // Primeiro acordeão abre um pouco depois de entrar na tela,
-  // com tempo da pessoa ver a abertura e entender que abre.
-  useEffect(() => {
-    const secao = secaoRef.current
-    if (!secao || typeof IntersectionObserver === 'undefined') return undefined
-    let temporizador
-    const observador = new IntersectionObserver(
-      (entradas) => {
-        if (entradas.some((entrada) => entrada.isIntersecting) && !jaAbriuNaRolagem.current) {
-          jaAbriuNaRolagem.current = true
-          observador.disconnect()
-          const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-          temporizador = setTimeout(
-            () => {
-              if (!jaInteragiu.current) {
-                setAbertas((atuais) => (atuais.length ? atuais : [frentes[0].id]))
-              }
-            },
-            menosMovimento ? 0 : 900,
-          )
-        }
-      },
-      { threshold: 0.15 },
-    )
-    observador.observe(secao)
-    return () => {
-      observador.disconnect()
-      clearTimeout(temporizador)
-    }
-  }, [])
 
   function alternar(frenteId) {
-    jaAbriuNaRolagem.current = true
-    jaInteragiu.current = true
     setAbertas((atuais) =>
       atuais.includes(frenteId)
         ? atuais.filter((id) => id !== frenteId)
@@ -63,7 +27,6 @@ export default function Precos() {
   return (
     <section
       id="precos"
-      ref={secaoRef}
       className={styles.secao}
       aria-labelledby="precos-titulo"
     >
