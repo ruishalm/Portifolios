@@ -21,7 +21,7 @@ export default function ExemploModelo() {
             postagens, equipe com cargos e fornecedores. Abra, navegue e imagine o seu negócio no
             lugar.
           </p>
-          <a href={modelo.url} target="_blank" rel="noreferrer" className={styles.btn}>
+          <a href={modelo.url} target="_blank" rel="noreferrer" className={styles.btn} aria-label="Abrir o exemplo (abre em nova aba)">
             <span>Abrir o exemplo</span>
             <IconeExterno tamanho={16} />
           </a>
@@ -38,7 +38,7 @@ export default function ExemploModelo() {
           target="_blank"
           rel="noreferrer"
           className={styles.capaLink}
-          aria-label={`Abrir o exemplo ${modelo.nome}`}
+          aria-label={`Abrir o exemplo ${modelo.nome} (abre em nova aba)`}
         >
           <img
             src="/modelo-padaria-admin/og-cover.png"

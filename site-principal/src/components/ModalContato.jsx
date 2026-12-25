@@ -29,6 +29,7 @@ export default function ModalContato({ mensagemInicial, onFechar }) {
       ref={dialogoRef}
       className={styles.dialogo}
       aria-labelledby="modal-contato-titulo"
+      aria-describedby="modal-contato-texto"
       onClose={onFechar}
       onClick={(evento) => {
         if (evento.target === dialogoRef.current) onFechar()
@@ -37,7 +38,7 @@ export default function ModalContato({ mensagemInicial, onFechar }) {
       <h2 id="modal-contato-titulo" className={styles.titulo}>
         Antes de chamar
       </h2>
-      <p className={styles.texto}>Mensagem sugerida. Edite do seu jeito.</p>
+      <p id="modal-contato-texto" className={styles.texto}>Mensagem sugerida. Edite do seu jeito.</p>
       <label className={styles.srOnly} htmlFor="modal-contato-mensagem">
         Sua mensagem
       </label>
@@ -56,6 +57,7 @@ export default function ModalContato({ mensagemInicial, onFechar }) {
           target="_blank"
           rel="noreferrer"
           onClick={onFechar}
+          aria-label="Chamar no WhatsApp (abre em nova aba)"
         >
           <IconeWhatsApp tamanho={18} />
           <span>Chamar no WhatsApp</span>

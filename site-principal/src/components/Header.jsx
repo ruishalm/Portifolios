@@ -88,6 +88,7 @@ export default function Header({ tema, onAlternarTema, pagina = 'inicio' }) {
             target="_blank"
             rel="noreferrer"
             className={styles.cta}
+            aria-label="WhatsApp (abre em nova aba)"
             onClick={() => setMenuAberto(false)}
           >
             <IconeWhatsApp tamanho={17} />

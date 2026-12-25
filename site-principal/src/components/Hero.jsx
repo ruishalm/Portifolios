@@ -31,6 +31,7 @@ export default function Hero() {
             target="_blank"
             rel="noreferrer"
             className={styles.btnPrimario}
+            aria-label="Falar no WhatsApp (abre em nova aba)"
           >
             <IconeWhatsApp tamanho={18} />
             <span>Falar no WhatsApp</span>
