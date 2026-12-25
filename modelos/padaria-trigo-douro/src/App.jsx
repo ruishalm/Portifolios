@@ -5,9 +5,9 @@ import { Admin } from './pages/Admin'
 import { Home } from './pages/Home'
 
 function readInitialTheme() {
-  if (typeof document === 'undefined') return 'light'
+  if (typeof document === 'undefined') return 'dark'
   const attr = document.documentElement.getAttribute('data-theme')
-  return attr === 'dark' ? 'dark' : 'light'
+  return attr === 'light' ? 'light' : 'dark'
 }
 
 export function App() {

@@ -1,7 +1,8 @@
 .wrap {
   position: fixed;
   left: 0.75rem;
-  right: 0.75rem;
+  right: 1rem;
+  max-width: calc(100vw - 1.75rem);
   bottom: 0.75rem;
   z-index: 90;
   display: flex;
@@ -11,6 +12,7 @@
 }
 
 .fab {
+  max-width: 100%;
   min-height: 48px;
   padding: 0.7rem 1rem;
   display: inline-flex;
