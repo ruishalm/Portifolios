@@ -178,13 +178,18 @@
 }
 
 .tabela thead th {
+  display: block;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--text-muted);
-  border-bottom: 2px solid var(--border-strong);
 }
 
 
@@ -273,6 +278,15 @@
     width: auto;
     height: auto;
     overflow: visible;
+  }
+
+  .tabela thead th {
+    display: table-cell;
+    width: auto;
+    height: auto;
+    padding: 0.75rem 0.9rem;
+    overflow: visible;
+    border-bottom: 2px solid var(--border-strong);
   }
 
   .tabela tbody tr {
