@@ -98,7 +98,7 @@ export function Home({ theme, onToggleTheme, onOpenAbout }) {
             <aside className={styles.heroCard} aria-label="Destaque do forno">
               <div className={styles.heroArtFrame}>
                 <img
-                  src={`${import.meta.env.BASE_URL}img/pao-artesanal.jpg`}
+                  src={`${import.meta.env.BASE_URL}img/pao-artesanal.webp`}
                   alt="Pão rústico de fermentação natural com casca dourada sobre tecido terracota"
                   className={styles.heroArchPhoto}
                 />
@@ -204,7 +204,7 @@ export function Home({ theme, onToggleTheme, onOpenAbout }) {
               <figure className={styles.galleryItem}>
                 <div className={styles.galleryFrame}>
                   <img
-                    src={`${import.meta.env.BASE_URL}img/fornada.jpg`}
+                    src={`${import.meta.env.BASE_URL}img/fornada.webp`}
                     alt="Pães artesanais crocantes recém-saídos do forno de pedra"
                     loading="lazy"
                     className={styles.galleryPhoto}
@@ -218,7 +218,7 @@ export function Home({ theme, onToggleTheme, onOpenAbout }) {
               <figure className={styles.galleryItem}>
                 <div className={styles.galleryFrame}>
                   <img
-                    src={`${import.meta.env.BASE_URL}img/croissant.jpg`}
+                    src={`${import.meta.env.BASE_URL}img/croissant.webp`}
                     alt="Croissants folhados de manteiga em bandeja de madeira"
                     loading="lazy"
                     className={styles.galleryPhoto}

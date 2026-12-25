@@ -88,7 +88,7 @@ export function HomePage() {
         <div className={styles.spaceGrid}>
           <figure className={styles.spaceFigure}>
             <img
-              src={`${import.meta.env.BASE_URL}img/recepcao.jpg`}
+              src={`${import.meta.env.BASE_URL}img/recepcao.webp`}
               alt="Recepção clara com madeira natural, plantas e tons suaves"
               loading="lazy"
               className={styles.spacePhoto}
@@ -98,7 +98,7 @@ export function HomePage() {
 
           <figure className={`${styles.spaceFigure} ${styles.spaceFigureOffset}`}>
             <img
-              src={`${import.meta.env.BASE_URL}img/consultorio.jpg`}
+              src={`${import.meta.env.BASE_URL}img/consultorio.webp`}
               alt="Consultório minimalista com janelas amplas e mobiliário de madeira clara"
               loading="lazy"
               className={styles.spacePhoto}
