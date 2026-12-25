@@ -104,19 +104,19 @@ export function createSeedData() {
         id: 'forn-moinho',
         nome: 'Moinho Vale Dourado',
         categoria: 'Farinhas especiais',
-        telefone: '(11) 3452-8810',
+        telefone: '(00) 1234-5678',
       },
       {
         id: 'forn-laticinios',
         nome: 'Laticínios Serra Verde',
         categoria: 'Manteigas e queijos',
-        telefone: '(11) 3891-4420',
+        telefone: '(00) 1234-5678',
       },
       {
         id: 'forn-embalagens',
         nome: 'Embalagens Kraft Paulista',
         categoria: 'Sacos e caixas artesanais',
-        telefone: '(11) 3214-9055',
+        telefone: '(00) 1234-5678',
       },
     ],
   }

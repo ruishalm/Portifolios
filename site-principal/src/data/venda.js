@@ -26,4 +26,11 @@ export const problemas = [
     mensagemWhatsApp:
       'Olá, Rafa. Tenho tarefa repetitiva comendo meu dia e quero automatizar. Por onde começamos?',
   },
+  {
+    id: 'nao-tem-certeza',
+    problema: 'Não tem certeza do que precisa?',
+    solucao:
+      'Conversa com o chatbot aqui do site e experimenta na prática. Ele responde com a base do Rafa, sem inventar preço, e pode ser a solução pro seu negócio também.',
+    acao: 'chat',
+  },
 ]

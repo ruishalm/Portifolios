@@ -8,8 +8,8 @@ export const siteConfig = {
   endereco: {
     rua: 'Rua Fictícia, 000',
     bairro: 'Vila Inventada',
-    cidade: 'São Paulo',
-    estado: 'SP',
+    cidade: 'Cidade Inventada',
+    estado: 'UF',
     cep: '00000-000',
   },
   horarios: [

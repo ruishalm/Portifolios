@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { problemas } from '../data/venda.js'
-import { IconeWhatsApp } from './Icones.jsx'
+import { IconeChat, IconeWhatsApp } from './Icones.jsx'
 import ModalContato from './ModalContato.jsx'
 import styles from './Problemas.module.css'
 
 // Lista editorial: um problema por linha, sem cards iguais.
-export default function Problemas() {
+export default function Problemas({ onAbrirChat }) {
   const [mensagemModal, setMensagemModal] = useState(null)
 
   return (
@@ -29,14 +29,21 @@ export default function Problemas() {
               <div className={styles.conteudo}>
                 <h3 className={styles.problema}>{item.problema}</h3>
                 <p className={styles.solucao}>{item.solucao}</p>
-                <button
-                  type="button"
-                  className={styles.btn}
-                  onClick={() => setMensagemModal(item.mensagemWhatsApp)}
-                >
-                  <IconeWhatsApp tamanho={16} />
-                  <span>É o meu caso</span>
-                </button>
+                {item.acao === 'chat' ? (
+                  <button type="button" className={styles.btn} onClick={onAbrirChat}>
+                    <IconeChat tamanho={16} />
+                    <span>Conversar com o chatbot</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className={styles.btn}
+                    onClick={() => setMensagemModal(item.mensagemWhatsApp)}
+                  >
+                    <IconeWhatsApp tamanho={16} />
+                    <span>É o meu caso</span>
+                  </button>
+                )}
               </div>
             </article>
           ))}
