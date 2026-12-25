@@ -1,9 +1,13 @@
+import { useState } from 'react'
 import { problemas } from '../data/venda.js'
-import { montarLinkWhatsApp } from '../lib/whatsapp.js'
 import { IconeWhatsApp } from './Icones.jsx'
+import ModalContato from './ModalContato.jsx'
 import styles from './Problemas.module.css'
 
+// Lista editorial: um problema por linha, sem cards iguais.
 export default function Problemas() {
+  const [mensagemModal, setMensagemModal] = useState(null)
+
   return (
     <section id="problemas" className={styles.secao} aria-labelledby="problemas-titulo">
       <div className={styles.container}>
@@ -16,24 +20,30 @@ export default function Problemas() {
           de partida.
         </p>
 
-        <div className={styles.grade}>
-          {problemas.map((item) => (
-            <article key={item.id} className={styles.card}>
-              <h3 className={styles.problema}>{item.problema}</h3>
-              <p className={styles.solucao}>{item.solucao}</p>
-              <a
-                href={montarLinkWhatsApp(item.mensagemWhatsApp)}
-                target="_blank"
-                rel="noreferrer"
-                className={styles.btn}
-              >
-                <IconeWhatsApp tamanho={16} />
-                <span>É o meu caso</span>
-              </a>
+        <div className={styles.lista}>
+          {problemas.map((item, indice) => (
+            <article key={item.id} className={styles.linha}>
+              <p className={styles.numero} aria-hidden="true">
+                {String(indice + 1).padStart(2, '0')}
+              </p>
+              <div className={styles.conteudo}>
+                <h3 className={styles.problema}>{item.problema}</h3>
+                <p className={styles.solucao}>{item.solucao}</p>
+                <button
+                  type="button"
+                  className={styles.btn}
+                  onClick={() => setMensagemModal(item.mensagemWhatsApp)}
+                >
+                  <IconeWhatsApp tamanho={16} />
+                  <span>É o meu caso</span>
+                </button>
+              </div>
             </article>
           ))}
         </div>
       </div>
+
+      <ModalContato mensagemInicial={mensagemModal} onFechar={() => setMensagemModal(null)} />
     </section>
   )
 }

@@ -6,19 +6,19 @@ export const siteConfig = {
   descricao:
     'Revisão programada, injeção eletrônica, freios, suspensão e climatização com registro transparente de cada etapa da ordem de serviço.',
   endereco: {
-    rua: 'Av. Engenheiro Armando de Arruda Pereira, 1840',
-    bairro: 'Jabaquara',
+    rua: 'Rua Fictícia, 000',
+    bairro: 'Vila Inventada',
     cidade: 'São Paulo',
     estado: 'SP',
-    cep: '04308-001',
+    cep: '00000-000',
   },
   horarios: [
     'Segunda a sexta: 08h00 às 18h00',
     'Sábado: 08h30 às 13h00',
     'Domingo: fechado',
   ],
-  telefone: '(11) 3842-7190',
-  whatsapp: '(11) 98412-7190',
+  telefone: '(00) 1234-5678',
+  whatsapp: '(00) 91234-5678',
   emailContato: 'atendimento@oficinapontocerto.exemplo',
   urlPortfolio: 'https://rafamunhozdev.web.app/',
 }
