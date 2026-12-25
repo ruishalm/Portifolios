@@ -17,9 +17,8 @@ export default function ExemploModelo() {
             Veja um formato funcionando
           </h2>
           <p className={styles.descricao}>
-            {modelo.nome} é uma loja fictícia com vitrine e painel do funcionário completo:
-            postagens, equipe com cargos e fornecedores. Abra, navegue e imagine o seu negócio no
-            lugar.
+            {modelo.nome} é loja fictícia com vitrine e painel completo. Abra e imagine seu
+            negócio no lugar.
           </p>
           <a href={modelo.url} target="_blank" rel="noreferrer" className={styles.btn} aria-label="Abrir o exemplo (abre em nova aba)">
             <span>Abrir o exemplo</span>

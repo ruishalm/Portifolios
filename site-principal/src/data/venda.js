@@ -6,7 +6,7 @@ export const problemas = [
     id: 'so-instagram',
     problema: 'Sua loja só existe no Instagram?',
     solucao:
-      'Site próprio com seus serviços, horários e WhatsApp. Você posta foto e projeto pelo painel do funcionário, sem depender de rede social para ser achado.',
+      'Site próprio com serviços, horários e WhatsApp. Você posta pelo painel, sem depender de rede social.',
     mensagemWhatsApp:
       'Olá, Rafa. Minha loja só existe no Instagram e quero um site próprio. Pode me mostrar o melhor formato?',
   },
@@ -14,7 +14,7 @@ export const problemas = [
     id: 'preco-e-some',
     problema: 'Cliente pergunta preço e some?',
     solucao:
-      'Catálogo e valores abertos no site, pedido montado direto para o WhatsApp e atendente virtual respondendo com seus preços e regras reais, sem inventar.',
+      'Catálogo com valores abertos, pedido direto pro WhatsApp e atendente virtual que não inventa preço.',
     mensagemWhatsApp:
       'Olá, Rafa. Cliente pergunta preço e some. Quero catálogo com valores e atendimento mais rápido.',
   },
@@ -22,7 +22,7 @@ export const problemas = [
     id: 'tarefa-repetitiva',
     problema: 'Tarefa repetitiva comendo seu dia?',
     solucao:
-      'Automação do gargalo: confirmação no WhatsApp, agenda, orçamento em PDF e registro em planilha sem digitar tudo de novo.',
+      'Confirmação no WhatsApp, agenda, orçamento em PDF e planilha sem digitar de novo.',
     mensagemWhatsApp:
       'Olá, Rafa. Tenho tarefa repetitiva comendo meu dia e quero automatizar. Por onde começamos?',
   },
@@ -30,7 +30,7 @@ export const problemas = [
     id: 'nao-tem-certeza',
     problema: 'Não tem certeza do que precisa?',
     solucao:
-      'Conversa com o chatbot aqui do site e experimenta na prática. Ele responde com a base do Rafa, sem inventar preço, e pode ser a solução pro seu negócio também.',
+      'Conversa com o chatbot daqui e experimenta. Ele pode ser a solução pro seu negócio também.',
     acao: 'chat',
   },
 ]

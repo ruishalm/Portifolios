@@ -73,8 +73,8 @@ export default function Precos() {
           Quanto custa, sem chamar no privado
         </h2>
         <p className={styles.descricao}>
-          Valor de referência, o final depende do escopo do seu negócio. Manutenção específica de
-          cada formato já inclusa no valor único pelo prazo indicado. Mensal só opcional depois.
+          Valor de referência. O final depende do escopo. Manutenção inclusa pelo prazo
+          indicado.
         </p>
 
         {frentes.map((frente) => {
@@ -106,7 +106,7 @@ export default function Precos() {
                     className={styles.tabelaWrap}
                     tabIndex={0}
                     role="region"
-                    aria-label={`Tabela de preços de ${frente.titulo}. No celular, role para o lado para ver tudo.`}
+                    aria-label={`Tabela de preços de ${frente.titulo}`}
                   >
                     <table className={styles.tabela}>
                       <thead>
@@ -131,16 +131,16 @@ export default function Precos() {
                                   <span className={styles.formatoNome}>{preset.nome}</span>
                                   <span className={styles.formatoResumo}>{preset.resumo}</span>
                                 </th>
-                                <td className={styles.valor}>
+                                <td className={styles.valor} data-rotulo="Entrega única">
                                   <span className={styles.aPartirDe}>a partir de</span>
                                   {formatarMoeda(valor)}
                                 </td>
-                                <td>
+                                <td data-rotulo="Manutenção inclusa">
                                   <span className={styles.formatoResumo}>
                                     {preset.manutencaoInclusa}
                                   </span>
                                 </td>
-                                <td>
+                                <td className={styles.acao}>
                                   <button
                                     type="button"
                                     className={styles.btn}
@@ -163,8 +163,7 @@ export default function Precos() {
         })}
 
         <p className={styles.nota}>
-          Não achou seu caso? Sob medida existe em todas as frentes. Chama e eu indico o formato
-          pelo problema, não pelo catálogo.
+          Não achou seu caso? Chama que eu indico pelo problema.
         </p>
       </div>
 
