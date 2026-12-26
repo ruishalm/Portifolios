@@ -69,23 +69,9 @@ const catboard = {
   feito: 'Gatos voxel deitados nas peças, roleta de treats, login diário e ranking.',
 }
 
-const sui = {
-  id: 'sui-generis',
-  nome: 'Sui Generis',
-  categoria: 'Agentes de IA',
-  status: 'Publicado',
-  url: 'https://github.com/ruishalm/SuiGeneris',
-  resumo: 'Aprendizado contínuo local para modelo de linguagem, com auditoria CRISPR.',
-  destaques: ['IA local', 'LoRA', 'CRISPR'],
-  tags: ['Produto próprio'],
-  problema: 'Modelo local para de aprender depois do treino.',
-  feito: 'Adaptadores LoRA assimilam o novo e âncoras CRISPR revertem mutação que degrada o modelo.',
-}
-
 export const projetosPortfolio = [
   ...projetosPublicados.map((projeto) => ({ ...projeto, ...detalhes[projeto.id] })),
   stockme,
   purrmodoro,
   catboard,
-  sui,
 ]
