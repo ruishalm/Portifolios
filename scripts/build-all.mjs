@@ -42,6 +42,13 @@ if (temSitePrincipal) {
     '--outDir', path.join(raiz, 'dist'),
     '--emptyOutDir',
   ], { cwd: pastaPrincipal, stdio: 'inherit', env, shell: usaShell })
+  // SEO: head e conteúdo próprios de home e /portfolio, com robots
+  // e sitemap conferidos. Roda antes dos protótipos, que só escrevem
+  // nas subpastas deles.
+  execFileSync(process.execPath, [
+    path.join(raiz, 'scripts', 'prerender-seo.mjs'),
+    '--dist', path.join(raiz, 'dist'),
+  ], { cwd: raiz, stdio: 'inherit', env })
 }
 
 for (const s of sites) {

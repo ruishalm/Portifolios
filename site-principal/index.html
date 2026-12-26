@@ -4,28 +4,83 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Rafa Munhoz — Soluções para negócios com preço aberto</title>
+    <!-- Head da home. A rota /portfolio ganha o head dela no build
+         (scripts/prerender-seo.mjs gera dist/portfolio.html a partir
+         deste arquivo, trocando título, descrição e canonical). -->
+    <title data-seo="titulo">Rafa Munhoz — Soluções para negócios com preço aberto</title>
     <meta
       name="description"
+      data-seo="descricao"
       content="Analiso o problema do seu negócio e construo a solução: site, sistema, atendente virtual ou automação, com preço aberto."
     />
-    <meta property="og:title" content="Rafa Munhoz — Soluções para negócios com preço aberto" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" data-seo="canonical" href="https://rafamunhozdev.web.app/" />
+    <meta name="theme-color" content="#f4efe6" />
+    <meta property="og:site_name" content="Rafa Munhoz" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta
+      property="og:title"
+      data-seo="og-titulo"
+      content="Rafa Munhoz — Soluções para negócios com preço aberto"
+    />
     <meta
       property="og:description"
+      data-seo="og-descricao"
       content="Seu negócio tem um problema. Eu construo a solução, com preço aberto e direto ao WhatsApp."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://rafamunhozdev.web.app/" />
+    <meta property="og:url" data-seo="og-url" content="https://rafamunhozdev.web.app/" />
     <meta property="og:image" content="https://rafamunhozdev.web.app/og-cover.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      data-seo="twitter-titulo"
+      content="Rafa Munhoz — Soluções para negócios com preço aberto"
+    />
+    <meta
+      name="twitter:description"
+      data-seo="twitter-descricao"
+      content="Seu negócio tem um problema. Eu construo a solução, com preço aberto e direto ao WhatsApp."
+    />
+    <meta name="twitter:image" content="https://rafamunhozdev.web.app/og-cover.png" />
+    <!--seo:jsonld-inicio-->
+    <!-- O JSON-LD entra aqui no build, gerado dos dados do site
+         (scripts/prerender-seo.mjs). -->
+    <!--seo:jsonld-fim-->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
+    <style>
+      /* Conteúdo legível sem JavaScript. Fica dentro de #root e o React
+         troca pelo app assim que carrega, sem hidratação para quebrar. */
+      .seo-fallback {
+        box-sizing: border-box;
+        max-width: 44rem;
+        margin: 0 auto;
+        padding: 1.5rem 1.25rem 3rem;
+        font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+        line-height: 1.55;
+        color: #121010;
+        background: #f4efe6;
+      }
+      [data-theme='dark'] .seo-fallback {
+        color: #f5f1ea;
+        background: #0c0b0b;
+      }
+      .seo-fallback a {
+        color: inherit;
+        text-underline-offset: 0.2em;
+      }
+      .seo-fallback nav a {
+        display: inline-block;
+        padding: 0.75rem 0.5rem 0.75rem 0;
+      }
+    </style>
     <script>
       (function () {
         // Claro e o padrao da primeira visita. So a escolha explicita no
@@ -44,7 +99,29 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!--seo:conteudo-inicio-->
+      <div class="seo-fallback">
+        <header>
+          <p><strong>Rafa Munhoz</strong></p>
+          <nav aria-label="Páginas do site">
+            <a href="/">Início</a>
+            <a href="/portfolio">Portfólio</a>
+          </nav>
+        </header>
+        <main>
+          <h1>Seu negócio tem um problema. Eu construo a solução.</h1>
+          <p>
+            Analiso seu negócio e indico o formato certo: site, sistema, atendente
+            virtual ou automação. Preço aberto antes da conversa.
+          </p>
+          <p>
+            <a href="/portfolio">Ver o portfólio</a>
+          </p>
+        </main>
+      </div>
+      <!--seo:conteudo-fim-->
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
