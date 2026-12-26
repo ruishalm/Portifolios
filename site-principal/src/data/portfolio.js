@@ -38,12 +38,54 @@ const stockme = {
   url: 'https://ustockme.web.app',
   resumo: 'Jogo de bolsa social em tempo real, com bots, temas e loja.',
   destaques: ['Tempo real', 'Bots', 'Loja integrada'],
-  tags: ['Produto próprio'],
+  tags: ['Produto próprio', 'Game'],
   problema: 'Recriar a graça da bolsa social da era Web 2.0 sem cair em cópia vazia.',
   feito: 'Jogo completo no navegador: negociação entre jogadores, bots, moedas próprias, temas e compra de títulos.',
+}
+
+const purrmodoro = {
+  id: 'purrmodoro',
+  nome: 'PurrModoro',
+  categoria: 'Sistema web',
+  status: 'Publicado',
+  url: 'https://purrrmodoro.web.app',
+  resumo: 'Gatinho pixel art que mora no seu foco e ganha moedas pro quartinho.',
+  destaques: ['Web e Windows', 'Quartinho colecionável', 'Pausa anti-LER'],
+  tags: ['Produto próprio', 'Game'],
+  problema: 'Foco sem graça morre na segunda semana.',
+  feito: 'Pomodoro com gatinho na barra de tarefas, quartinho que cresce com o foco, loja e pausa pra mão e pé.',
+}
+
+const catboard = {
+  id: 'catboard',
+  nome: 'CatBoard',
+  categoria: 'Aplicativo no celular',
+  status: 'Publicado',
+  url: 'https://playcatboard.web.app',
+  resumo: 'Jogo de encaixar gatos numa caixona de papelão, direto no navegador.',
+  destaques: ['Grade 8x8', 'Treats', 'Ranking'],
+  tags: ['Produto próprio', 'Game'],
+  problema: 'Jogo simples de encaixar peças, sem baixar nada pra começar.',
+  feito: 'Gatos voxel deitados nas peças, roleta de treats, login diário e ranking.',
+}
+
+const sui = {
+  id: 'sui-generis',
+  nome: 'Sui Generis',
+  categoria: 'Agentes de IA',
+  status: 'Publicado',
+  url: 'https://github.com/ruishalm/SuiGeneris',
+  resumo: 'Aprendizado contínuo local para modelo de linguagem, com auditoria CRISPR.',
+  destaques: ['IA local', 'LoRA', 'CRISPR'],
+  tags: ['Produto próprio'],
+  problema: 'Modelo local para de aprender depois do treino.',
+  feito: 'Adaptadores LoRA assimilam o novo e âncoras CRISPR revertem mutação que degrada o modelo.',
 }
 
 export const projetosPortfolio = [
   ...projetosPublicados.map((projeto) => ({ ...projeto, ...detalhes[projeto.id] })),
   stockme,
+  purrmodoro,
+  catboard,
+  sui,
 ]
