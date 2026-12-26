@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "npm --prefix site-principal run dev",
     "build": "node scripts/build-all.mjs",
+    "teste:seo": "node scripts/teste-seo.mjs",
     "deploy": "npm run build && firebase deploy",
     "deploy:rules": "firebase deploy --only firestore:rules,storage",
     "claims": "node scripts/set-claims.mjs"
